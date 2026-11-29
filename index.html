@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Game Math v2 · THCS Hồ Văn Long</title>
-    <meta name="description" content="Game Math — Math game for everybody: mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (mỗi tuần 16 câu gộp 2 buổi: trắc nghiệm 4 đáp án, đúng/sai, trả lời ngắn) và ôn tập giữa kì 1 rút 12 câu từ ngân hàng 60 câu, thang điểm 10." />
+    <meta name="description" content="Game Math — Math game for everybody: mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (mỗi tuần 16 câu gộp 2 buổi: trắc nghiệm 4 đáp án, đúng/sai, trả lời ngắn) và Tab Ôn thi 4 kỳ thi, thang điểm 10." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Game Math" />
-    <meta property="og:description" content="Math game for everybody — Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và ôn tập giữa kì 1 rút 12 câu, chấm theo thang điểm 10." />
+    <meta property="og:description" content="Math game for everybody — Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và Tab Ôn thi 4 kỳ thi, chấm theo thang điểm 10." />
     <meta name="twitter:title" content="Game Math" />
-    <meta name="twitter:description" content="Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và ôn tập giữa kì 1 rút 12 câu, chấm theo thang điểm 10." />
+    <meta name="twitter:description" content="Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và Tab Ôn thi 4 kỳ thi, chấm theo thang điểm 10." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -569,6 +569,118 @@
         #print-area .slip:last-child{page-break-after:auto}
       }
     </style>
+    <style id="clay-theme">
+      /* ===== CLAYMORPHISM — giao diện mới (Style 1 · Đất sét), áp 29/11/2026 ===== */
+      :root{
+        --bg:#FFF6E3;
+        --bg-soft:#FFF6D8;
+        --card:#FFFDF7;
+        --ink:#3B3A36;
+        --ink-soft:#8A8378;
+        --line:#FFE9BE;
+        --green:#43A047;
+        --green-dark:#2E7D32;
+        --yellow:#FFC93C;
+        --blue:#6FA8DC;
+        --shadow:8px 10px 20px rgba(146,110,46,.14), -3px -3px 8px rgba(255,255,255,.75);
+        --radius:26px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#FFF6E3; --bg-soft:#FFF6D8; --card:#FFFDF7; --ink:#3B3A36; --ink-soft:#8A8378;
+          --line:#FFE9BE; --shadow:8px 10px 20px rgba(146,110,46,.14), -3px -3px 8px rgba(255,255,255,.75);
+        }
+      }
+      body{
+        background:
+          radial-gradient(420px 300px at 85% -5%, #DFF3E2 0%, rgba(223,243,226,0) 70%),
+          radial-gradient(380px 280px at -10% 22%, #E7F1FB 0%, rgba(231,241,251,0) 70%),
+          radial-gradient(360px 260px at 105% 62%, #FFF1C9 0%, rgba(255,241,201,0) 70%),
+          linear-gradient(180deg,#FFF9EC 0%,#FFF3D6 55%,#FDEFC9 100%);
+      }
+      .start-card{
+        background:#FFFDF7;border:2px solid #fff;border-radius:28px;
+        box-shadow:inset 2px 2px 5px rgba(255,255,255,.95), inset -4px -4px 10px rgba(146,110,46,.08), 8px 10px 20px rgba(146,110,46,.14), -3px -3px 8px rgba(255,255,255,.75);
+      }
+      /* --- topbar + hero (màn hình chính) --- */
+      .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+      .brand{display:flex;align-items:center;gap:10px}
+      .brand-badge{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;background:linear-gradient(145deg,#66BB6A,#2E7D32);border:2px solid #fff;box-shadow:inset 2px 2px 4px rgba(255,255,255,.5),inset -3px -3px 6px rgba(0,0,0,.18),4px 5px 10px rgba(46,125,50,.35)}
+      .brand b{display:block;font-size:21px;letter-spacing:.5px;line-height:1.05;text-align:left}
+      .brand small{display:block;font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:2px;text-align:left}
+      .guide-btn{width:48px;height:48px;border-radius:50%;border:2px solid #fff;cursor:pointer;font-size:24px;font-weight:900;color:#7A5A00;background:linear-gradient(145deg,#FFE082,#FFC93C);box-shadow:inset 2px 2px 4px rgba(255,255,255,.7),inset -3px -3px 6px rgba(180,120,0,.25),4px 5px 12px rgba(180,120,0,.35);transition:transform .12s ease;flex:none;font-family:inherit}
+      .guide-btn:active{transform:translateY(2px) scale(.96)}
+      .hero{text-align:center;padding:6px 4px 2px}
+      .owl-wrap{width:158px;height:158px;margin:2px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8F0DA 0%,#B7E3BB 55%,#97D29C 100%);border:3px solid #fff;box-shadow:inset 3px 3px 8px rgba(255,255,255,.9),inset -6px -6px 14px rgba(46,125,50,.18),8px 12px 22px rgba(146,110,46,.18);display:grid;place-items:center;overflow:hidden;position:relative}
+      .owl-wrap .mascot-hero{width:128px;max-width:128px;animation:bob 3.2s ease-in-out infinite}
+      .hero h1{font-size:27px;line-height:1.18;letter-spacing:.2px;margin-top:12px}
+      .hero h1 .hl{color:var(--green-dark)}
+      .greet{font-size:14px;line-height:1.55;color:#6D675C;margin-top:8px;padding:0 2px}
+      .greet b{color:var(--green-dark)}
+      /* --- chips chọn khối --- */
+      .label{font-size:14px;font-weight:800;margin:18px 2px 9px;display:flex;align-items:center;gap:6px;text-align:left}
+      .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+      .chip{border:2px solid #fff;border-radius:20px;padding:11px 0 10px;cursor:pointer;background:#FFFDF7;font-size:15px;font-weight:800;color:var(--ink);box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12),-2px -2px 5px rgba(255,255,255,.7);transition:transform .12s ease,background .15s ease,color .15s ease;font-family:inherit}
+      .chip small{display:block;font-size:11px;font-weight:700;color:var(--ink-soft);margin-top:1px}
+      .chip:active{transform:translateY(2px)}
+      .chip.active{background:linear-gradient(145deg,#66BB6A,#43A047);color:#fff;box-shadow:inset 2px 2px 4px rgba(255,255,255,.45),inset -3px -3px 6px rgba(0,0,0,.15),4px 6px 12px rgba(46,125,50,.35)}
+      .chip.active small{color:#DCF5DD}
+      /* --- thẻ chế độ --- */
+      .modes{display:flex;flex-direction:column;gap:13px;margin-top:4px}
+      .mode{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;background:#FFFDF7;border:2px solid #fff;border-radius:26px;padding:14px 16px 14px 14px;box-shadow:inset 2px 2px 5px rgba(255,255,255,.95),inset -4px -4px 10px rgba(146,110,46,.08),8px 10px 20px rgba(146,110,46,.14),-3px -3px 8px rgba(255,255,255,.75);transition:transform .12s ease;font-family:inherit;color:var(--ink)}
+      .mode:active{transform:translateY(2px) scale(.99)}
+      .mode .ico{flex:0 0 56px;width:56px;height:56px;border-radius:19px;display:grid;place-items:center;font-size:27px;border:2px solid #fff;box-shadow:inset 2px 2px 4px rgba(255,255,255,.8),inset -3px -3px 6px rgba(0,0,0,.08),3px 4px 8px rgba(146,110,46,.18)}
+      .mode.m-week .ico{background:linear-gradient(145deg,#A5D6A7,#66BB6A)}
+      .mode.m-exam .ico{background:linear-gradient(145deg,#BBDEFB,#6FA8DC)}
+      .mode .txt{flex:1;min-width:0}
+      .mode h3{font-size:17.5px;line-height:1.2;margin:0}
+      .mode p{font-size:13.5px;color:var(--ink-soft);font-weight:600;margin:3px 0 0}
+      .mode .tag{display:inline-block;font-size:11px;font-weight:800;color:var(--green-dark);background:#E4F4E5;border-radius:999px;padding:2px 8px;margin-top:6px}
+      .mode.m-exam .tag{color:#2F5D8A;background:#E7F1FB}
+      .mode .chev{font-size:26px;color:#C9BFA9;font-weight:700}
+      /* --- pills + form --- */
+      .pills{display:flex;gap:10px;margin-top:15px}
+      .pill{flex:1;text-align:center;font-size:13.5px;font-weight:800;padding:10px 6px;background:#FFFDF7;border:2px solid #fff;border-radius:999px;box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12),-2px -2px 5px rgba(255,255,255,.7)}
+      .pill b{color:var(--green-dark)}
+      .form-card{margin-top:16px;background:#FFFDF7;border:2px solid #fff;border-radius:28px;padding:18px 16px;box-shadow:inset 2px 2px 5px rgba(255,255,255,.95),inset -4px -4px 10px rgba(146,110,46,.08),8px 10px 20px rgba(146,110,46,.14),-3px -3px 8px rgba(255,255,255,.75);text-align:left}
+      .form-card h2{font-size:17px;margin:0 0 4px}
+      .form-card .sub{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin:0 0 12px}
+      .field{margin-bottom:12px}
+      .field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+      .field input{width:100%;border:2px solid var(--line);border-radius:17px;padding:12px 14px;font-size:15px;font-family:inherit;color:var(--ink);background:#FFF9EC;outline:none;box-shadow:inset 3px 3px 7px rgba(146,110,46,.10),inset -2px -2px 5px rgba(255,255,255,.9)}
+      .field input::placeholder{color:#B9AE97}
+      .field input:focus{border-color:var(--green);background:#fff}
+      .field .hint{font-size:12px;color:var(--ink-soft);line-height:1.45;margin:5px 0 0}
+      .note{font-size:12.5px;line-height:1.55;color:#6D675C;background:#FFF6D8;border:2px dashed #F0D48A;border-radius:16px;padding:10px 12px;margin:2px 0 14px}
+      .save-btn{width:100%;border:2px solid #fff;border-radius:999px;padding:14px 0;cursor:pointer;font-size:17px;font-weight:900;font-family:inherit;color:#fff;letter-spacing:.3px;background:linear-gradient(145deg,#66BB6A,#2E7D32);box-shadow:inset 2px 2px 4px rgba(255,255,255,.45),inset -3px -3px 6px rgba(0,0,0,.15),0 6px 0 #256B29,0 10px 16px rgba(46,125,50,.35);transition:transform .1s ease,box-shadow .1s ease}
+      .save-btn:active{transform:translateY(4px);box-shadow:inset 2px 2px 4px rgba(255,255,255,.45),0 2px 0 #256B29,0 5px 8px rgba(46,125,50,.3)}
+      #player-saved-note{display:block;text-align:center;font-size:13.5px;font-weight:800;color:var(--green-dark);margin-top:11px}
+      #player-saved-note:empty{display:none}
+      .footer{text-align:center;font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:18px;line-height:1.6}
+      /* --- modal hướng dẫn --- */
+      .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+      .modal[hidden]{display:none}
+      .backdrop{position:absolute;inset:0;background:rgba(59,48,20,.45);backdrop-filter:blur(2px)}
+      .sheet{position:relative;width:100%;max-width:430px;max-height:86vh;overflow-y:auto;background:#FFFDF7;border:3px solid #fff;border-bottom:none;border-radius:30px 30px 0 0;padding:14px 18px 26px;box-shadow:0 -12px 34px rgba(90,64,20,.28);animation:slideUp .25s ease;text-align:left}
+      @keyframes slideUp{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+      .grab{width:44px;height:5px;border-radius:99px;background:#E8D9B8;margin:0 auto 12px}
+      .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+      .sheet-head h2{font-size:19px;margin:0}
+      .close{width:36px;height:36px;border-radius:50%;border:2px solid #fff;cursor:pointer;font-size:16px;font-weight:900;color:#8A5A00;background:linear-gradient(145deg,#FFE082,#FFC93C);box-shadow:inset 2px 2px 3px rgba(255,255,255,.7),2px 3px 7px rgba(180,120,0,.3);font-family:inherit}
+      .sheet .intro{font-size:13.5px;color:var(--ink-soft);line-height:1.55;margin:0 0 10px}
+      .tip{display:flex;gap:11px;background:#FFF9EC;border:2px solid #fff;border-radius:20px;padding:12px 13px;margin-bottom:10px;box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12),-2px -2px 5px rgba(255,255,255,.7)}
+      .tip .t-ico{flex:0 0 38px;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#E4F4E5;border:2px solid #fff;box-shadow:inset 2px 2px 3px rgba(255,255,255,.9),2px 3px 6px rgba(146,110,46,.14)}
+      .tip:nth-child(odd) .t-ico{background:#FFF6D8}
+      .tip p{font-size:13.5px;line-height:1.6;color:#55524B;margin:0}
+      .tip p b{color:var(--ink)}
+      .sheet .save-btn{margin-top:6px}
+      /* --- nút phụ + thẻ tuần/kỳ thi theo tông đất sét --- */
+      .btn-ghost{background:#FFFDF7;border:2px solid #fff;border-radius:999px;box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12),-2px -2px 5px rgba(255,255,255,.7)}
+      .btn-check{background:linear-gradient(145deg,#66BB6A,#2E7D32);color:#fff;border:2px solid #fff;box-shadow:inset 2px 2px 4px rgba(255,255,255,.45),0 4px 0 #256B29,0 8px 14px rgba(46,125,50,.3)}
+      .week-card,.exam-period,.board{box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12),-2px -2px 5px rgba(255,255,255,.7)}
+      .field label .opt{font-weight:700;color:var(--ink-soft);font-size:12px}
+      .name-pick-list{background:#FFFDF7}
+    </style>
   </head>
   <body>
     <div class="bg-emojis" aria-hidden="true">
@@ -587,66 +699,72 @@
       <!-- START -->
       <section id="screen-start">
         <div class="start-card">
-          <img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" />
-          <p class="mascot-hint">👆 Chạm vào cú nè — mỗi lần chạm là một trò mới!</p>
-          <p class="school-eyebrow">🏫 TRƯỜNG THCS HỒ VĂN LONG · TỔ TOÁN</p>
-          <h1 class="game-title"><span class="c1">Game</span> <span class="c3">Math</span> <span class="c3">🎮</span></h1>
-          <p class="teacher-line">Game ôn tập Toán 6 • 7 • 8 • 9 — Thầy Phan Hiếu Thiện</p>
-          <p class="subtitle">Chọn khối của em, rồi chọn bài ôn theo tuần, ôn tập giữa kì 1, hoặc vào Tab Ôn thi (4 kỳ thi, khối 6–9) nè!</p>
-          <div class="chips">
-            <span class="chip">📅 Ôn theo tuần: 16 câu · khoảng 15 phút</span>
-            <span class="chip">🎲 Ôn giữa kì 1: rút 12 câu · 15 phút</span>
-            <span class="chip">📝 Ôn thi: 4 kỳ · khối 6–9</span>
-            <span class="chip">🎯 Tổng thang điểm 10</span>
-            <span class="chip">🏆 Có điểm &amp; sao</span>
+          <header class="topbar">
+            <div class="brand">
+              <span class="brand-badge">∑</span>
+              <div><b>GAME MATH</b><small>Ôn Toán vui · Khối 6 – 9</small></div>
+            </div>
+            <button class="guide-btn" id="btn-guide" type="button" aria-label="Mở hướng dẫn">?</button>
+          </header>
+          <div class="hero">
+            <div class="owl-wrap"><img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" /></div>
+            <p class="mascot-hint">👆 Chạm vào cú nè — mỗi lần chạm là một trò mới!</p>
+            <h1>Ôn Toán vui,<br><span class="hl">điểm cao mỗi tuần!</span></h1>
+            <p class="greet">Chọn khối của em, rồi chọn bài ôn theo tuần hoặc vào <b>Tab Ôn thi</b> (4 kỳ thi, khối 6–9) nè!</p>
           </div>
-          <div class="rules">
-            <div><span class="ric">👆</span><span>Đọc câu hỏi rồi chạm vào <b>một đáp án</b> em cho là đúng.</span></div>
-            <div><span class="ric">⚡</span><span>Trả lời càng <b>nhanh</b> điểm càng cao — đúng được 100 điểm, cộng thêm điểm tốc độ!</span></div>
-            <div><span class="ric">📅</span><span><b>Bài ôn theo tuần</b> có <b>16 câu</b> gộp cả 2 buổi của tuần, gồm 3 dạng: <b>trắc nghiệm 4 đáp án</b>, <b>đúng/sai</b> và <b>trả lời ngắn</b> (gõ đáp án vào ô trống). Thời gian tính theo <b>độ khó của từng câu</b> (hiện rõ trên mỗi câu): <b>Nhận biết 45 giây</b>, <b>Thông hiểu 1 phút</b>, <b>Vận dụng 1 phút 30 giây</b> — cả bài khoảng 15 phút. Hết giờ câu nào thì câu đó <b>0 điểm</b> và game <b>tự chuyển</b> sang câu tiếp theo. <b>Bài ôn giữa kì 1</b> rút <b>12 câu trong 15 phút</b> từ ngân hàng 60 câu.</span></div>
-            <div><span class="ric">⏰</span><span>Thanh thời gian chạy dọc ở <b>bên trái</b> màn hình, thanh tiến trình chạy dọc ở <b>bên phải</b> (trên <b>điện thoại dọc</b>, hai thanh tự chuyển thành thanh ngang gọn ở phía trên), còn <b>15 giây cuối</b> của mỗi câu sẽ có tiếng bíp đếm ngược.</span></div>
-            <div><span class="ric">🔲</span><span>Đáp án <b>A B C D xếp thành 2 cột</b> cho gọn trong một màn hình, khỏi phải cuộn xuống mới thấy hết.</span></div>
-            <div><span class="ric">🔥</span><span>Đúng liên tiếp để giữ <b>chuỗi lửa</b>, mỗi câu đúng tiếp theo cộng thêm điểm chuỗi.</span></div>
-            <div><span class="ric">🎯</span><span>Điểm tính theo <b>thang 10</b> — làm đúng hết là tròn 10 điểm!</span></div>
-            <div><span class="ric">🔀</span><span>Bài ôn giữa kì 1 mỗi lượt <b>rút câu hỏi mới từ ngân hàng</b>; bài ôn tuần mỗi lượt <b>trộn thứ tự câu hỏi và vị trí đáp án</b> — chơi lại nhiều lần không sợ thuộc thứ tự hay vị trí!</span></div>
-            <div><span class="ric">📝</span><span><b>Tab Ôn thi</b> là mục riêng, khác với bài ôn theo tuần: có 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b> — mỗi kỳ có khối <b>6, 7, 8, 9</b>, mỗi lượt rút <b>12 câu trong 15 phút</b> từ ngân hàng câu hỏi của kỳ đó.</span></div>
-            <div><span class="ric">💡</span><span>Sai cũng không sao — game sẽ hiện <b>đáp án đúng kèm giải thích</b> để em nhớ bài.</span></div>
+          <p class="label">🎓 Chọn khối của em</p>
+          <div class="chips" id="gradeChips">
+            <button class="chip" type="button" data-grade="6" id="grade-btn-6">Khối 6<small>Lớp 6</small></button>
+            <button class="chip" type="button" data-grade="7" id="grade-btn-7">Khối 7<small>Lớp 7</small></button>
+            <button class="chip" type="button" data-grade="8" id="grade-btn-8">Khối 8<small>Lớp 8</small></button>
+            <button class="chip" type="button" data-grade="9" id="grade-btn-9">Khối 9<small>Lớp 9</small></button>
           </div>
-          <div class="player-box">
-            <label>👤 Họ tên của em
+          <p class="label">🎮 Chọn bài ôn của em</p>
+          <div class="modes">
+            <button class="mode m-week" type="button" id="btn-week-mode">
+              <span class="ico">📅</span>
+              <span class="txt"><h3>Ôn theo tuần</h3><p>16 câu · khoảng 15 phút</p><span class="tag">2 buổi gộp 1 bài</span></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="mode m-exam" type="button" id="btn-exam-tab">
+              <span class="ico">📝</span>
+              <span class="txt"><h3>Ôn thi</h3><p>4 kỳ · khối 6–9</p><span class="tag">GK1 · CK1 · GK2 · CK2</span></span>
+              <span class="chev">›</span>
+            </button>
+          </div>
+          <p id="mode-hint" class="player-note" style="text-align:center;font-weight:700;margin-top:12px"></p>
+          <div class="pills">
+            <span class="pill">🎯 Tổng thang điểm <b>10</b></span>
+            <span class="pill">🏆 Có điểm &amp; <b>sao</b></span>
+          </div>
+          <section class="form-card hidden" id="player-form-card">
+            <h2>👤 Thông tin của em</h2>
+            <p class="sub">Ghi tên + lớp để thầy tổng kết kết quả làm bài. Kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
+            <div class="field">
+              <label for="player-name">👤 Họ tên của em</label>
               <input id="player-name" type="text" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="off" maxlength="60" />
-            </label>
-            <label>🏫 Lớp của em
+              <div id="name-picker-list" class="name-pick-list" style="display:none"></div>
+              <p id="name-picker-note" class="player-note">Gõ tên để tìm trong khối đã chọn nhé.</p>
+            </div>
+            <div class="field">
+              <label for="player-class">🏫 Lớp của em</label>
               <input id="player-class" type="text" placeholder="Ví dụ: 7/11" autocomplete="off" maxlength="10" />
-            </label>
-            <div id="name-picker" style="margin-top:4px">
-              <label>🔍 Tìm tên của em trong lớp
-                <input id="name-picker-search" type="text" placeholder="Gõ tên để tìm…" autocomplete="off" maxlength="60" />
-              </label>
-              <div id="name-picker-list" class="name-pick-list"></div>
-              <p id="name-picker-note" class="player-note">Em ghi lớp vào ô trên, rồi gõ tên vào ô tìm kiếm để tìm tên của mình nhé.</p>
+              <div id="class-picker-list" class="name-pick-list" style="display:none"></div>
+              <p id="class-picker-note" class="player-note"></p>
             </div>
-            <label>🔑 Mã định danh của em (không bắt buộc)
-              <input id="player-code" type="text" inputmode="numeric" placeholder="10 chữ số — gõ mã để tự điền tên + lớp" autocomplete="off" maxlength="10" />
-            </label>
-            <p id="player-code-note" class="player-note"></p>
-            <label>🏫 Trường của em
-              <input id="player-school" type="text" placeholder="Ví dụ: THCS Hồ Văn Long" autocomplete="off" maxlength="80" />
-            </label>
-            <p class="player-note">Ghi tên + lớp để thầy tổng kết kết quả làm bài. Kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
-            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
-              <button class="btn-check" id="btn-save-player" type="button" style="padding:10px 22px;font-size:1.1rem">💾 Lưu tên</button>
-              <span id="player-saved-note" style="font-weight:700;color:var(--green-dark)"></span>
+            <div class="field">
+              <label for="player-school">🏫 Trường của em</label>
+              <input id="player-school" type="text" value="THCS Hồ Văn Long" autocomplete="off" maxlength="80" />
             </div>
-          </div>
-          <p style="font-weight:700;font-size:1.15rem;margin:0 0 14px">📚 Em học khối nào? Bấm vào khối của em nè:</p>
-          <div class="grade-grid">
-            <button class="grade-btn g6" id="grade-btn-6" type="button">📕 Toán 6<small>Ôn theo tuần</small></button>
-            <button class="grade-btn g7" id="grade-btn-7" type="button">📗 Toán 7<small>Ôn theo tuần + giữa kì 1</small></button>
-            <button class="grade-btn g8" id="grade-btn-8" type="button">📘 Toán 8<small>Ôn theo tuần + giữa kì 1</small></button>
-            <button class="grade-btn g9" id="grade-btn-9" type="button">📙 Toán 9<small>Ôn theo tuần</small></button>
-          </div>
-          <div><button class="grade-btn exam-tab-btn" id="btn-exam-tab" type="button">📝 Tab Ôn thi — Giữa kì 1 · Cuối kì 1 · Giữa kì 2 · Cuối kì 2<small>Ôn thi riêng từng kỳ · khối 6–9 · mỗi lượt 12 câu · 15 phút</small></button></div>
+            <div class="field">
+              <label for="player-code">🔑 Mã định danh của em <span class="opt">(không bắt buộc — gõ 10 số để tự điền tên + lớp)</span></label>
+              <input id="player-code" type="text" inputmode="numeric" placeholder="10 chữ số" autocomplete="off" maxlength="10" />
+              <p id="player-code-note" class="player-note"></p>
+            </div>
+            <button class="save-btn" id="btn-save-player" type="button">💾 Lưu tên</button>
+            <span id="player-saved-note"></span>
+          </section>
+          <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Bấm nút <b>?</b> góc trên để xem hướng dẫn chơi 📖</p>
           <div><button class="btn-ghost" id="btn-mine" type="button" style="margin:16px 6px 0 0">📊 Kết quả của em</button><button class="btn-ghost" id="btn-tv-start" type="button" style="margin:16px 0 0">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button></div>
           <div><button class="btn-ghost" id="btn-teacher" type="button" style="margin:10px 0 0">👨‍🏫 Bảng tổng kết (dành cho thầy)</button></div>
           <div id="class-race-start" style="margin-top:18px"></div>
@@ -816,13 +934,36 @@
         </div>
       </section>
     </main>
+    <!-- ============ MODAL HƯỚNG DẪN (kiểu Clay) ============ -->
+    <div class="modal" id="guideModal" hidden>
+      <div class="backdrop" data-close></div>
+      <div class="sheet" role="dialog" aria-label="Hướng dẫn chơi">
+        <div class="grab"></div>
+        <div class="sheet-head">
+          <h2>📖 Hướng dẫn chơi</h2>
+          <button class="close" data-close aria-label="Đóng">✕</button>
+        </div>
+        <p class="intro">Đọc nhanh 1 phút là chơi được ngay. Chúc em ôn bài vui! 🎮</p>
+        <div class="tip"><span class="t-ico">👆</span><p><b>Đọc câu hỏi rồi chạm vào một đáp án</b> em cho là đúng.</p></div>
+        <div class="tip"><span class="t-ico">⚡</span><p><b>Trả lời càng nhanh điểm càng cao</b> — đúng được 100 điểm, cộng thêm điểm tốc độ!</p></div>
+        <div class="tip"><span class="t-ico">📅</span><p><b>Bài ôn theo tuần có 16 câu</b> gộp cả 2 buổi của tuần, gồm 3 dạng: trắc nghiệm 4 đáp án, đúng/sai và trả lời ngắn (gõ đáp án vào ô trống). Thời gian tính theo độ khó của từng câu (hiện rõ trên mỗi câu): <b>Nhận biết 45 giây, Thông hiểu 1 phút, Vận dụng 1 phút 30 giây</b> — cả bài khoảng 15 phút. Hết giờ câu nào thì câu đó 0 điểm và game tự chuyển sang câu tiếp theo.</p></div>
+        <div class="tip"><span class="t-ico">⏰</span><p><b>Thanh thời gian</b> chạy dọc ở bên trái màn hình, <b>thanh tiến trình</b> chạy dọc ở bên phải (trên điện thoại dọc, hai thanh tự chuyển thành thanh ngang gọn ở phía trên), còn 15 giây cuối của mỗi câu sẽ có <b>tiếng bíp đếm ngược</b>.</p></div>
+        <div class="tip"><span class="t-ico">🔲</span><p><b>Đáp án A B C D xếp thành 2 cột</b> cho gọn trong một màn hình, khỏi phải cuộn xuống mới thấy hết.</p></div>
+        <div class="tip"><span class="t-ico">🔥</span><p><b>Đúng liên tiếp để giữ chuỗi lửa</b>, mỗi câu đúng tiếp theo cộng thêm điểm chuỗi.</p></div>
+        <div class="tip"><span class="t-ico">🎯</span><p><b>Điểm tính theo thang 10</b> — làm đúng hết là tròn 10 điểm!</p></div>
+        <div class="tip"><span class="t-ico">🔀</span><p><b>Bài ôn tuần</b> mỗi lượt <b>trộn thứ tự câu hỏi và vị trí đáp án</b> — chơi lại nhiều lần không sợ thuộc thứ tự hay vị trí! <b>Tab Ôn thi</b> mỗi lượt cũng rút câu hỏi mới từ ngân hàng của kỳ đó.</p></div>
+        <div class="tip"><span class="t-ico">📝</span><p><b>Tab Ôn thi</b> là mục riêng, khác với bài ôn theo tuần: có 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b> — mỗi kỳ có khối <b>6, 7, 8, 9</b>, mỗi lượt rút <b>12 câu trong 15 phút</b> từ ngân hàng câu hỏi của kỳ đó.</p></div>
+        <div class="tip"><span class="t-ico">💡</span><p><b>Sai cũng không sao</b> — game sẽ hiện đáp án đúng kèm giải thích để em nhớ bài.</p></div>
+        <button class="save-btn" data-close>Đã hiểu, chơi thôi! 🎮</button>
+      </div>
+    </div>
 
     <div id="modal-overlay" class="modal-overlay hidden"><div class="modal-card" id="modal-card"></div></div>
     <div id="print-area"></div>
     <script>
     "use strict";
     /* GAME MATH V2 — cấu trúc 5 khối, đọc từ trên xuống:
-       1. KHỐI DỮ LIỆU CÂU HỎI (ngân hàng Toán 6/7/8/9, tuần 10–14 + ôn giữa kì 1)
+       1. KHỐI DỮ LIỆU CÂU HỎI (ngân hàng Toán 6/7/8/9, tuần 10–14 + ngân hàng giữa kì 1 cho Tab Ôn thi GK1)
        2. KHỐI LUẬT CHƠI + CHẤM ĐIỂM (dựng lượt chơi, trộn câu, tính điểm, timer)
        3. KHỐI GIAO DIỆN (màn hình, phản hồi, kết quả, bảng xếp hạng, TV, dark mode)
        4. KHỐI LƯU TRỮ (localStorage, sẵn sàng thay bằng backend — xem đầu khối)
@@ -1084,8 +1225,8 @@
        Thêm tuần mới: thêm vào WEEKS + WEEK_BANKS + WEEK_LEVELS là game tự nhận,
        không cần sửa luật chơi hay giao diện. */
     /* ====== NGÂN HÀNG CÂU HỎI ======
-       Toán 7: 5 đề ôn tập giữa kì 1 (2 đề ôn tập THT + 3 đề tham khảo số 3, 4, 5), mỗi đề 12 câu trắc nghiệm.
-       Toán 8: 5 đề ôn tập giữa kì 1 (Đề 3 cũ + 4 đề tham khảo số 2, 3, 4, 5), mỗi đề 12 câu trắc nghiệm — ngân hàng 60 câu.
+       Toán 7: 5 đề giữa kì 1 (Tab Ôn thi GK1 · 2 đề ôn tập THT + 3 đề tham khảo số 3, 4, 5), mỗi đề 12 câu trắc nghiệm.
+       Toán 8: 5 đề giữa kì 1 (Tab Ôn thi GK1 · Đề 3 cũ + 4 đề tham khảo số 2, 3, 4, 5), mỗi đề 12 câu trắc nghiệm — ngân hàng 60 câu.
        Câu 1–8 của mỗi đề = 0,75 điểm; câu 9–12 = 1 điểm. Mỗi lượt rút 8 câu nhóm 0,75 + 4 câu nhóm 1 = tròn 10 điểm. */
     var SETS7 = [
       { name:"Đề ôn tập 1", qs:[
@@ -2515,7 +2656,7 @@
     /* ====== Trạng thái game ====== */
     var TOTAL_Q = 12, TOTAL_TIME = 900; /* 12 câu = 15 phút, chia theo độ khó: 45 giây / 60 giây / 90 giây */
     var curBank = null, curCls = "";
-    var gameMode = "mid", curWeek = 10, bonusScore = 0, curPeriod = "";
+    var gameMode = "week", curWeek = 10, bonusScore = 0, curPeriod = "";
     var order = [], idx = 0, score = 0, grade = 0, streak = 0, bestStreak = 0, correctCount = 0;
     var timerId = null, timeLeft = 75, curTime = 75, answered = false, results = [];
 
@@ -2779,34 +2920,52 @@
         });
         list.appendChild(b);
       });
-      var hasMid = !!BANKS[curCls];
-      var mid = document.createElement("button");
-      mid.className = "week-card" + (hasMid ? "" : " locked");
-      mid.innerHTML = '<span class="wic">🎓</span>' +
-        '<span class="wt"><b>Ôn tập giữa kì 1</b>' +
-        '<span>Ngân hàng 60 câu · mỗi lượt rút 12 câu · 15 phút · thang điểm 10</span></span>' +
-        '<span class="week-tag ' + (hasMid ? "mid" : "lock") + '">' + (hasMid ? "▶ Chơi ngay" : "Sắp có") + "</span>";
-      mid.addEventListener("click", function(){
-        ac(); sndClick();
-        if(hasMid){ gameMode = "mid"; curBank = BANKS[curCls]; startGame(); }
-        else { weekNote("🔒 Mục Ôn tập giữa kì 1 của Toán " + curCls + " chưa có ngân hàng câu hỏi nghen em — mình ôn theo tuần trước nè! 🦉"); }
-      });
-      list.appendChild(mid);
       var wb = $("week-board");
       if(wb){ wb.innerHTML = gmv2BoardHTML(curCls, gmv2LatestWeekWithResults(curCls), "🏆 Bảng xếp hạng"); }
     }
     function selectGrade(g){
       ac(); sndClick();
+      selectedGrade = g;
+      document.querySelectorAll("#gradeChips .chip").forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-grade") === g); });
       curCls = g;
       curBank = BANKS[g] || null;
       $("week-title").textContent = GRADE_META[g].icon + " Toán " + g + " — Chọn bài ôn";
       renderWeekList();
       show("week");
     }
-    $("grade-btn-6").addEventListener("click", function(){ selectGrade("6"); });
-    $("grade-btn-7").addEventListener("click", function(){ selectGrade("7"); });
-    $("grade-btn-8").addEventListener("click", function(){ selectGrade("8"); });
-    $("grade-btn-9").addEventListener("click", function(){ selectGrade("9"); });
+    /* Màn hình chính kiểu Clay: chips chỉ CHỌN khối (chưa vào bài) — khối đã chọn
+       lọc gợi ý tên ở form bên dưới; thẻ chế độ mới vào bài. */
+    var selectedGrade = ""; /* khối đã chọn ở màn hình chính (chips) */
+    function gmv2GradeOfCls(cls){ var m = String(cls || "").match(/^(\d)/); return m ? m[1] : ""; }
+    function gmv2SelectGradeChip(g){
+      selectedGrade = g; curCls = g;
+      document.querySelectorAll("#gradeChips .chip").forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-grade") === g); });
+      var fc = $("player-form-card"); if(fc) fc.classList.remove("hidden");
+      var mh = $("mode-hint"); if(mh) mh.textContent = "";
+      gmv2RenderNamePicker();
+      gmv2RenderClassPicker();
+    }
+    $("grade-btn-6").addEventListener("click", function(){ ac(); sndClick(); gmv2SelectGradeChip("6"); });
+    $("grade-btn-7").addEventListener("click", function(){ ac(); sndClick(); gmv2SelectGradeChip("7"); });
+    $("grade-btn-8").addEventListener("click", function(){ ac(); sndClick(); gmv2SelectGradeChip("8"); });
+    $("grade-btn-9").addEventListener("click", function(){ ac(); sndClick(); gmv2SelectGradeChip("9"); });
+    $("btn-week-mode").addEventListener("click", function(){
+      ac(); sndClick();
+      if(!selectedGrade){
+        var n = $("mode-hint");
+        if(n) n.textContent = "👆 Em bấm chọn khối (6, 7, 8 hay 9) ở trên trước nghen!";
+        var gc = $("gradeChips"); if(gc) gc.scrollIntoView({ behavior:"smooth", block:"center" });
+        return;
+      }
+      selectGrade(selectedGrade);
+    });
+    /* Nút "?" mở modal hướng dẫn (kiểu Clay). */
+    function gmv2OpenGuide(){ var m = $("guideModal"); if(m){ m.hidden = false; document.body.style.overflow = "hidden"; } }
+    function gmv2CloseGuide(){ var m = $("guideModal"); if(m){ m.hidden = true; document.body.style.overflow = ""; } }
+    var _gb = $("btn-guide"); if(_gb) _gb.addEventListener("click", function(){ ac(); sndClick(); gmv2OpenGuide(); });
+    var _gm = $("guideModal");
+    if(_gm){ _gm.querySelectorAll("[data-close]").forEach(function(el){ el.addEventListener("click", function(){ sndClick(); gmv2CloseGuide(); }); }); }
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ var m = $("guideModal"); if(m && !m.hidden) gmv2CloseGuide(); } });
     $("btn-back-home").addEventListener("click", function(){ sndClick(); show("start"); });
 
     /* ----- Tab Ôn thi: 4 kỳ thi × khối 6–9, riêng với bài ôn theo tuần.
@@ -3245,6 +3404,8 @@
       }
       return { name:name, cls:cls, school:school || GMV2_SCHOOL_DEFAULT };
     }
+
+
     function gmv2WeakTopics(){
       var counts = {};
       order.forEach(function(item, i){
@@ -3303,15 +3464,15 @@
       return (a.bonus||0) - (b.bonus||0);
     }
     /* Bảng xếp hạng top 10 của một tuần + khối: điểm cao nhất mỗi học sinh,
-       hòa thì xét số câu đúng rồi điểm thưởng. weekNum null = ôn giữa kì 1. */
+       hòa thì xét số câu đúng rồi điểm thưởng. */
     function gmv2BoardHTML(grade, weekNum, titlePrefix, examLabel){
-      var label = weekNum != null ? ("Tuần " + weekNum) : (examLabel ? examLabel : "Giữa kì 1");
+      var label = weekNum != null ? ("Tuần " + weekNum) : (examLabel ? examLabel : "Ôn tập");
       var map = {};
       gmv2Load().forEach(function(r){
         if(r.grade !== grade) return;
         if(weekNum != null){ if(r.mode !== "week" || r.week !== weekNum) return; }
         else if(examLabel){ if(r.mode !== "exam" || r.label !== ("Toán " + grade + " · " + examLabel)) return; }
-        else if(r.mode !== "mid") return;
+        else return; /* khong con che do On GK1 doc lap — chi con tuan / ky thi */
         var k = r.name + "|" + r.cls + "|" + (r.school || GMV2_SCHOOL_DEFAULT);
         if(!map[k] || gmv2Better(r, map[k]) > 0) map[k] = r;
       });
@@ -3515,9 +3676,18 @@
     (function gmv2Init(){
       try{
         var raw = localStorage.getItem(GMV2_PLAYER);
-        if(raw){ var p = JSON.parse(raw); if(p.name && $("player-name")) $("player-name").value = p.name; if(p.cls && $("player-class")) $("player-class").value = p.cls; if(p.school && $("player-school")) $("player-school").value = p.school; }
+        if(raw){ var p = JSON.parse(raw);
+          if(p.name && $("player-name")) $("player-name").value = p.name;
+          if(p.cls && $("player-class")) $("player-class").value = p.cls;
+          if(p.school && $("player-school")) $("player-school").value = p.school;
+          if(p.cls){ var g = gmv2GradeOfCls(p.cls);
+            if(g){ selectedGrade = g; curCls = g;
+              document.querySelectorAll("#gradeChips .chip").forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-grade") === g); });
+              var fc = $("player-form-card"); if(fc) fc.classList.remove("hidden");
+            }
+          }
+        }
       }catch(e){}
-      gmv2RenderNamePicker();
       gmv2RenderClassRaceStart();
     })();
 
@@ -3588,68 +3758,101 @@
       if(!r) return "";
       return r.code || gmv2FindRosterCode(r.name, r.cls) || "";
     }
-    /* ---------- Tìm tên học sinh (mặt học sinh — CHỈ HIỆN TÊN, ẨN DANH SÁCH) ----------
-       Danh sách lớp chỉ nằm trong dữ liệu (database), KHÔNG hiện thành danh sách
-       cho học sinh xem. Sau khi ghi lớp, em gõ tên vào ô tìm kiếm (từ 2 ký tự)
-       thì app mới hiện tối đa 10 tên khớp để em bấm chọn — tìm là ra em đó.
-       KHÔNG hiện mã định danh, KHÔNG hiện ngày sinh ở mặt học sinh.
-       Ô nhập tên tay vẫn giữ làm phương án dự phòng (lớp không có trong danh sách, vd khối 9). */
+    /* ---------- Gợi ý tên học sinh (mặt học sinh — CHỈ HIỆN TÊN, ẨN DANH SÁCH) ----------
+       Danh sách lớp chỉ nằm trong dữ liệu (database), KHÔNG hiện thành danh sách cho học sinh xem.
+       Sau khi chọn khối, em gõ tên vào ô Họ tên (từ 2 ký tự) thì app mới hiện tối đa 10 tên khớp
+       trong khối đó để em bấm chọn — tìm là ra em đó. Tên trùng nhau hiện kèm lớp để phân biệt.
+       KHÔNG hiện mã định danh, KHÔNG hiện ngày sinh ở mặt học sinh. */
     function gmv2RenderNamePicker(){
-      var listBox = $("name-picker-list"), note = $("name-picker-note");
-      if(!listBox) return;
-      var clsRaw = ($("player-class") && $("player-class").value || "").trim();
-      var cls = gmv2NormCls(clsRaw);
-      var q = gmv2NormName(($("name-picker-search") && $("name-picker-search").value || ""));
-      var roster = gmv2RosterEffective();
-      var classes = {};
-      roster.forEach(function(r){ classes[gmv2NormCls(r.cls)] = true; });
-      if(!clsRaw){
-        listBox.innerHTML = "";
-        if(note) note.textContent = "Em ghi lớp vào ô trên, rồi gõ tên vào ô tìm kiếm để tìm tên của mình nhé.";
-        return;
-      }
-      if(!classes[cls]){
-        listBox.innerHTML = "";
-        if(note) note.textContent = "Lớp " + clsRaw + " chưa có danh sách sẵn — em gõ tên vào ô Họ tên ở trên nhé.";
-        return;
-      }
-      /* Ẩn danh sách: KHÔNG hiện toàn bộ tên của lớp. Chỉ khi em gõ từ khóa
-         (từ 2 ký tự trở lên) mới hiện tối đa 10 tên khớp — tìm là ra em đó. */
+      var inp = $("player-name"), listBox = $("name-picker-list"), note = $("name-picker-note");
+      if(!inp || !listBox) return;
+      var q = gmv2NormName(inp.value || "");
       if(!q){
-        listBox.innerHTML = "";
-        if(note) note.textContent = "Em gõ tên vào ô tìm kiếm ở trên để tìm tên của mình nhé.";
+        listBox.innerHTML = ""; listBox.style.display = "none";
+        if(note) note.textContent = selectedGrade ? "Gõ tên để tìm trong khối " + selectedGrade + " nhé." : "Gõ tên để tìm nhé.";
         return;
       }
       if(q.length < 2){
-        listBox.innerHTML = "";
+        listBox.innerHTML = ""; listBox.style.display = "none";
         if(note) note.textContent = "Em gõ thêm vài chữ cái để tìm tên nhé.";
         return;
       }
-      var names = roster.filter(function(r){ return gmv2NormCls(r.cls) === cls; })
-        .map(function(r){ return r.name; })
-        .filter(function(n){ return gmv2NormName(n).indexOf(q) >= 0; });
-      if(!names.length){
-        listBox.innerHTML = "";
-        if(note) note.textContent = "Không thấy tên nào khớp — em kiểm tra lại hoặc gõ tên vào ô Họ tên ở trên nhé.";
+      var roster = gmv2RosterEffective();
+      var matches = roster.filter(function(r){
+        if(selectedGrade && gmv2GradeOfCls(r.cls) !== selectedGrade) return false;
+        return gmv2NormName(r.name).indexOf(q) >= 0;
+      });
+      if(!matches.length){
+        listBox.innerHTML = ""; listBox.style.display = "none";
+        if(note) note.textContent = selectedGrade
+          ? "Không thấy tên nào khớp trong khối " + selectedGrade + " — em kiểm tra lại hoặc gõ tên đầy đủ vào ô nhé."
+          : "Không thấy tên nào khớp — em kiểm tra lại hoặc gõ tên đầy đủ vào ô nhé.";
         return;
       }
-      var total = names.length;
-      var shown = names.slice(0, 10);
-      listBox.innerHTML = shown.map(function(n){
-        return "<button type=\"button\" class=\"name-pick-btn\" data-name=\"" + escHtml(n) + "\">" + escHtml(n) + "</button>";
+      var total = matches.length;
+      var shown = matches.slice(0, 10);
+      listBox.innerHTML = shown.map(function(r){
+        return "<button type=\"button\" class=\"name-pick-btn\" data-name=\"" + escHtml(r.name) + "\" data-cls=\"" + escHtml(r.cls) + "\">" + escHtml(r.name) + " · Lớp " + escHtml(r.cls) + "</button>";
       }).join("");
+      listBox.style.display = "";
       if(note) note.textContent = total > 10
         ? "Tìm thấy " + total + " em — chỉ hiện 10 em đầu, em gõ thêm để thu hẹp nhé."
         : "Tìm thấy " + total + " em — bấm vào tên của em nhé.";
       var btns = listBox.querySelectorAll(".name-pick-btn");
       for(var i=0;i<btns.length;i++){
         btns[i].addEventListener("click", function(){
-          var nm = this.getAttribute("data-name");
+          var nm = this.getAttribute("data-name"), cls = this.getAttribute("data-cls");
           if($("player-name")) $("player-name").value = nm;
           if($("player-class")) $("player-class").value = cls;
-          gmv2SavePlayer({ name: nm, cls: cls, school: ($("player-school") && $("player-school").value || "").trim() });
+          gmv2SavePlayer({ name: nm, cls: cls, school: ($("player-school") && $("player-school").value || "").trim() || GMV2_SCHOOL_DEFAULT });
+          listBox.innerHTML = ""; listBox.style.display = "none";
+          if(note) note.textContent = "✅ Đã chọn: " + nm + " · Lớp " + cls;
           var sn = $("player-saved-note");
           if(sn) sn.textContent = "✅ Đã chọn: " + nm + " (" + cls + ")";
+          sndClick();
+        });
+      }
+    }
+
+
+    /* ---------- Gợi ý lớp (theo khối đã chọn) ----------
+       Khối 7 → 7/11, 7/20; khối 8 → 8/13, 8/15, 8/18 (lấy từ danh sách 244 em).
+       Khối 6/9 chưa có danh sách → gõ tự do. Gõ để lọc, bấm để chọn. */
+    function gmv2RenderClassPicker(){
+      var inp = $("player-class"), listBox = $("class-picker-list"), note = $("class-picker-note");
+      if(!inp || !listBox) return;
+      var roster = gmv2RosterEffective();
+      var classes = [];
+      roster.forEach(function(r){
+        if(selectedGrade && gmv2GradeOfCls(r.cls) !== selectedGrade) return;
+        var c = gmv2NormCls(r.cls);
+        if(classes.indexOf(c) < 0) classes.push(c);
+      });
+      classes.sort();
+      var q = gmv2NormCls(inp.value || "");
+      if(!classes.length){
+        listBox.innerHTML = ""; listBox.style.display = "none";
+        if(note) note.textContent = selectedGrade ? "Khối " + selectedGrade + " chưa có danh sách lớp sẵn — em gõ tên lớp tự do nhé." : "";
+        return;
+      }
+      var shown = classes.filter(function(c){ return !q || gmv2NormCls(c).indexOf(q) >= 0; });
+      if(!shown.length){
+        listBox.innerHTML = ""; listBox.style.display = "none";
+        if(note) note.textContent = "Không có lớp nào khớp — em gõ tên lớp đầy đủ nhé.";
+        return;
+      }
+      listBox.innerHTML = shown.map(function(c){
+        return "<button type=\"button\" class=\"name-pick-btn\" data-cls=\"" + escHtml(c) + "\">Lớp " + escHtml(c) + "</button>";
+      }).join("");
+      listBox.style.display = "";
+      if(note) note.textContent = "Bấm vào lớp của em nhé.";
+      var btns = listBox.querySelectorAll(".name-pick-btn");
+      for(var i=0;i<btns.length;i++){
+        btns[i].addEventListener("click", function(){
+          var cls = this.getAttribute("data-cls");
+          inp.value = cls;
+          listBox.innerHTML = ""; listBox.style.display = "none";
+          if(note) note.textContent = "✅ Lớp " + cls;
           sndClick();
         });
       }
@@ -3668,13 +3871,13 @@
       }
       if($("player-name")) $("player-name").value = entry.name;
       if($("player-class")) $("player-class").value = entry.cls;
-      gmv2SavePlayer({ name: entry.name, cls: entry.cls, school: ($("player-school") && $("player-school").value || "").trim() });
+      gmv2SavePlayer({ name: entry.name, cls: entry.cls, school: ($("player-school") && $("player-school").value || "").trim() || GMV2_SCHOOL_DEFAULT });
       inp.value = "";
       if(note) note.textContent = "✅ Đã nhận ra: " + entry.name + " (" + entry.cls + ") — mã đã tự xóa khỏi ô này.";
       var sn = $("player-saved-note");
       if(sn) sn.textContent = "✅ Đã chọn: " + entry.name + " (" + entry.cls + ")";
-      gmv2RenderNamePicker();
     }
+
     /* ---------- Tìm kiếm học sinh (mặt thầy — bảng tổng kết) ----------
        Gõ tên (khớp một phần, không phân biệt hoa/thường, không dấu cũng được)
        hoặc mã định danh (đúng 10 chữ số) → hiện thẻ thông tin của học sinh đó:
@@ -4307,10 +4510,10 @@
     $("roster-file").addEventListener("change", function(){ gmv2HandleRosterFile(this.files && this.files[0]); this.value = ""; });
     /* Chọn tên học sinh + đăng nhập bằng mã định danh (mặt học sinh) + tìm kiếm (mặt thầy) */
     (function(){
+      var pn = $("player-name");
+      if(pn){ pn.addEventListener("input", function(){ gmv2RenderNamePicker(); }); pn.addEventListener("focus", function(){ gmv2RenderNamePicker(); }); }
       var pc = $("player-class");
-      if(pc) pc.addEventListener("input", function(){ gmv2RenderNamePicker(); });
-      var ps = $("name-picker-search");
-      if(ps) ps.addEventListener("input", function(){ gmv2RenderNamePicker(); });
+      if(pc){ pc.addEventListener("input", function(){ gmv2RenderClassPicker(); }); pc.addEventListener("focus", function(){ gmv2RenderClassPicker(); }); }
       var pcode = $("player-code");
       if(pcode) pcode.addEventListener("input", function(){ gmv2CodeLogin(); });
       var ts = $("teacher-search");
