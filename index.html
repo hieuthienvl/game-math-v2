@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>Game Math v2 · THCS Hồ Văn Long</title>
-    <meta name="description" content="Game Math — Math game for everybody: mini game trắc nghiệm Toán 7, Toán 8, Toán 9 — ôn theo tuần (mỗi tuần 16 câu gộp 2 buổi: trắc nghiệm 4 đáp án, đúng/sai, trả lời ngắn) và ôn tập giữa kì 1 rút 12 câu từ ngân hàng 60 câu, thang điểm 10." />
+    <meta name="description" content="Game Math — Math game for everybody: mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (mỗi tuần 16 câu gộp 2 buổi: trắc nghiệm 4 đáp án, đúng/sai, trả lời ngắn) và ôn tập giữa kì 1 rút 12 câu từ ngân hàng 60 câu, thang điểm 10." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Game Math" />
-    <meta property="og:description" content="Math game for everybody — Mini game trắc nghiệm Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và ôn tập giữa kì 1 rút 12 câu, chấm theo thang điểm 10." />
+    <meta property="og:description" content="Math game for everybody — Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và ôn tập giữa kì 1 rút 12 câu, chấm theo thang điểm 10." />
     <meta name="twitter:title" content="Game Math" />
-    <meta name="twitter:description" content="Mini game trắc nghiệm Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và ôn tập giữa kì 1 rút 12 câu, chấm theo thang điểm 10." />
+    <meta name="twitter:description" content="Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và ôn tập giữa kì 1 rút 12 câu, chấm theo thang điểm 10." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -93,8 +93,28 @@
         background:var(--card);border:3px solid var(--line);border-radius:28px;
         box-shadow:var(--shadow);padding:28px 22px 30px;text-align:center;margin-top:10px;
       }
-      .mascot-hero{width:190px;max-width:55vw;height:auto;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(38,49,78,.18))}
+      @keyframes dance{0%,100%{transform:translateX(0) translateY(0) rotate(0deg)}25%{transform:translateX(-16px) translateY(-12px) rotate(-6deg)}50%{transform:translateX(0) translateY(-18px) rotate(0deg)}75%{transform:translateX(16px) translateY(-12px) rotate(6deg)}}
+      .mascot-hero{width:190px;max-width:55vw;height:auto;animation:dance 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(38,49,78,.18));cursor:pointer;touch-action:manipulation}
+      .mascot-hint{font-size:.92rem;color:var(--ink-soft);font-weight:700;margin:2px 0 0;animation:hintbob 1.8s ease-in-out infinite}
+      @keyframes hintbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
       @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+      /* ---------- CÚ VÀNG: 7 ĐỘNG TÁC — chạm vào là đổi dáng ---------- */
+      .mascot-hero,.mascot-end,.q-mascot{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+      .act-jump{animation:actJump .7s ease !important}
+      @keyframes actJump{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-24px) scale(1.04,.94)}55%{transform:translateY(0) scale(.94,1.1)}75%{transform:translateY(-12px) scale(1.02,.97)}100%{transform:translateY(0) scale(1,1)}}
+      .act-dance{animation:actDance 1.2s ease-in-out !important}
+      @keyframes actDance{0%,100%{transform:translateX(0) translateY(0) rotate(0deg)}25%{transform:translateX(-14px) translateY(-10px) rotate(-9deg)}50%{transform:translateX(0) translateY(-16px) rotate(0deg)}75%{transform:translateX(14px) translateY(-10px) rotate(9deg)}}
+      .act-peck{animation:actPeck .8s ease-in-out !important;transform-origin:50% 92%}
+      @keyframes actPeck{0%,100%{transform:rotate(0deg) translateY(0)}25%{transform:rotate(20deg) translateY(8px)}45%{transform:rotate(26deg) translateY(12px)}65%{transform:rotate(14deg) translateY(5px)}80%{transform:rotate(24deg) translateY(10px)}}
+      .act-drink{animation:actDrink 1.1s ease-in-out !important;transform-origin:50% 92%}
+      @keyframes actDrink{0%,100%{transform:rotate(0deg) translateY(0)}30%{transform:rotate(22deg) translateY(9px) scaleY(.97)}60%{transform:rotate(24deg) translateY(11px) scaleY(.94)}75%{transform:rotate(18deg) translateY(7px) scaleY(.98)}}
+      .act-flap{animation:actFlap .8s ease-in-out !important}
+      @keyframes actFlap{0%,100%{transform:scale(1,1) translateY(0)}25%{transform:scale(1.1,.8) translateY(2px)}50%{transform:scale(.93,1.12) translateY(-10px)}75%{transform:scale(1.1,.8) translateY(2px)}}
+      .act-wave{animation:actWave 1s ease-in-out !important;transform-origin:50% 92%}
+      @keyframes actWave{0%,100%{transform:rotate(0deg)}20%{transform:rotate(-13deg) translateY(-4px)}40%{transform:rotate(11deg) translateY(-4px)}60%{transform:rotate(-9deg)}80%{transform:rotate(7deg)}}
+      .act-spin{animation:actSpin .9s ease-in-out !important}
+      @keyframes actSpin{0%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(180deg) translateY(-16px)}100%{transform:rotate(360deg) translateY(0)}}
+      .act-sad{animation:shake .45s ease !important}
       .game-title{font-size:clamp(2rem,8vw,3.1rem);line-height:1.08;margin:6px 0 2px;font-weight:800}
       .game-title .c1{color:var(--coral)} .game-title .c2{color:var(--orange)}
       .game-title .c3{color:var(--teal)} .game-title .c4{color:var(--blue)} .game-title .c5{color:var(--pink)}
@@ -150,7 +170,7 @@
       .cls-note{color:var(--ink-soft);font-size:.92rem;margin:8px 0 2px;line-height:1.45}
 
       /* ---------- CHỌN KHỐI & DANH SÁCH TUẦN ---------- */
-      .grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto 6px}
+      .grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;margin:0 auto 6px}
       @media (max-width:480px){.grade-grid{grid-template-columns:1fr;gap:10px}}
       .grade-btn{
         font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.5rem;color:#fff;
@@ -159,7 +179,7 @@
       }
       .grade-btn small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:.88rem;opacity:.92;margin-top:3px}
       .grade-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(38,49,78,.25)}
-      .g7{background:var(--green-dark)} .g8{background:var(--blue)} .g9{background:#8A5CF6}
+      .g6{background:#E8590C} .g7{background:var(--green-dark)} .g8{background:var(--blue)} .g9{background:#8A5CF6}
       .week-wrap{max-width:560px;margin:10px auto 0;text-align:left}
       .week-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
       .week-head h2{font-size:clamp(1.5rem,6vw,2rem);margin:0;font-weight:800}
@@ -213,6 +233,36 @@
       .btn-check:active{transform:translateY(3px);box-shadow:0 2px 0 #0B8578}
       .btn-check:disabled{opacity:.5;cursor:default}
       .short-hint{color:var(--ink-soft);font-size:.95rem;margin-top:9px;line-height:1.45}
+      /* ---------- BÀN PHÍM KÝ HIỆU TOÁN (ô trả lời ngắn) ---------- */
+      .sym-kb{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
+      .sym-key{
+        font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:1.15rem;
+        color:var(--ink);background:var(--bg-soft);border:2.5px solid var(--line);
+        border-radius:12px;padding:7px 14px;box-shadow:0 3px 0 rgba(38,49,78,.12);
+      }
+      .sym-key:active{transform:translateY(2px);box-shadow:none}
+      .sym-key:disabled{opacity:.5;cursor:default}
+      body.tv .sym-key{font-size:1.5rem;min-width:58px;padding:12px 16px}
+      /* ---------- TAB ÔN THI ---------- */
+      .exam-tab-btn{width:100%;max-width:520px;margin:2px auto 0;display:block;background:var(--teal)}
+      .exam-period{
+        background:var(--card);border:3px solid var(--line);border-radius:20px;
+        padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);
+      }
+      .exam-head{display:flex;align-items:flex-start;gap:12px}
+      .exam-ic{font-size:2rem;flex:none}
+      .exam-head b{font-family:"Baloo 2",sans-serif;font-size:1.25rem;display:block;line-height:1.3}
+      .exam-head span{color:var(--ink-soft);font-size:.95rem;line-height:1.4;display:block}
+      .exam-grades{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+      .exam-grade-btn{
+        flex:1;min-width:110px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem;
+        color:#fff;background:var(--blue);border-radius:16px;padding:11px 8px 9px;line-height:1.25;
+        box-shadow:0 4px 0 rgba(38,49,78,.22);
+      }
+      .exam-grade-btn small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:.82rem;opacity:.92;margin-top:2px}
+      .exam-grade-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(38,49,78,.22)}
+      .exam-grade-btn.locked{background:var(--ink-soft);opacity:.75}
+      .exam-note-txt{color:var(--ink-soft);font-size:.92rem;line-height:1.45;margin:11px 0 0}
       body.tv .short-input{font-size:1.7rem;padding:16px 20px}
       body.tv .btn-check{font-size:1.5rem;padding:16px 34px}
       .ans.tf-yes .letter{background:var(--green-dark)}
@@ -323,9 +373,7 @@
       .q-card{background:var(--card);border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px 22px;position:relative;animation:slidein .35s ease}
       @keyframes slidein{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
       .q-head{display:flex;gap:12px;align-items:flex-start}
-      .q-mascot{width:74px;height:74px;object-fit:cover;border-radius:50%;border:3px solid var(--yellow);flex:none;background:#FFF8EC}
-      .q-mascot.jump{animation:jump .55s ease}
-      .q-mascot.sad{animation:shake .45s ease}
+      .q-mascot{width:74px;height:74px;object-fit:contain;flex:none;background:transparent;border:none;border-radius:0}
       @keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-16px) rotate(-5deg)}70%{transform:translateY(2px)}100%{transform:none}}
       .bubble{
         position:relative;background:var(--bg-soft);border:2px solid var(--line);border-radius:16px;
@@ -540,13 +588,15 @@
       <section id="screen-start">
         <div class="start-card">
           <img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" />
+          <p class="mascot-hint">👆 Chạm vào cú nè — mỗi lần chạm là một trò mới!</p>
           <p class="school-eyebrow">🏫 TRƯỜNG THCS HỒ VĂN LONG · TỔ TOÁN</p>
           <h1 class="game-title"><span class="c1">Game</span> <span class="c3">Math</span> <span class="c3">🎮</span></h1>
-          <p class="teacher-line">Game ôn tập Toán 7 • 8 • 9 — Thầy Phan Hiếu Thiện</p>
-          <p class="subtitle">Chọn khối của em, rồi chọn bài ôn theo tuần hoặc ôn tập giữa kì 1 nè!</p>
+          <p class="teacher-line">Game ôn tập Toán 6 • 7 • 8 • 9 — Thầy Phan Hiếu Thiện</p>
+          <p class="subtitle">Chọn khối của em, rồi chọn bài ôn theo tuần, ôn tập giữa kì 1, hoặc vào Tab Ôn thi (4 kỳ thi, khối 6–9) nè!</p>
           <div class="chips">
             <span class="chip">📅 Ôn theo tuần: 16 câu · khoảng 15 phút</span>
             <span class="chip">🎲 Ôn giữa kì 1: rút 12 câu · 15 phút</span>
+            <span class="chip">📝 Ôn thi: 4 kỳ · khối 6–9</span>
             <span class="chip">🎯 Tổng thang điểm 10</span>
             <span class="chip">🏆 Có điểm &amp; sao</span>
           </div>
@@ -559,6 +609,7 @@
             <div><span class="ric">🔥</span><span>Đúng liên tiếp để giữ <b>chuỗi lửa</b>, mỗi câu đúng tiếp theo cộng thêm điểm chuỗi.</span></div>
             <div><span class="ric">🎯</span><span>Điểm tính theo <b>thang 10</b> — làm đúng hết là tròn 10 điểm!</span></div>
             <div><span class="ric">🔀</span><span>Bài ôn giữa kì 1 mỗi lượt <b>rút câu hỏi mới từ ngân hàng</b>; bài ôn tuần mỗi lượt <b>trộn thứ tự câu hỏi và vị trí đáp án</b> — chơi lại nhiều lần không sợ thuộc thứ tự hay vị trí!</span></div>
+            <div><span class="ric">📝</span><span><b>Tab Ôn thi</b> là mục riêng, khác với bài ôn theo tuần: có 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b> — mỗi kỳ có khối <b>6, 7, 8, 9</b>, mỗi lượt rút <b>12 câu trong 15 phút</b> từ ngân hàng câu hỏi của kỳ đó.</span></div>
             <div><span class="ric">💡</span><span>Sai cũng không sao — game sẽ hiện <b>đáp án đúng kèm giải thích</b> để em nhớ bài.</span></div>
           </div>
           <div class="player-box">
@@ -590,10 +641,12 @@
           </div>
           <p style="font-weight:700;font-size:1.15rem;margin:0 0 14px">📚 Em học khối nào? Bấm vào khối của em nè:</p>
           <div class="grade-grid">
+            <button class="grade-btn g6" id="grade-btn-6" type="button">📕 Toán 6<small>Ôn theo tuần</small></button>
             <button class="grade-btn g7" id="grade-btn-7" type="button">📗 Toán 7<small>Ôn theo tuần + giữa kì 1</small></button>
             <button class="grade-btn g8" id="grade-btn-8" type="button">📘 Toán 8<small>Ôn theo tuần + giữa kì 1</small></button>
             <button class="grade-btn g9" id="grade-btn-9" type="button">📙 Toán 9<small>Ôn theo tuần</small></button>
           </div>
+          <div><button class="grade-btn exam-tab-btn" id="btn-exam-tab" type="button">📝 Tab Ôn thi — Giữa kì 1 · Cuối kì 1 · Giữa kì 2 · Cuối kì 2<small>Ôn thi riêng từng kỳ · khối 6–9 · mỗi lượt 12 câu · 15 phút</small></button></div>
           <div><button class="btn-ghost" id="btn-mine" type="button" style="margin:16px 6px 0 0">📊 Kết quả của em</button><button class="btn-ghost" id="btn-tv-start" type="button" style="margin:16px 0 0">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button></div>
           <div><button class="btn-ghost" id="btn-teacher" type="button" style="margin:10px 0 0">👨‍🏫 Bảng tổng kết (dành cho thầy)</button></div>
           <div id="class-race-start" style="margin-top:18px"></div>
@@ -612,6 +665,21 @@
             <div class="week-note hidden" id="week-note"></div>
             <div id="week-list"></div>
             <div id="week-board"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB ÔN THI -->
+      <section id="screen-exam" class="hidden">
+        <div class="start-card" style="text-align:left">
+          <div class="week-wrap" style="margin-top:0">
+            <div class="week-head">
+              <button class="btn-back" id="btn-back-home-exam" type="button">⬅️ Trang chủ</button>
+              <h2>📝 Tab Ôn thi</h2>
+            </div>
+            <p style="color:var(--ink-soft);margin:0 0 16px;line-height:1.5">Tab ôn thi riêng, khác với bài ôn theo tuần: 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b>. Mỗi kỳ có khối <b>6, 7, 8, 9</b>; mỗi lượt rút <b>12 câu trong 15 phút</b>, thang điểm 10. Bấm vào khối để chơi ngay; mục nào ghi <b>“Sắp có”</b> là thầy chưa đưa đề lên nghen.</p>
+            <div class="week-note hidden" id="exam-note"></div>
+            <div id="exam-list"></div>
           </div>
         </div>
       </section>
@@ -754,7 +822,7 @@
     <script>
     "use strict";
     /* GAME MATH V2 — cấu trúc 5 khối, đọc từ trên xuống:
-       1. KHỐI DỮ LIỆU CÂU HỎI (ngân hàng Toán 7/8/9, tuần 10–14 + ôn giữa kì 1)
+       1. KHỐI DỮ LIỆU CÂU HỎI (ngân hàng Toán 6/7/8/9, tuần 10–14 + ôn giữa kì 1)
        2. KHỐI LUẬT CHƠI + CHẤM ĐIỂM (dựng lượt chơi, trộn câu, tính điểm, timer)
        3. KHỐI GIAO DIỆN (màn hình, phản hồi, kết quả, bảng xếp hạng, TV, dark mode)
        4. KHỐI LƯU TRỮ (localStorage, sẵn sàng thay bằng backend — xem đầu khối)
@@ -1412,6 +1480,264 @@
       "7": { short:"Toán 7", icon:"📗", sets: SETS7 },
       "8": { short:"Toán 8", icon:"📘", sets: SETS8 }
     };
+    /* ================= TAB ÔN THI — NGÂN HÀNG CÂU HỎI CUỐI KỲ 1 =================
+       Mỗi đề 12 câu trắc nghiệm (8 câu đầu 0,75đ + 4 câu sau 1đ), dùng chung luật rút đề
+       của buildRound: mỗi lượt rút 8 + 4 câu, trộn thứ tự + vị trí đáp án, 15 phút.
+       Toán 7/8 bám ma trận CK1 thật (tóm tắt CK1 Toán 7–8, 27/11/2026).
+       Toán 9 theo chương trình KNTT HK1 (chưa có đề mẫu CK1 Toán 9).
+       Toán 6 theo chương trình KNTT HK1 (số tự nhiên · tính chia hết · số nguyên). */
+    var EXAM_CK1_7_A = [
+      { q:"Số đối của số hữu tỉ $-\\frac{3}{5}$ là:", lvl:1,
+        opts:["$\\frac{3}{5}$","$-\\frac{5}{3}$","$\\frac{5}{3}$","$-\\frac{3}{5}$"], correct:0,
+        explain:"Hai số đối nhau có tổng bằng $0$. Số đối của $-\\frac{3}{5}$ là $\\frac{3}{5}$." },
+      { q:"Căn bậc hai số học của $25$ bằng:", lvl:1,
+        opts:["$5$","$-5$","$\\pm 5$","$50$"], correct:0,
+        explain:"$5^2=25$ nên $\\sqrt{25}=5$." },
+      { q:"Hai góc kề bù có tổng số đo bằng:", lvl:1,
+        opts:["$90^\\circ$","$180^\\circ$","$360^\\circ$","$45^\\circ$"], correct:1,
+        explain:"Hai góc kề bù vừa kề nhau vừa bù nhau nên tổng số đo bằng $180^\\circ$." },
+      { q:"Mặt bên của hình lăng trụ đứng tam giác là hình gì?", lvl:1,
+        opts:["Hình tam giác","Hình chữ nhật","Hình vuông","Hình bình hành"], correct:1,
+        explain:"Các mặt bên của hình lăng trụ đứng đều là hình chữ nhật." },
+      { q:"Kết quả của phép tính $\\frac{3}{7}\\cdot\\left(-\\frac{1}{9}\\right)+\\frac{3}{7}\\cdot\\left(-\\frac{2}{3}\\right)$ bằng:", lvl:2,
+        opts:["$-\\frac{1}{3}$","$\\frac{1}{3}$","$-\\frac{7}{9}$","$-\\frac{1}{7}$"], correct:0,
+        explain:"$\\frac{3}{7}\\cdot\\left(-\\frac{1}{9}-\\frac{2}{3}\\right)=\\frac{3}{7}\\cdot\\left(-\\frac{7}{9}\\right)=-\\frac{1}{3}$." },
+      { q:"Làm tròn $\\sqrt{5}$ đến hàng phần trăm được:", lvl:2,
+        opts:["$2,23$","$2,24$","$2,2$","$2,236$"], correct:1,
+        explain:"$\\sqrt{5}\\approx 2,236$ nên làm tròn đến hàng phần trăm được $2,24$." },
+      { q:"Qua điểm $M$ nằm ngoài đường thẳng $a$, có bao nhiêu đường thẳng đi qua $M$ và song song với $a$?", lvl:2,
+        opts:["$0$","$1$","$2$","Vô số"], correct:1,
+        explain:"Tiên đề Euclid: qua một điểm nằm ngoài một đường thẳng chỉ có một đường thẳng song song với đường thẳng đó." },
+      { q:"Bảng thống kê số trái cây: Cam $120$, Xoài $60$, Bưởi $48$, Mít $12$. Tổng số trái cây là:", lvl:2,
+        opts:["$240$","$228$","$250$","$200$"], correct:0,
+        explain:"$120+60+48+12=240$." },
+      { q:"Tìm $x$, biết $\\left(-\\frac{3}{7}\\right)x=\\frac{1}{2}-\\frac{1}{3}$.", lvl:2,
+        opts:["$-\\frac{7}{18}$","$\\frac{7}{18}$","$-\\frac{1}{6}$","$\\frac{1}{6}$"], correct:0,
+        explain:"$\\frac{1}{2}-\\frac{1}{3}=\\frac{1}{6}$ nên $x=\\frac{1}{6}:\\left(-\\frac{3}{7}\\right)=-\\frac{7}{18}$." },
+      { q:"Tia phân giác của góc $72^\\circ$ chia góc đó thành hai góc bằng nhau, mỗi góc có số đo là:", lvl:2,
+        opts:["$36^\\circ$","$72^\\circ$","$144^\\circ$","$18^\\circ$"], correct:0,
+        explain:"$72^\\circ:2=36^\\circ$." },
+      { q:"Bảng thống kê số trái cây: Cam $120$, Xoài $60$, Bưởi $48$, Mít $12$. Tỉ lệ phần trăm của Xoài so với tổng số trái cây là:", lvl:3,
+        opts:["$20\\%$","$25\\%$","$30\\%$","$15\\%$"], correct:1,
+        explain:"Tổng số trái cây là $240$ nên tỉ lệ của Xoài là $\\frac{60}{240}=25\\%$." },
+      { q:"Một cửa hàng nhập $100$ máy tính xách tay với giá vốn $8$ triệu đồng/chiếc. Cửa hàng bán $70$ chiếc với lãi $30\\%$ giá vốn, số còn lại bán bằng $65\\%$ giá đã bán. Hỏi cửa hàng lãi hay lỗ bao nhiêu?", lvl:3, wide:true,
+        opts:["Lãi $130,8$ triệu đồng","Lỗ $130,8$ triệu đồng","Lãi $69,2$ triệu đồng","Hòa vốn"], correct:0,
+        explain:"Giá vốn $800$ triệu. Bán $70$ chiếc: $8\\cdot 1,3=10,4$ triệu/chiếc, thu $728$ triệu. Bán $30$ chiếc còn lại: $10,4\\cdot 65\\%=6,76$ triệu/chiếc, thu $202,8$ triệu. Tổng thu $930,8$ triệu nên lãi $130,8$ triệu đồng." }
+    ];
+    var EXAM_CK1_7_B = [
+      { q:"Số nào sau đây là số vô tỉ?", lvl:1,
+        opts:["$0,(3)$","$\\sqrt{4}$","$\\sqrt{7}$","$1,5$"], correct:2,
+        explain:"$\\sqrt{7}$ là số thập phân vô hạn không tuần hoàn nên là số vô tỉ; $0,(3)$, $\\sqrt{4}=2$ và $1,5$ đều là số hữu tỉ." },
+      { q:"Giá trị tuyệt đối của số hữu tỉ $-3,5$ bằng:", lvl:1,
+        opts:["$3,5$","$-3,5$","$0$","$7$"], correct:0,
+        explain:"$|-3,5|=3,5$." },
+      { q:"Hai góc đối đỉnh thì:", lvl:1,
+        opts:["Bằng nhau","Bù nhau","Kề nhau","Có tổng bằng $90^\\circ$"], correct:0,
+        explain:"Hai góc đối đỉnh luôn bằng nhau." },
+      { q:"Biểu đồ hình quạt tròn thường được dùng để biểu diễn:", lvl:1, wide:true,
+        opts:["Tỉ lệ phần trăm của từng thành phần so với toàn thể","Sự thay đổi của dữ liệu theo thời gian","Số lượng chính xác của từng đối tượng","Thứ tự lớn dần của các số liệu"], correct:0,
+        explain:"Biểu đồ hình quạt tròn thể hiện tỉ lệ phần trăm của các thành phần so với toàn thể." },
+      { q:"Kết quả của phép tính $\\left(-\\frac{1}{2}\\right)+\\frac{3}{4}-\\frac{1}{4}$ bằng:", lvl:2,
+        opts:["$0$","$\\frac{1}{2}$","$-\\frac{1}{2}$","$1$"], correct:0,
+        explain:"$-\\frac{1}{2}+\\frac{3}{4}-\\frac{1}{4}=-\\frac{2}{4}+\\frac{3}{4}-\\frac{1}{4}=0$." },
+      { q:"Số đối của $5,12$ là:", lvl:2,
+        opts:["$-5,12$","$5,12$","$\\frac{1}{5,12}$","$0$"], correct:0,
+        explain:"Hai số đối nhau có tổng bằng $0$ nên số đối của $5,12$ là $-5,12$." },
+      { q:"Cho hai đường thẳng song song $a$ và $b$ bị cắt bởi đường thẳng $c$. Cặp góc so le trong thì:", lvl:2,
+        opts:["Bằng nhau","Bù nhau","Kề bù","Có tổng bằng $90^\\circ$"], correct:0,
+        explain:"Một đường thẳng cắt hai đường thẳng song song thì hai góc so le trong bằng nhau." },
+      { q:"Thể tích của hình hộp chữ nhật có ba kích thước $4$ cm, $3$ cm, $5$ cm bằng:", lvl:2,
+        opts:["$60\\,\\text{cm}^3$","$47\\,\\text{cm}^3$","$60\\,\\text{cm}^2$","$12\\,\\text{cm}^3$"], correct:0,
+        explain:"$V=4\\cdot 3\\cdot 5=60$ cm$^3$." },
+      { q:"Màn hình tivi $48$ inch, biết $1$ inch $\\approx 2,54$ cm. Chiều dài đường chéo của tivi làm tròn đến hàng phần chục là:", lvl:3,
+        opts:["$121,9$ cm","$122$ cm","$121,8$ cm","$120$ cm"], correct:0,
+        explain:"$48\\cdot 2,54=121,92\\approx 121,9$ cm." },
+      { q:"Tính hợp lí: $\\frac{2}{5}\\cdot\\frac{7}{9}+\\frac{2}{5}\\cdot\\frac{2}{9}$.", lvl:3,
+        opts:["$\\frac{2}{5}$","$\\frac{4}{5}$","$\\frac{7}{9}$","$\\frac{2}{9}$"], correct:0,
+        explain:"$\\frac{2}{5}\\cdot\\left(\\frac{7}{9}+\\frac{2}{9}\\right)=\\frac{2}{5}\\cdot 1=\\frac{2}{5}$." },
+      { q:"Cho $a\\parallel b$, đường thẳng $c$ cắt $a$ tại $A$ và cắt $b$ tại $B$. Biết $\\widehat{A_1}=50^\\circ$. Số đo góc $\\widehat{B_1}$ ở vị trí đồng vị với $\\widehat{A_1}$ là:", lvl:3,
+        opts:["$50^\\circ$","$130^\\circ$","$40^\\circ$","$90^\\circ$"], correct:0,
+        explain:"Hai góc đồng vị của hai đường thẳng song song thì bằng nhau." },
+      { q:"Một cửa hàng nhập $50$ chiếc áo giá $200\\,000$ đồng/chiếc. Cửa hàng bán $30$ chiếc với lãi $20\\%$, $20$ chiếc còn lại giảm $10\\%$ so với giá đã bán. Hỏi cửa hàng lãi hay lỗ bao nhiêu?", lvl:3, wide:true,
+        opts:["Lãi $1\\,520\\,000$ đồng","Lỗ $1\\,520\\,000$ đồng","Lãi $1\\,200\\,000$ đồng","Hòa vốn"], correct:0,
+        explain:"Giá vốn $10\\,000\\,000$ đồng. Giá bán $200\\,000\\cdot 1,2=240\\,000$ đồng/chiếc, bán $30$ chiếc thu $7\\,200\\,000$ đồng. $20$ chiếc còn lại bán $240\\,000\\cdot 90\\%=216\\,000$ đồng/chiếc, thu $4\\,320\\,000$ đồng. Tổng thu $11\\,520\\,000$ đồng nên lãi $1\\,520\\,000$ đồng." }
+    ];
+    var EXAM_CK1_8_A = [
+      { q:"Viết gọn $x^2+2xy+y^2$ thành:", lvl:1,
+        opts:["$(x+y)^2$","$(x-y)^2$","$x^2+y^2$","$(x+y)(x-y)$"], correct:0,
+        explain:"Bình phương của một tổng: $x^2+2xy+y^2=(x+y)^2$." },
+      { q:"$x^3+y^3$ phân tích thành nhân tử được:", lvl:1,
+        opts:["$(x+y)(x^2-xy+y^2)$","$(x-y)(x^2+xy+y^2)$","$(x+y)^3$","$(x+y)(x^2+xy+y^2)$"], correct:0,
+        explain:"Tổng hai lập phương: $x^3+y^3=(x+y)(x^2-xy+y^2)$." },
+      { q:"Hình thang có hai đường chéo bằng nhau là:", lvl:1,
+        opts:["Hình thang cân","Hình thang vuông","Hình bình hành","Hình thoi"], correct:0,
+        explain:"Dấu hiệu nhận biết: hình thang có hai đường chéo bằng nhau là hình thang cân." },
+      { q:"Một tam giác có mấy đường trung bình?", lvl:1,
+        opts:["$1$","$2$","$3$","$4$"], correct:2,
+        explain:"Mỗi tam giác có 3 đường trung bình, nối trung điểm hai cạnh của tam giác." },
+      { q:"$x^3-3x^2y+3xy^2-y^3$ bằng:", lvl:2,
+        opts:["$(x-y)^3$","$(x+y)^3$","$(x-y)(x^2+xy+y^2)$","$(x+y)(x-y)^2$"], correct:0,
+        explain:"Lập phương của một hiệu: $x^3-3x^2y+3xy^2-y^3=(x-y)^3$." },
+      { q:"Cho $\\triangle ABC$, $DE\\parallel BC$ ($D\\in AB$, $E\\in AC$), $AD=12$, $DB=18$, $CE=30$. Độ dài $AC$ bằng:", lvl:2,
+        opts:["$50$","$30$","$45$","$20$"], correct:0,
+        explain:"Theo định lí Thalès: $\\frac{AD}{DB}=\\frac{AE}{EC}$ nên $AE=\\frac{12\\cdot 30}{18}=20$, suy ra $AC=AE+EC=50$." },
+      { q:"Biểu đồ cột thể hiện số học sinh giỏi, khá, trung bình của một khối lần lượt là $40$, $90$, $20$. Số học sinh trung bình ít hơn số học sinh khá bao nhiêu em?", lvl:2,
+        opts:["$70$","$50$","$110$","$20$"], correct:0,
+        explain:"$90-20=70$ em." },
+      { q:"Phân tích đa thức $x^2-9$ thành nhân tử được:", lvl:2,
+        opts:["$(x-3)(x+3)$","$(x+3)^2$","$(x-3)^2$","$(x-9)(x+9)$"], correct:0,
+        explain:"Hiệu hai bình phương: $x^2-9=(x-3)(x+3)$." },
+      { q:"Rút gọn biểu thức $A=(x-1)(x^2+x+1)-(x-1)^3-3x^2$ được:", lvl:3,
+        opts:["$-3x$","$3x$","$-3x^2$","$0$"], correct:0,
+        explain:"$(x-1)(x^2+x+1)=x^3-1$ và $(x-1)^3=x^3-3x^2+3x-1$ nên $A=(x^3-1)-(x^3-3x^2+3x-1)-3x^2=-3x$." },
+      { q:"Cho $\\triangle ABC$, $M$ là trung điểm của $AB$, $N$ là trung điểm của $AC$, $BC=10$ cm. Độ dài $MN$ bằng:", lvl:3,
+        opts:["$5\\,\\text{cm}$","$10\\,\\text{cm}$","$20\\,\\text{cm}$","$2,5\\,\\text{cm}$"], correct:0,
+        explain:"$MN$ là đường trung bình của tam giác nên $MN=\\frac{BC}{2}=5$ cm." },
+      { q:"Cho $\\triangle ABC$, $AD$ là đường phân giác của góc $A$ ($D\\in BC$). Biết $AB=6$ cm, $AC=9$ cm, $BD=4$ cm. Độ dài $DC$ bằng:", lvl:3,
+        opts:["$6$ cm","$4$ cm","$9$ cm","$13,5$ cm"], correct:0,
+        explain:"Tính chất đường phân giác: $\\frac{BD}{DC}=\\frac{AB}{AC}$ nên $DC=\\frac{4\\cdot 9}{6}=6$ cm." },
+      { q:"Giá trị nhỏ nhất của biểu thức $A=2x^2+y^2+2xy+2x-2y+2027$ là:", lvl:3,
+        opts:["$2022$","$2027$","$2026$","$2020$"], correct:0,
+        explain:"Đặt $u=x+y$ thì $A=(x+2)^2+(u-1)^2+2022\\ge 2022$, dấu bằng khi $x=-2$, $y=3$. Vậy giá trị nhỏ nhất là $2022$." }
+    ];
+    var EXAM_CK1_8_B = [
+      { q:"$(a-b)^2$ bằng:", lvl:1,
+        opts:["$a^2-2ab+b^2$","$a^2+2ab+b^2$","$a^2-b^2$","$(a-b)(a+b)$"], correct:0,
+        explain:"Bình phương của một hiệu: $(a-b)^2=a^2-2ab+b^2$." },
+      { q:"Khẳng định nào sau đây là <b>sai</b>?", lvl:1, wide:true,
+        opts:["Hình chữ nhật có hai đường chéo bằng nhau.","Hình thoi có hai đường chéo vuông góc với nhau.","Hình bình hành có hai đường chéo bằng nhau.","Hình thang cân có hai đường chéo bằng nhau."], correct:2,
+        explain:"Hình bình hành chỉ có hai đường chéo cắt nhau tại trung điểm, chưa chắc bằng nhau. Hai đường chéo bằng nhau là tính chất của hình chữ nhật và hình thang cân." },
+      { q:"Định lí Thalès đảo được dùng để:", lvl:1, wide:true,
+        opts:["Chứng minh hai đường thẳng song song với nhau","Tính chu vi của tam giác","Tính diện tích của tam giác","Chứng minh hai tam giác bằng nhau"], correct:0,
+        explain:"Định lí Thalès đảo: nếu một đường thẳng cắt hai cạnh của tam giác và định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ thì đường thẳng đó song song với cạnh còn lại." },
+      { q:"Dữ liệu nào sau đây là dữ liệu định lượng?", lvl:1,
+        opts:["Chiều cao của học sinh","Màu sắc yêu thích","Môn thể thao yêu thích","Quê quán"], correct:0,
+        explain:"Chiều cao là số đo nên là dữ liệu định lượng; màu sắc, môn thể thao, quê quán là dữ liệu định tính." },
+      { q:"Kết quả của phép nhân $(x+2)(x-2)$ là:", lvl:2,
+        opts:["$x^2-4$","$x^2+4$","$x^2-2x-4$","$x^2+2x-4$"], correct:0,
+        explain:"$(x+2)(x-2)=x^2-2^2=x^2-4$." },
+      { q:"Phân tích đa thức $x^4-9x^3+x^2-9x$ thành nhân tử được:", lvl:2,
+        opts:["$x(x-9)(x^2+1)$","$x(x+9)(x^2+1)$","$(x-9)(x^2+1)$","$x(x-9)(x-1)$"], correct:0,
+        explain:"$x^4-9x^3+x^2-9x=x(x^3-9x^2+x-9)=x[(x-9)x^2+(x-9)]=x(x-9)(x^2+1)$." },
+      { q:"Cho $\\triangle ABC$, $DE\\parallel BC$ ($D\\in AB$, $E\\in AC$), $AD=3$, $DB=6$, $AE=4$. Độ dài $EC$ bằng:", lvl:2,
+        opts:["$8$","$6$","$12$","$2$"], correct:0,
+        explain:"Theo định lí Thalès: $\\frac{AD}{DB}=\\frac{AE}{EC}$ nên $EC=\\frac{4\\cdot 6}{3}=8$." },
+      { q:"Bảng chiều cao (cm) của $7$ học sinh: $148$, $127$, $155$, $112$, $115$, $120$, $124$. Có bao nhiêu học sinh cao trên $120$ cm?", lvl:2,
+        opts:["$4$","$3$","$5$","$2$"], correct:0,
+        explain:"Các học sinh cao trên $120$ cm là $148$, $127$, $155$, $124$ — có $4$ học sinh." },
+      { q:"Tập nghiệm của phương trình $x^3-2x^2+x=0$ là:", lvl:3,
+        opts:["$\\{0;1\\}$","$\\{0\\}$","$\\{1\\}$","$\\{0;-1\\}$"], correct:0,
+        explain:"$x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2=0$ nên $x=0$ hoặc $x=1$." },
+      { q:"Cho hình thang $ABCD$ ($AB\\parallel CD$), $O$ là giao điểm của $AC$ và $BD$. Khẳng định nào sau đây là đúng?", lvl:3,
+        opts:["$\\frac{OA}{OC}=\\frac{OB}{OD}$","$\\frac{OA}{OB}=\\frac{OC}{OD}$","$OA=OC$","$OB=OD$"], correct:0,
+        explain:"Vì $AB\\parallel CD$ nên theo định lí Thalès trong tam giác: $\\frac{OA}{OC}=\\frac{OB}{OD}$." },
+      { q:"Giá trị nhỏ nhất của biểu thức $x^2+4x+5$ là:", lvl:3,
+        opts:["$1$","$0$","$5$","$-1$"], correct:0,
+        explain:"$x^2+4x+5=(x+2)^2+1\\ge 1$, dấu bằng khi $x=-2$." },
+      { q:"Giá trị nhỏ nhất của biểu thức $B=x^2+2y^2-2xy+4x-6y+10$ là:", lvl:3,
+        opts:["$5$","$10$","$1$","$0$"], correct:0,
+        explain:"Đặt $u=x-y$ thì $B=(u+2)^2+(y-1)^2+5\\ge 5$, dấu bằng khi $u=-2$, $y=1$ (tức $x=-1$). Vậy giá trị nhỏ nhất là $5$." }
+    ];
+    var EXAM_CK1_9 = [
+      { q:"$\\sqrt{81}$ bằng bao nhiêu?", lvl:1,
+        opts:["$9$","$-9$","$\\pm 9$","$18$"], correct:0,
+        explain:"$9^2=81$ nên $\\sqrt{81}=9$." },
+      { q:"Nghiệm của phương trình $2x-6=0$ là:", lvl:1,
+        opts:["$3$","$-3$","$6$","$-6$"], correct:0,
+        explain:"$2x=6$ nên $x=3$." },
+      { q:"Trong tam giác vuông, sin của một góc nhọn bằng:", lvl:1, wide:true,
+        opts:["Cạnh đối chia cho cạnh huyền","Cạnh kề chia cho cạnh huyền","Cạnh đối chia cho cạnh kề","Cạnh huyền chia cho cạnh đối"], correct:0,
+        explain:"$\\sin\\alpha=\\frac{\\text{cạnh đối}}{\\text{cạnh huyền}}$." },
+      { q:"Dây dài nhất của một đường tròn là:", lvl:1,
+        opts:["Đường kính","Bán kính","Dây cung bất kì","Tiếp tuyến"], correct:0,
+        explain:"Dây dài nhất đi qua tâm, chính là đường kính, dài gấp đôi bán kính." },
+      { q:"Hệ phương trình $\\begin{cases}x+y=5\\\\x-y=1\\end{cases}$ có nghiệm là:", lvl:2,
+        opts:["$(3;2)$","$(2;3)$","$(4;1)$","$(1;4)$"], correct:0,
+        explain:"Cộng hai phương trình: $2x=6$ nên $x=3$, suy ra $y=2$." },
+      { q:"$\\sqrt{2}\\cdot\\sqrt{8}$ bằng:", lvl:2,
+        opts:["$4$","$16$","$\\sqrt{10}$","$2$"], correct:0,
+        explain:"$\\sqrt{2}\\cdot\\sqrt{8}=\\sqrt{16}=4$." },
+      { q:"Tập nghiệm của bất phương trình $3x+9>0$ là:", lvl:2,
+        opts:["$x>-3$","$x<-3$","$x>3$","$x<3$"], correct:0,
+        explain:"$3x>-9$ nên $x>-3$." },
+      { q:"Tam giác $ABC$ vuông tại $A$, $AB=3$ cm, $AC=4$ cm. Độ dài $BC$ bằng:", lvl:2,
+        opts:["$5$ cm","$7$ cm","$\\sqrt{7}$ cm","$12$ cm"], correct:0,
+        explain:"Theo định lí Pythagore: $BC=\\sqrt{3^2+4^2}=\\sqrt{25}=5$ cm." },
+      { q:"Rút gọn biểu thức $\\sqrt{50}-\\sqrt{2}$ được:", lvl:3,
+        opts:["$4\\sqrt{2}$","$5\\sqrt{2}$","$\\sqrt{48}$","$7\\sqrt{2}$"], correct:0,
+        explain:"$\\sqrt{50}=5\\sqrt{2}$ nên $\\sqrt{50}-\\sqrt{2}=4\\sqrt{2}$." },
+      { q:"Hai số có tổng bằng $15$ và hiệu bằng $3$. Số lớn trong hai số đó là:", lvl:3, wide:true,
+        opts:["$9$","$6$","$12$","$3$"], correct:0,
+        explain:"Gọi hai số là $x$ và $y$ ($x>y$): $x+y=15$, $x-y=3$ nên $2x=18$, suy ra $x=9$." },
+      { q:"Tam giác $ABC$ vuông tại $A$, đường cao $AH$, $AB=6$ cm, $AC=8$ cm, $BC=10$ cm. Độ dài $AH$ bằng:", lvl:3,
+        opts:["$4,8$ cm","$5$ cm","$4$ cm","$6$ cm"], correct:0,
+        explain:"$AH=\\frac{AB\\cdot AC}{BC}=\\frac{6\\cdot 8}{10}=4,8$ cm." },
+      { q:"Rút gọn biểu thức $A=\\sqrt{7+4\\sqrt{3}}$ được:", lvl:3,
+        opts:["$2+\\sqrt{3}$","$2-\\sqrt{3}$","$1+\\sqrt{3}$","$4+\\sqrt{3}$"], correct:0,
+        explain:"$7+4\\sqrt{3}=(2+\\sqrt{3})^2$ nên $A=|2+\\sqrt{3}|=2+\\sqrt{3}$." }
+    ];
+    var EXAM_CK1_6 = [
+      { q:"Tập hợp các số tự nhiên được kí hiệu là:", lvl:1,
+        opts:["$\\mathbb{N}$","$\\mathbb{Z}$","$\\mathbb{Q}$","$\\mathbb{R}$"], correct:0,
+        explain:"Tập hợp các số tự nhiên được kí hiệu là $\\mathbb{N}$." },
+      { q:"Số nào sau đây chia hết cho $3$?", lvl:1,
+        opts:["$123$","$124$","$125$","$127$"], correct:0,
+        explain:"$1+2+3=6$ chia hết cho $3$ nên $123$ chia hết cho $3$." },
+      { q:"Số đối của $-7$ là:", lvl:1,
+        opts:["$7$","$-7$","$0$","$-1$"], correct:0,
+        explain:"Hai số đối nhau có tổng bằng $0$ nên số đối của $-7$ là $7$." },
+      { q:"Giá trị tuyệt đối của $-5$ bằng:", lvl:1,
+        opts:["$5$","$-5$","$0$","$10$"], correct:0,
+        explain:"$|-5|=5$." },
+      { q:"Ước chung lớn nhất của $12$ và $18$ là:", lvl:2,
+        opts:["$6$","$3$","$12$","$36$"], correct:0,
+        explain:"$12=2^2\\cdot 3$, $18=2\\cdot 3^2$ nên ƯCLN$(12,18)=2\\cdot 3=6$." },
+      { q:"Bội chung nhỏ nhất của $4$ và $6$ là:", lvl:2,
+        opts:["$12$","$24$","$6$","$2$"], correct:0,
+        explain:"$4=2^2$, $6=2\\cdot 3$ nên BCNN$(4,6)=2^2\\cdot 3=12$." },
+      { q:"Kết quả của phép tính $(-8)+5$ là:", lvl:2,
+        opts:["$-3$","$3$","$13$","$-13$"], correct:0,
+        explain:"$(-8)+5=-(8-5)=-3$." },
+      { q:"Kết quả của phép tính $(-3)\\cdot(-4)$ là:", lvl:2,
+        opts:["$12$","$-12$","$7$","$-7$"], correct:0,
+        explain:"Tích của hai số nguyên âm là một số nguyên dương: $(-3)\\cdot(-4)=12$." },
+      { q:"Tìm $x$, biết $x-12=-5$.", lvl:3,
+        opts:["$7$","$-7$","$17$","$-17$"], correct:0,
+        explain:"$x=-5+12=7$." },
+      { q:"Một đội có $24$ học sinh nam và $18$ học sinh nữ. Chia đội thành các tổ sao cho số nam và số nữ ở mỗi tổ đều bằng nhau. Số tổ nhiều nhất có thể chia là:", lvl:3,
+        opts:["$6$","$3$","$12$","$2$"], correct:0,
+        explain:"Số tổ nhiều nhất là ƯCLN$(24,18)=6$ tổ." },
+      { q:"Kết quả của phép tính $(-15)-(-8)+3$ là:", lvl:3,
+        opts:["$-4$","$4$","$-10$","$-26$"], correct:0,
+        explain:"$(-15)-(-8)+3=-15+8+3=-4$." },
+      { q:"Tìm số tự nhiên $n$ lớn nhất sao cho $n+5$ chia hết cho $n+1$.", lvl:3, wide:true,
+        opts:["$3$","$1$","$0$","$4$"], correct:0,
+        explain:"$n+5=(n+1)+4$ nên $n+1$ phải là ước của $4$: $n+1\\in\\{1;2;4\\}$, suy ra $n\\in\\{0;1;3\\}$. Số lớn nhất là $3$." }
+    ];
+    /* Ngân hàng Tab Ôn thi — mỗi kỳ thi là một "bank" dùng chung luật rút đề 12 câu/15 phút.
+       GK1 Toán 7/8 dùng lại ngân hàng giữa kì 1 đã có (SETS7/SETS8, 60 câu mỗi khối).
+       GK1 Toán 6/9, GK2, CK2: chưa có đề — thầy gửi đề thì thêm vào đây là tab tự nhận. */
+    var EXAM_BANKS = {
+      "gk1": {
+        "7": { short:"Toán 7 · Ôn thi giữa kỳ 1", icon:"📗", sets: SETS7 },
+        "8": { short:"Toán 8 · Ôn thi giữa kỳ 1", icon:"📘", sets: SETS8 }
+      },
+      "ck1": {
+        "6": { short:"Toán 6 · Ôn thi cuối kỳ 1", icon:"📗", sets:[{ name:"Đề ôn CK1 · Toán 6", qs: EXAM_CK1_6 }] },
+        "7": { short:"Toán 7 · Ôn thi cuối kỳ 1", icon:"📗", sets:[{ name:"Đề ôn CK1 · Toán 7 (A)", qs: EXAM_CK1_7_A },{ name:"Đề ôn CK1 · Toán 7 (B)", qs: EXAM_CK1_7_B }] },
+        "8": { short:"Toán 8 · Ôn thi cuối kỳ 1", icon:"📘", sets:[{ name:"Đề ôn CK1 · Toán 8 (A)", qs: EXAM_CK1_8_A },{ name:"Đề ôn CK1 · Toán 8 (B)", qs: EXAM_CK1_8_B }] },
+        "9": { short:"Toán 9 · Ôn thi cuối kỳ 1", icon:"📙", sets:[{ name:"Đề ôn CK1 · Toán 9", qs: EXAM_CK1_9 }] }
+      },
+      "gk2": {},
+      "ck2": {}
+    };
+    /* Cấu hình 4 kỳ thi của Tab Ôn thi — thêm ngân hàng vào EXAM_BANKS là tab tự nhận. */
+    var EXAM_PERIODS = [
+      { id:"gk1", icon:"🎲", name:"Ôn thi giữa kỳ 1", desc:"Ngân hàng câu hỏi giữa kỳ 1 · mỗi lượt rút 12 câu · 15 phút · thang điểm 10", note:"Toán 6 và Toán 9 đang cập nhật — thầy sẽ đưa đề lên sau nghen." },
+      { id:"ck1", icon:"📝", name:"Ôn thi cuối kỳ 1", desc:"Bám ma trận kiểm tra cuối kỳ 1 · mỗi lượt rút 12 câu · 15 phút · thang điểm 10", note:"Toán 7, Toán 8 bám ma trận CK1 thật; Toán 6, Toán 9 theo chương trình Kết nối tri thức học kỳ 1." },
+      { id:"gk2", icon:"📘", name:"Ôn thi giữa kỳ 2", desc:"Học kỳ 2 chưa bắt đầu — mục này sẽ mở khi thầy đưa đề lên.", note:"" },
+      { id:"ck2", icon:"🏁", name:"Ôn thi cuối kỳ 2", desc:"Học kỳ 2 chưa bắt đầu — mục này sẽ mở khi thầy đưa đề lên.", note:"" }
+    ];
 
     /* ====== BÀI ÔN THEO TUẦN ======
        Mỗi tuần 16 câu gộp 2 buổi, giữ đúng thứ tự buổi 1 rồi buổi 2.
@@ -1421,6 +1747,7 @@
        Tổng điểm: 8×0,75 + 4×0,5 + 4×0,5 = 10 điểm.
        Thời gian theo độ khó từng câu (xem WEEK_LEVELS): Nhận biết 45 giây · Thông hiểu 60 giây · Vận dụng 90 giây. */
     var GRADE_META = {
+      "6": { short:"Toán 6", icon:"📗" },
       "7": { short:"Toán 7", icon:"📗" },
       "8": { short:"Toán 8", icon:"📘" },
       "9": { short:"Toán 9", icon:"📙" }
@@ -1535,8 +1862,8 @@
         accept:["18"], label:"18", explain:"Dây dài nhất là đường kính, dài $2 \\times 9 = 18$ cm." }
     ];
     var WEEK11_7 = [
-      { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"$\\sqrt{169}$ bằng bao nhiêu?",
-        opts:["$13$","$-13$","$\\pm 13$","$26$"], c:0, explain:"$13^2 = 169$ nên $\\sqrt{169} = 13$." },
+      { t:"short", s:"Buổi 1 · Đại số", no:"Câu 1", q:"$\\sqrt{169}$ bằng bao nhiêu? (Ghi kết quả)",
+        accept:["13"], label:"13", explain:"$13^2 = 169$ nên $\\sqrt{169} = 13$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"Số nào sau đây là số thực nhưng không phải số hữu tỉ?",
         opts:["$0,(7)$","$\\sqrt{9}$","$\\sqrt{5}$","$-\\dfrac{3}{4}$"], c:2, explain:"$\\sqrt{5}$ là số vô tỉ nên là số thực nhưng không phải số hữu tỉ." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"$|-\\sqrt{3}|$ bằng bao nhiêu?",
@@ -1549,8 +1876,8 @@
         a:true, explain:"Mọi số thực $a$ đều có số đối $-a$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $\\sqrt{100}-\\sqrt{36}=\\ldots$",
         accept:["4"], label:"4", explain:"$\\sqrt{100}-\\sqrt{36}=10-6=4$." },
-      { t:"short", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Số đối của $\\sqrt{7}$ là $\\ldots$",
-        accept:["-√7","-sqrt(7)","−√7"], label:"-√7", explain:"Số đối của $\\sqrt{7}$ là $-\\sqrt{7}$." },
+      { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Số đối của $\\sqrt{7}$ là:",
+        opts:["$-\\sqrt{7}$","$\\sqrt{7}$","$7$","$-7$"], c:0, explain:"Số đối của $\\sqrt{7}$ là $-\\sqrt{7}$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Hai tam giác vuông bằng nhau theo trường hợp hai cạnh góc vuông khi:", wide:true,
         opts:["hai cạnh huyền bằng nhau","hai cạnh góc vuông tương ứng bằng nhau","một cạnh góc vuông và một góc nhọn bằng nhau","cạnh huyền và một góc nhọn bằng nhau"], c:1, explain:"Hai cạnh góc vuông tương ứng bằng nhau." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Cho $\\triangle ABC$ vuông tại $A$ và $\\triangle DEF$ vuông tại $D$ có $BC=EF$, $\\widehat{B}=\\widehat{E}$. Kết luận đúng là:", wide:true,
@@ -1607,8 +1934,8 @@
         opts:["$x\\ge 1$","$x>1$","$x\\le 1$","$x<1$"], c:0, explain:"$\\sqrt{x-1}$ xác định khi $x-1\\ge 0$, tức $x\\ge 1$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"$\\sqrt{(-3)^2}$ bằng bao nhiêu?",
         opts:["$-3$","$3$","$\\pm 3$","$9$"], c:1, explain:"$\\sqrt{(-3)^2}=|-3|=3$." },
-      { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"$\\sqrt{20}\\cdot\\sqrt{5}$ bằng bao nhiêu?",
-        opts:["$10$","$100$","$2\\sqrt{5}$","$5\\sqrt{2}$"], c:0, explain:"$\\sqrt{20}\\cdot\\sqrt{5}=\\sqrt{100}=10$." },
+      { t:"short", s:"Buổi 1 · Đại số", no:"Câu 3", q:"Tính: $\\sqrt{20}\\cdot\\sqrt{5}=?$",
+        accept:["10"], label:"10", explain:"$\\sqrt{20}\\cdot\\sqrt{5}=\\sqrt{100}=10$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"$\\sqrt{(1-\\sqrt{5})^2}$ bằng bao nhiêu?",
         opts:["$1-\\sqrt{5}$","$\\sqrt{5}-1$","$\\sqrt{5}+1$","$5-1$"], c:1, explain:"$1-\\sqrt{5}<0$ nên $\\sqrt{(1-\\sqrt{5})^2}=\\sqrt{5}-1$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$\\sqrt{A^2}=A$ với mọi biểu thức $A$.",
@@ -1617,8 +1944,8 @@
         a:true, explain:"$\\sqrt{9\\cdot 4}=\\sqrt{36}=6=\\sqrt{9}\\cdot\\sqrt{4}$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $\\sqrt{81}-\\sqrt{16}=?$",
         accept:["5"], label:"5", explain:"$\\sqrt{81}-\\sqrt{16}=9-4=5$." },
-      { t:"short", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Rút gọn: $\\sqrt{98}=?$",
-        accept:["7√2","7sqrt(2)","7√2"], label:"7√2", explain:"$\\sqrt{98}=\\sqrt{49\\cdot 2}=7\\sqrt{2}$." },
+      { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Rút gọn: $\\sqrt{98}$ bằng:",
+        opts:["$7\\sqrt{2}$","$7\\sqrt{3}$","$14\\sqrt{2}$","$49\\sqrt{2}$"], c:0, explain:"$\\sqrt{98}=\\sqrt{49\\cdot 2}=7\\sqrt{2}$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Dây dài nhất của đường tròn $(O;6\\,\\text{cm})$ dài bao nhiêu?",
         opts:["$6\\,\\text{cm}$","$12\\,\\text{cm}$","$3\\,\\text{cm}$","$18\\,\\text{cm}$"], c:1, explain:"Dây dài nhất là đường kính: $2R=12$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Góc ở tâm $\\widehat{AOB}=80^\\circ$. Số đo cung nhỏ $AB$ bằng bao nhiêu?",
@@ -1651,12 +1978,12 @@
         a:true, explain:"$|a|=|-a|$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $|-4,2|+|1,5|=\\ldots$",
         accept:["5,7","5.7"], label:"5,7", explain:"$|-4,2|+|1,5|=4,2+1,5=5,7$." },
-      { t:"short", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Số đối của $-\\sqrt{6}$ là $\\ldots$",
-        accept:["√6","sqrt(6)"], label:"$\\sqrt{6}$", explain:"Số đối của $-\\sqrt{6}$ là $\\sqrt{6}$." },
+      { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Số đối của $-\\sqrt{6}$ là:",
+        opts:["$\\sqrt{6}$","$-\\sqrt{6}$","$6$","$-6$"], c:0, explain:"Số đối của $-\\sqrt{6}$ là $\\sqrt{6}$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Tam giác cân là tam giác có:",
         opts:["ba cạnh bằng nhau","hai cạnh bằng nhau","ba góc bằng nhau","một góc vuông"], c:1, explain:"Định nghĩa: tam giác cân là tam giác có hai cạnh bằng nhau." },
-      { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Cho $\\triangle ABC$ cân tại $A$ có $\\widehat{B}=70^\\circ$. Số đo của $\\widehat{A}$ bằng:",
-        opts:["$70^\\circ$","$40^\\circ$","$110^\\circ$","$55^\\circ$"], c:1, explain:"$\\widehat{C}=\\widehat{B}=70^\\circ$ nên $\\widehat{A}=180^\\circ-70^\\circ-70^\\circ=40^\\circ$." },
+      { t:"short", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Cho $\\triangle ABC$ cân tại $A$ có $\\widehat{B}=70^\\circ$. Số đo của $\\widehat{A}$ bằng $\\ldots^\\circ$.",
+        accept:["40","40°","40 độ"], label:"40°", explain:"$\\widehat{C}=\\widehat{B}=70^\\circ$ nên $\\widehat{A}=180^\\circ-70^\\circ-70^\\circ=40^\\circ$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 10", q:"Cho $\\triangle PQR$ vuông tại $P$ và $\\triangle STU$ vuông tại $S$ có $PQ=ST$, $PR=SU$. Kết luận đúng là:", wide:true,
         opts:["$\\triangle PQR=\\triangle STU$ (hai cạnh góc vuông)","$\\triangle PQR=\\triangle STU$ (cạnh huyền – góc nhọn)","$\\triangle PQR=\\triangle STU$ (cạnh góc vuông – góc nhọn kề)","chưa đủ điều kiện"], c:0, explain:"$PQ$ và $PR$ là hai cạnh góc vuông của $\\triangle PQR$, $ST$ và $SU$ là hai cạnh góc vuông của $\\triangle STU$ nên hai tam giác bằng nhau theo trường hợp hai cạnh góc vuông." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 11", q:"Trong các khẳng định sau, khẳng định nào ĐÚNG về tam giác cân?", wide:true,
@@ -1711,8 +2038,8 @@
         opts:["$\\dfrac{6}{7}$","$\\dfrac{7}{6}$","$\\dfrac{36}{7}$","$\\dfrac{6}{49}$"], c:0, explain:"$\\sqrt{\\dfrac{36}{49}}=\\dfrac{\\sqrt{36}}{\\sqrt{49}}=\\dfrac{6}{7}$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"$\\dfrac{4}{\\sqrt{2}}$ bằng bao nhiêu?",
         opts:["$2\\sqrt{2}$","$\\sqrt{2}$","$4\\sqrt{2}$","$2$"], c:0, explain:"$\\dfrac{4}{\\sqrt{2}}=\\dfrac{4\\sqrt{2}}{2}=2\\sqrt{2}$." },
-      { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"$\\dfrac{\\sqrt{12}}{\\sqrt{3}}$ bằng bao nhiêu?",
-        opts:["$4$","$2$","$\\sqrt{4}$","$6$"], c:1, explain:"$\\dfrac{\\sqrt{12}}{\\sqrt{3}}=\\sqrt{\\dfrac{12}{3}}=\\sqrt{4}=2$." },
+      { t:"short", s:"Buổi 1 · Đại số", no:"Câu 4", q:"Tính: $\\dfrac{\\sqrt{12}}{\\sqrt{3}}=?$",
+        accept:["2"], label:"2", explain:"$\\dfrac{\\sqrt{12}}{\\sqrt{3}}=\\sqrt{\\dfrac{12}{3}}=\\sqrt{4}=2$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$\\dfrac{\\sqrt{4}}{\\sqrt{9}}=\\sqrt{\\dfrac{4}{9}}$.",
         a:true, explain:"Quy tắc khai căn với phép chia: $\\dfrac{\\sqrt{A}}{\\sqrt{B}}=\\sqrt{\\dfrac{A}{B}}$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"$\\dfrac{\\sqrt{-4}}{\\sqrt{-9}}=\\sqrt{\\dfrac{4}{9}}$.",
@@ -1727,28 +2054,166 @@
         opts:["$12\\pi\\,\\text{cm}^2$","$6\\pi\\,\\text{cm}^2$","$24\\pi\\,\\text{cm}^2$","$36\\pi\\,\\text{cm}^2$"], c:0, explain:"$S=\\dfrac{\\pi R^2n}{360}=\\dfrac{\\pi\\cdot 36\\cdot 120}{360}=12\\pi$ cm$^2$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 10", q:"Hình vành khuyên có bán kính $7\\,\\text{cm}$ và $4\\,\\text{cm}$ có diện tích bằng bao nhiêu?",
         opts:["$33\\pi\\,\\text{cm}^2$","$65\\pi\\,\\text{cm}^2$","$11\\pi\\,\\text{cm}^2$","$45\\pi\\,\\text{cm}^2$"], c:0, explain:"$S=\\pi(R^2-r^2)=\\pi(49-16)=33\\pi$ cm$^2$." },
-      { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 11", q:"Một cung tròn dài $3\\pi\\,\\text{cm}$ trên đường tròn bán kính $9\\,\\text{cm}$ có số đo bằng bao nhiêu?",
-        opts:["$30^\\circ$","$60^\\circ$","$90^\\circ$","$120^\\circ$"], c:1, explain:"$l=\\dfrac{\\pi Rn}{180}$ nên $3\\pi=\\dfrac{\\pi\\cdot 9\\cdot n}{180}$, suy ra $n=60^\\circ$." },
+      { t:"short", s:"Buổi 2 · Hình học", no:"Câu 11", q:"Một cung tròn dài $3\\pi\\,\\text{cm}$ trên đường tròn bán kính $9\\,\\text{cm}$ có số đo bằng bao nhiêu độ?",
+        accept:["60","60°","60 độ"], label:"60°", explain:"$l=\\dfrac{\\pi Rn}{180}$ nên $3\\pi=\\dfrac{\\pi\\cdot 9\\cdot n}{180}$, suy ra $n=60^\\circ$." },
       { t:"tf", s:"Buổi 2 · Hình học", no:"Câu 12a", q:"Diện tích hình quạt tròn bằng nửa tích của độ dài cung và bán kính.",
         a:true, explain:"$S=\\dfrac{lR}{2}$." },
       { t:"tf", s:"Buổi 2 · Hình học", no:"Câu 12b", q:"Diện tích hình vành khuyên bằng $\\pi(R-r)^2$.",
         a:false, explain:"Đúng là $S=\\pi(R^2-r^2)$, không phải $\\pi(R-r)^2$." },
-      { t:"short", s:"Buổi 2 · Hình học", no:"Câu 13", q:"Đường tròn $(O;5\\,\\text{cm})$, cung có số đo $36^\\circ$ dài bao nhiêu xăng-ti-mét?",
-        accept:["π cm","π","pi cm","pi"], label:"$\\pi$ cm", explain:"$l=\\dfrac{\\pi\\cdot 5\\cdot 36}{180}=\\pi$ cm." },
-      { t:"short", s:"Buổi 2 · Hình học", no:"Câu 14", q:"Hình vành khuyên có bán kính $6\\,\\text{cm}$ và $2\\,\\text{cm}$ có diện tích bằng bao nhiêu xăng-ti-mét vuông?",
-        accept:["32π cm²","32π cm2","32π","32pi cm2","32pi"], label:"$32\\pi\\,\\text{cm}^2$", explain:"$S=\\pi(6^2-2^2)=\\pi(36-4)=32\\pi$ cm$^2$." }
+      { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 13", q:"Đường tròn $(O;5\\,\\text{cm})$, cung có số đo $36^\\circ$ dài bao nhiêu xăng-ti-mét?",
+        opts:["$\\pi\\,\\text{cm}$","$2\\pi\\,\\text{cm}$","$\\frac{\\pi}{2}\\,\\text{cm}$","$5\\pi\\,\\text{cm}$"], c:0, explain:"$l=\\dfrac{\\pi\\cdot 5\\cdot 36}{180}=\\pi$ cm." },
+      { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 14", q:"Hình vành khuyên có bán kính $6\\,\\text{cm}$ và $2\\,\\text{cm}$ có diện tích bằng bao nhiêu xăng-ti-mét vuông?",
+        opts:["$32\\pi\\,\\text{cm}^2$","$40\\pi\\,\\text{cm}^2$","$28\\pi\\,\\text{cm}^2$","$8\\pi\\,\\text{cm}^2$"], c:0, explain:"$S=\\pi(6^2-2^2)=\\pi(36-4)=32\\pi$ cm$^2$." },
+    ];
+    var WEEK13_6 = [
+      { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 1", q:"Số đối của $-7$ là:",
+        opts:["$7$","$-7$","$0$","$\\frac{1}{7}$"], c:0, explain:"Số đối của $-7$ là $7$." },
+      { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 2", q:"$|-9| + |5|$ bằng:",
+        opts:["$-4$","$4$","$14$","$-14$"], c:2, explain:"$|-9| = 9$, $|5| = 5$ nên $9 + 5 = 14$." },
+      { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 3", q:"$(-8) + 5$ bằng:",
+        opts:["$-3$","$3$","$13$","$-13$"], c:0, explain:"$(-8) + 5 = -(8 - 5) = -3$." },
+      { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 4", q:"$12 - (-7)$ bằng:",
+        opts:["$5$","$-5$","$19$","$-19$"], c:2, explain:"$12 - (-7) = 12 + 7 = 19$." },
+      { t:"tf", s:"Buổi 1 · Số nguyên", no:"Câu 5a", q:"Mọi số nguyên âm đều nhỏ hơn $0$.",
+        a:true, explain:"Số nguyên âm là số nhỏ hơn $0$." },
+      { t:"tf", s:"Buổi 1 · Số nguyên", no:"Câu 5b", q:"$|-4| = -4$.",
+        a:false, explain:"$|-4| = 4$." },
+      { t:"short", s:"Buổi 1 · Số nguyên", no:"Câu 6", q:"Tính: $(-6) + (-9) = \\ldots$",
+        accept:["-15","−15"], label:"−15", explain:"$(-6) + (-9) = -(6 + 9) = -15$." },
+      { t:"short", s:"Buổi 1 · Số nguyên", no:"Câu 7", q:"Số nguyên $x$ thỏa mãn $|x| = 6$ và $x < 0$ là $x = \\ldots$",
+        accept:["-6","−6"], label:"−6", explain:"$|x| = 6$ nên $x = 6$ hoặc $x = -6$; vì $x < 0$ nên $x = -6$." },
+      { t:"mc", s:"Buổi 2 · Số nguyên", no:"Câu 8", q:"Bỏ dấu ngoặc: $-(a - b)$ bằng:",
+        opts:["$-a + b$","$-a - b$","$a - b$","$a + b$"], c:0, explain:"Đổi dấu các số hạng trong ngoặc: $-(a - b) = -a + b$." },
+      { t:"mc", s:"Buổi 2 · Số nguyên", no:"Câu 9", q:"$(-4) \\times 6$ bằng:",
+        opts:["$24$","$-24$","$10$","$-10$"], c:1, explain:"Tích của số âm với số dương là số âm: $(-4) \\times 6 = -24$." },
+      { t:"mc", s:"Buổi 2 · Số nguyên", no:"Câu 10", q:"$(-3) \\times (-5) \\times 2$ bằng:",
+        opts:["$-30$","$30$","$-10$","$10$"], c:1, explain:"$(-3) \\times (-5) = 15$; $15 \\times 2 = 30$." },
+      { t:"mc", s:"Buổi 2 · Số nguyên", no:"Câu 11", q:"Tính: $15 - (8 - 3)$ bằng:",
+        opts:["$10$","$4$","$20$","$26$"], c:0, explain:"$15 - (8 - 3) = 15 - 5 = 10$." },
+      { t:"tf", s:"Buổi 2 · Số nguyên", no:"Câu 12a", q:"Tích của hai số nguyên âm là một số nguyên dương.",
+        a:true, explain:"Âm nhân âm ra dương." },
+      { t:"tf", s:"Buổi 2 · Số nguyên", no:"Câu 12b", q:"$(-2)^3 = 6$.",
+        a:false, explain:"$(-2)^3 = (-2) \\times (-2) \\times (-2) = -8$." },
+      { t:"short", s:"Buổi 2 · Số nguyên", no:"Câu 13", q:"Tính: $(-7) \\times (-8) = \\ldots$",
+        accept:["56"], label:"56", explain:"$(-7) \\times (-8) = 56$." },
+      { t:"short", s:"Buổi 2 · Số nguyên", no:"Câu 14", q:"Tính: $25 + (-17) - 8 = \\ldots$",
+        accept:["0"], label:"0", explain:"$25 + (-17) - 8 = 25 - 17 - 8 = 0$." }
+    ];
+    var WEEK13_7 = [
+      { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 1", q:"Số nào sau đây là số vô tỉ?",
+        opts:["$0{,}25$","$\\sqrt{16}$","$\\sqrt{7}$","$\\frac{3}{4}$"], c:2, explain:"$\\sqrt{7}$ là số thập phân vô hạn không tuần hoàn." },
+      { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 2", q:"Viết $0,(3)$ dưới dạng phân số được:",
+        opts:["$\\frac{1}{3}$","$\\frac{3}{10}$","$\\frac{1}{9}$","$3$"], c:0, explain:"$0,(3) = \\frac{3}{9} = \\frac{1}{3}$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 3", q:"$\\sqrt{25} + \\sqrt{36}$ bằng:",
+        opts:["$5$","$11$","$61$","$30$"], c:1, explain:"$5 + 6 = 11$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 4", q:"So sánh $\\sqrt{5}$ và $2{,}3$: khẳng định đúng là:",
+        opts:["$\\sqrt{5} > 2{,}3$","$\\sqrt{5} < 2{,}3$","$\\sqrt{5} = 2{,}3$","Không so sánh được"], c:1, explain:"$\\sqrt{5} \\approx 2{,}236 < 2{,}3$." },
+      { t:"tf", s:"Buổi 1 · Đại số — Số thực", no:"Câu 5a", q:"Mọi số thập phân vô hạn tuần hoàn đều là số hữu tỉ.",
+        a:true, explain:"Số thập phân vô hạn tuần hoàn viết được dưới dạng phân số." },
+      { t:"tf", s:"Buổi 1 · Đại số — Số thực", no:"Câu 5b", q:"$\\sqrt{16}$ là số vô tỉ.",
+        a:false, explain:"$\\sqrt{16} = 4$ là số hữu tỉ." },
+      { t:"short", s:"Buổi 1 · Đại số — Số thực", no:"Câu 6", q:"Tính: $|-3{,}7| - 1{,}2 = \\ldots$",
+        accept:["2.5","2,5"], label:"2,5", explain:"$|-3{,}7| = 3{,}7$ nên $3{,}7 - 1{,}2 = 2{,}5$." },
+      { t:"short", s:"Buổi 1 · Đại số — Số thực", no:"Câu 7", q:"Tính: $\\sqrt{81} - \\sqrt{16} = \\ldots$",
+        accept:["5"], label:"5", explain:"$9 - 4 = 5$." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 8", q:"Đường trung trực của đoạn thẳng $AB$ là đường thẳng:", wide:true,
+        opts:["Song song với $AB$","Vuông góc với $AB$ tại trung điểm của $AB$","Đi qua trung điểm của $AB$","Vuông góc với $AB$"], c:1, explain:"Đường trung trực vuông góc với đoạn thẳng tại trung điểm của nó." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 9", q:"Điểm $M$ thuộc đường trung trực của đoạn thẳng $AB$, $MA = 9$ cm. Độ dài $MB$ bằng:",
+        opts:["$4{,}5$ cm","$9$ cm","$18$ cm","Không xác định được"], c:1, explain:"Điểm thuộc đường trung trực thì cách đều hai đầu mút: $MB = MA = 9$ cm." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 10", q:"Cho $\\triangle ABC$ cân tại $A$, $M$ là trung điểm của $BC$. Khẳng định nào sau đây <b>sai</b>?",
+        opts:["$AM \\perp BC$","$\\widehat{BAM} = \\widehat{CAM}$","$MB = MC$","$AM = BC$"], c:3, explain:"Đường trung tuyến ứng với cạnh đáy của tam giác cân đồng thời là đường cao và đường phân giác, nhưng $AM$ không bằng $BC$." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 11", q:"Cho $\\triangle ABC$ vuông tại $A$ và $\\triangle DEF$ vuông tại $D$ có $BC = EF$, $AC = DF$. Kết luận đúng là:", wide:true,
+        opts:["$\\triangle ABC = \\triangle DEF$ (cạnh huyền – góc nhọn)","$\\triangle ABC = \\triangle DEF$ (cạnh huyền – cạnh góc vuông)","Chưa đủ điều kiện","$\\triangle ABC = \\triangle DEF$ (c.g.c)"], c:1, explain:"Cạnh huyền $BC = EF$ và cạnh góc vuông $AC = DF$ nên hai tam giác vuông bằng nhau (cạnh huyền – cạnh góc vuông)." },
+      { t:"tf", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 12a", q:"Mọi điểm trên đường trung trực của $AB$ đều cách đều $A$ và $B$.",
+        a:true, explain:"Tính chất của đường trung trực." },
+      { t:"tf", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 12b", q:"Điểm cách đều $A$ và $B$ thì nằm trên đoạn thẳng $AB$.",
+        a:false, explain:"Điểm cách đều $A$ và $B$ thuộc đường trung trực của $AB$, không nhất thiết nằm trên đoạn thẳng $AB$." },
+      { t:"short", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 13", q:"Đoạn thẳng $AB = 10$ cm, $M$ là trung điểm của $AB$. Độ dài $AM$ bằng $\\ldots$ cm.",
+        accept:["5"], label:"5", explain:"$AM = \\frac{AB}{2} = 5$ cm." },
+      { t:"short", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 14", q:"$\\triangle ABC$ cân tại $A$ có $\\widehat{B} = 55^\\circ$. Số đo của góc $A$ bằng $\\ldots^\\circ$.",
+        accept:["70","70°","70 độ"], label:"70°", explain:"$\\widehat{A} = 180^\\circ - 2 \\times 55^\\circ = 70^\\circ$." }
+    ];
+    var WEEK13_8 = [
+      { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 1", q:"$x^2 - 4x + 4$ bằng:",
+        opts:["$(x - 2)^2$","$(x + 2)^2$","$(x - 4)^2$","$x^2 - 4$"], c:0, explain:"$(x - 2)^2 = x^2 - 4x + 4$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 2", q:"$x^2 + 7x + 12$ bằng:",
+        opts:["$(x + 3)(x + 4)$","$(x + 2)(x + 6)$","$(x - 3)(x - 4)$","$(x + 1)(x + 12)$"], c:0, explain:"$3 + 4 = 7$ và $3 \\times 4 = 12$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 3", q:"$x^3 + 27$ bằng:",
+        opts:["$(x + 3)(x^2 - 3x + 9)$","$(x + 3)(x^2 + 3x + 9)$","$(x - 3)(x^2 + 3x + 9)$","$(x + 3)^3$"], c:0, explain:"Tổng hai lập phương: $x^3 + 3^3 = (x + 3)(x^2 - 3x + 9)$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 4", q:"Nhân tử chung lớn nhất của $12x^2y - 18xy^2$ là:",
+        opts:["$6xy$","$3xy$","$6x^2y^2$","$12xy$"], c:0, explain:"$12x^2y - 18xy^2 = 6xy(2x - 3y)$." },
+      { t:"tf", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 5a", q:"$x^2 - 6x + 9 = (x - 3)^2$.",
+        a:true, explain:"Bình phương của một hiệu." },
+      { t:"tf", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 5b", q:"$x^2 + 2x + 1 = (x - 1)^2$.",
+        a:false, explain:"$x^2 + 2x + 1 = (x + 1)^2$." },
+      { t:"short", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 6", q:"Giá trị của $x$ ($x > 0$) thỏa mãn $x^2 - 9 = 0$ là $x = \\ldots$",
+        accept:["3"], label:"3", explain:"$x^2 = 9$ nên $x = 3$ hoặc $x = -3$; vì $x > 0$ nên $x = 3$." },
+      { t:"short", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 7", q:"Tính nhanh: $37^2 - 13^2 = \\ldots$",
+        accept:["1200"], label:"1200", explain:"$37^2 - 13^2 = (37 - 13)(37 + 13) = 24 \\times 50 = 1200$." },
+      { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 8", q:"Cho $\\triangle ABC$, $DE \\parallel BC$ ($D \\in AB$, $E \\in AC$). Tỉ lệ nào sau đây đúng?",
+        opts:["$\\frac{AD}{AB} = \\frac{AE}{AC}$","$\\frac{AD}{EC} = \\frac{AE}{DB}$","$\\frac{AD}{AB} = \\frac{EC}{AE}$","$\\frac{DB}{AB} = \\frac{AE}{AB}$"], c:0, explain:"Định lí Thalès: $\\frac{AD}{AB} = \\frac{AE}{AC}$." },
+      { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 9", q:"Cho $\\triangle ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$, $BC = 24$ cm. Độ dài $MN$ bằng:",
+        opts:["$12$ cm","$24$ cm","$6$ cm","$48$ cm"], c:0, explain:"$MN$ là đường trung bình nên $MN = \\frac{1}{2}BC = 12$ cm." },
+      { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 10", q:"Cho $\\triangle ABC$, $AD$ là đường phân giác của $\\widehat{A}$ ($D \\in BC$). Biết $AB = 6$ cm, $AC = 9$ cm, $BC = 10$ cm. Độ dài $DB$ bằng:",
+        opts:["$4$ cm","$6$ cm","$5$ cm","$3$ cm"], c:0, explain:"$\\frac{DB}{DC} = \\frac{AB}{AC} = \\frac{2}{3}$ và $DB + DC = 10$ cm nên $DB = 4$ cm." },
+      { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 11", q:"Cho $\\triangle ABC$, $DE \\parallel BC$, $AD = 2$ cm, $DB = 4$ cm, $AE = 3$ cm. Độ dài $EC$ bằng:",
+        opts:["$6$ cm","$8$ cm","$4$ cm","$5$ cm"], c:0, explain:"Theo định lí Thalès: $\\frac{AD}{DB} = \\frac{AE}{EC}$ nên $EC = \\frac{3 \\times 4}{2} = 6$ cm." },
+      { t:"tf", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 12a", q:"Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy.",
+        a:true, explain:"Tính chất đường trung bình của tam giác." },
+      { t:"tf", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 12b", q:"Một đường thẳng cắt hai cạnh của một tam giác thì song song với cạnh còn lại của tam giác.",
+        a:false, explain:"Cần thêm điều kiện các đoạn thẳng tương ứng tỉ lệ (định lí Thalès đảo)." },
+      { t:"short", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 13", q:"Cho $\\triangle ABC$, $DE \\parallel BC$, $\\frac{AD}{AB} = \\frac{3}{7}$ và $AE = 9$ cm. Độ dài $AC$ bằng $\\ldots$ cm.",
+        accept:["21"], label:"21", explain:"$\\frac{AE}{AC} = \\frac{AD}{AB} = \\frac{3}{7}$ nên $AC = 9 \\times \\frac{7}{3} = 21$ cm." },
+      { t:"short", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 14", q:"Chu vi của tam giác tạo bởi ba đường trung bình của một tam giác có chu vi bằng $36$ cm là $\\ldots$ cm.",
+        accept:["18"], label:"18", explain:"Mỗi đường trung bình bằng nửa cạnh tương ứng nên chu vi tam giác mới bằng nửa chu vi tam giác ban đầu: $18$ cm." }
+    ];
+    var WEEK13_9 = [
+      { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 1", q:"$\\sqrt{48}$ bằng bao nhiêu?",
+        opts:["$4\\sqrt{3}$","$3\\sqrt{4}$","$8\\sqrt{3}$","$2\\sqrt{12}$"], c:0, explain:"$\\sqrt{48} = \\sqrt{16 \\times 3} = 4\\sqrt{3}$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 2", q:"$2\\sqrt{5}$ bằng bao nhiêu?",
+        opts:["$\\sqrt{10}$","$\\sqrt{20}$","$\\sqrt{40}$","$\\sqrt{25}$"], c:1, explain:"$2\\sqrt{5} = \\sqrt{4 \\times 5} = \\sqrt{20}$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 3", q:"$\\frac{4}{\\sqrt{3}}$ bằng bao nhiêu?",
+        opts:["$\\frac{4\\sqrt{3}}{3}$","$\\frac{\\sqrt{3}}{3}$","$\\frac{4}{3}$","$\\frac{3\\sqrt{3}}{4}$"], c:0, explain:"$\\frac{4}{\\sqrt{3}} = \\frac{4\\sqrt{3}}{3}$." },
+      { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 4", q:"$\\frac{1}{\\sqrt{6} - \\sqrt{2}}$ bằng bao nhiêu?",
+        opts:["$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$","$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$","$\\sqrt{6} + \\sqrt{2}$","$2(\\sqrt{6} + \\sqrt{2})$"], c:0, explain:"Nhân tử và mẫu với biểu thức liên hợp: $\\frac{1}{\\sqrt{6} - \\sqrt{2}} = \\frac{\\sqrt{6} + \\sqrt{2}}{6 - 2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$." },
+      { t:"tf", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 5a", q:"$\\sqrt{27} = 3\\sqrt{3}$.",
+        a:true, explain:"$\\sqrt{27} = \\sqrt{9 \\times 3} = 3\\sqrt{3}$." },
+      { t:"tf", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 5b", q:"$-2\\sqrt{3} = \\sqrt{12}$.",
+        a:false, explain:"$-2\\sqrt{3} = -\\sqrt{12}$, không bằng $\\sqrt{12}$." },
+      { t:"short", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 6", q:"Tính: $\\sqrt{100} - \\sqrt{36} = ?$",
+        accept:["4"], label:"4", explain:"$10 - 6 = 4$." },
+      { t:"short", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 7", q:"Tính: $\\sqrt{2} \\times \\sqrt{8} = ?$",
+        accept:["4"], label:"4", explain:"$\\sqrt{2 \\times 8} = \\sqrt{16} = 4$." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 8", q:"Đường tròn $(O; 3\\,\\text{cm})$, đường thẳng cách $O$ một khoảng $4$ cm thì đường thẳng và đường tròn có vị trí tương đối như thế nào?",
+        opts:["Cắt nhau","Tiếp xúc","Không giao nhau","Không xác định được"], c:2, explain:"$d = 4$ cm $> R = 3$ cm nên đường thẳng và đường tròn không giao nhau." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 9", q:"Đường thẳng là tiếp tuyến của đường tròn $(O; R)$ khi khoảng cách $d$ từ $O$ đến đường thẳng thỏa mãn điều kiện nào?",
+        opts:["$d < R$","$d = R$","$d > R$","$d = 2R$"], c:1, explain:"Tiếp xúc khi $d = R$." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 10", q:"Cung có số đo $60^\\circ$ trên đường tròn $(O; 6\\,\\text{cm})$ dài bao nhiêu?",
+        opts:["$2\\pi$ cm","$\\pi$ cm","$3\\pi$ cm","$6\\pi$ cm"], c:0, explain:"$l = \\frac{\\pi Rn}{180} = \\frac{\\pi \\cdot 6 \\cdot 60}{180} = 2\\pi$ cm." },
+      { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 11", q:"Hình vành khuyên có bán kính $5$ cm và $4$ cm có diện tích bằng bao nhiêu?",
+        opts:["$9\\pi$ cm$^2$","$\\pi$ cm$^2$","$41\\pi$ cm$^2$","$3\\pi$ cm$^2$"], c:0, explain:"$S = \\pi(R^2 - r^2) = \\pi(25 - 16) = 9\\pi$ cm$^2$." },
+      { t:"tf", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 12a", q:"Đường thẳng đi qua một điểm của đường tròn và vuông góc với bán kính tại điểm đó là tiếp tuyến của đường tròn.",
+        a:true, explain:"Dấu hiệu nhận biết tiếp tuyến của đường tròn." },
+      { t:"tf", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 12b", q:"Nếu $d < R$ thì đường thẳng và đường tròn không có điểm chung.",
+        a:false, explain:"$d < R$ thì đường thẳng cắt đường tròn tại hai điểm." },
+      { t:"short", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 13", q:"Đường tròn $(O; 8\\,\\text{cm})$, đường thẳng cách $O$ một khoảng $8$ cm thì đường thẳng và đường tròn có mấy điểm chung?",
+        accept:["1"], label:"1", explain:"$d = 8$ cm $= R$ nên đường thẳng tiếp xúc với đường tròn: $1$ điểm chung." },
+      { t:"short", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 14", q:"Cho $\\triangle ABC$ vuông tại $A$, $AB = 3$ cm, $AC = 4$ cm. Đường thẳng $BC$ cắt đường tròn $(A; 3\\,\\text{cm})$ tại mấy điểm?",
+        accept:["2"], label:"2", explain:"Khoảng cách từ $A$ đến $BC$ là $\\frac{3 \\times 4}{5} = 2{,}4$ cm $< 3$ cm nên $BC$ cắt đường tròn tại hai điểm." }
     ];
     var WEEK_BANKS = {
       "10": { "7": WEEK10_7, "8": WEEK10_8, "9": WEEK10_9 },
       "11": { "7": WEEK11_7, "8": WEEK11_8, "9": WEEK11_9 },
-      "12": { "7": WEEK12_7, "8": WEEK12_8, "9": WEEK12_9 }
+      "12": { "7": WEEK12_7, "8": WEEK12_8, "9": WEEK12_9 },
+      "13": { "6": WEEK13_6, "7": WEEK13_7, "8": WEEK13_8, "9": WEEK13_9 }
     };
 
     /* Độ khó từng câu của bài ôn tuần: 1 = Nhận biết (45 giây), 2 = Thông hiểu (60 giây),
        3 = Vận dụng (90 giây) — theo đúng thứ tự 16 câu trong ngân hàng của từng tuần.
        Tuần 10 — Toán 7: 885 giây (14 phút 45 giây) · Toán 8: 930 giây (15 phút 30 giây) · Toán 9: 840 giây (14 phút).
        Tuần 11 — Toán 7: 765 giây (12 phút 45 giây) · Toán 8: 840 giây (14 phút) · Toán 9: 765 giây (12 phút 45 giây).
-       Tuần 12 — Toán 7: 780 giây (13 phút) · Toán 8: 825 giây (13 phút 45 giây) · Toán 9: 810 giây (13 phút 30 giây). */
+       Tuần 12 — Toán 7: 780 giây (13 phút) · Toán 8: 825 giây (13 phút 45 giây) · Toán 9: 810 giây (13 phút 30 giây).
+       Tuần 13 — Toán 6: 795 giây (13 phút 15 giây) · Toán 7: 780 giây (13 phút) · Toán 8: 810 giây (13 phút 30 giây) · Toán 9: 870 giây (14 phút 30 giây). */
     var LV_TIME = { 1:45, 2:60, 3:90 };
     var LV_NAME = { 1:"Nhận biết", 2:"Thông hiểu", 3:"Vận dụng" };
     var WEEK_LEVELS = {
@@ -1766,6 +2231,12 @@
         "7": [2,1,1,2,1,1,1,1, 1,2,1,1,1,1,1,2],
         "8": [1,1,1,2,1,1,2,2, 1,2,2,1,1,1,2,2],
         "9": [1,1,1,1,1,1,1,1, 2,2,2,2,1,1,2,2]
+      },
+      "13": {
+        "6": [1,1,1,2,1,1,1,2, 1,1,2,2,1,1,1,2],
+        "7": [1,1,1,2,1,1,1,1, 1,1,2,2,1,1,1,2],
+        "8": [1,2,2,1,1,1,1,2, 1,1,2,2,1,1,2,1],
+        "9": [1,2,2,3,1,1,1,1, 1,1,2,2,1,1,1,3]
       }
     };
     function totalWeekTime(cls, week){
@@ -2044,12 +2515,12 @@
     /* ====== Trạng thái game ====== */
     var TOTAL_Q = 12, TOTAL_TIME = 900; /* 12 câu = 15 phút, chia theo độ khó: 45 giây / 60 giây / 90 giây */
     var curBank = null, curCls = "";
-    var gameMode = "mid", curWeek = 10, bonusScore = 0;
+    var gameMode = "mid", curWeek = 10, bonusScore = 0, curPeriod = "";
     var order = [], idx = 0, score = 0, grade = 0, streak = 0, bestStreak = 0, correctCount = 0;
     var timerId = null, timeLeft = 75, curTime = 75, answered = false, results = [];
 
     var $ = function(id){ return document.getElementById(id); };
-    var screens = { start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine") };
+    var screens = { start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam") };
     function show(name){
       Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k !== name); });
       window.scrollTo({top:0});
@@ -2332,10 +2803,60 @@
       renderWeekList();
       show("week");
     }
+    $("grade-btn-6").addEventListener("click", function(){ selectGrade("6"); });
     $("grade-btn-7").addEventListener("click", function(){ selectGrade("7"); });
     $("grade-btn-8").addEventListener("click", function(){ selectGrade("8"); });
     $("grade-btn-9").addEventListener("click", function(){ selectGrade("9"); });
     $("btn-back-home").addEventListener("click", function(){ sndClick(); show("start"); });
+
+    /* ----- Tab Ôn thi: 4 kỳ thi × khối 6–9, riêng với bài ôn theo tuần.
+       Mục nào có ngân hàng trong EXAM_BANKS thì chơi được (rút 12 câu/15 phút
+       theo đúng luật buildRound); mục nào chưa có thì khóa, bấm vào chỉ báo
+       là thầy chưa đưa đề lên. Thêm ngân hàng vào EXAM_BANKS là tab tự nhận. */
+    function examNote(txt){
+      var n = $("exam-note");
+      n.innerHTML = txt;
+      n.classList.remove("hidden");
+      n.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+    function renderExamList(){
+      var list = $("exam-list");
+      list.innerHTML = "";
+      $("exam-note").classList.add("hidden");
+      EXAM_PERIODS.forEach(function(p){
+        var banks = EXAM_BANKS[p.id] || {};
+        var card = document.createElement("div");
+        card.className = "exam-period";
+        var gradesHtml = ["6","7","8","9"].map(function(g){
+          var has = !!banks[g];
+          var n = has ? banks[g].sets.reduce(function(s, st){ return s + st.qs.length; }, 0) : 0;
+          return '<button type="button" class="exam-grade-btn' + (has ? "" : " locked") + '" data-period="' + p.id + '" data-grade="' + g + '">' +
+            GRADE_META[g].icon + " Toán " + g + "<small>" + (has ? n + " câu · ▶ Chơi ngay" : "Sắp có") + "</small></button>";
+        }).join("");
+        card.innerHTML = '<div class="exam-head"><span class="exam-ic">' + p.icon + '</span><div><b>' + p.name + '</b><span>' + p.desc + '</span></div></div>' +
+          '<div class="exam-grades">' + gradesHtml + '</div>' +
+          (p.note ? '<p class="exam-note-txt">' + p.note + '</p>' : "");
+        list.appendChild(card);
+      });
+      list.querySelectorAll(".exam-grade-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          ac(); sndClick();
+          var banks = EXAM_BANKS[b.getAttribute("data-period")] || {};
+          var bank = banks[b.getAttribute("data-grade")];
+          if(bank){
+            gameMode = "exam"; curCls = b.getAttribute("data-grade"); curBank = bank;
+            curPeriod = b.getAttribute("data-period");
+            startGame();
+          } else {
+            var pname = "";
+            EXAM_PERIODS.forEach(function(pp){ if(pp.id === b.getAttribute("data-period")) pname = pp.name; });
+            examNote("🔒 Mục " + pname + " khối " + b.getAttribute("data-grade") + " chưa có ngân hàng câu hỏi nghen em — thầy sẽ đưa đề lên sau. Giờ mình ôn các mục đã có bài trước nè! 🦉");
+          }
+        });
+      });
+    }
+    $("btn-exam-tab").addEventListener("click", function(){ ac(); sndClick(); renderExamList(); show("exam"); });
+    $("btn-back-home-exam").addEventListener("click", function(){ sndClick(); show("start"); });
 
     function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
     function startTimer(){
@@ -2361,9 +2882,38 @@
     function setBubble(text){ $("bubble").innerHTML = text; }
     function mascotReact(kind){
       var m = $("q-mascot");
-      m.classList.remove("jump","sad"); void m.offsetWidth;
-      if(kind) m.classList.add(kind);
+      clearMascotActs(m);
+      if(kind === "jump") m.classList.add("act-jump");
+      else if(kind === "sad") m.classList.add("act-sad");
     }
+
+    /* CÚ VÀNG: chạm vào là đổi dáng — 7 động tác xoay vòng */
+    var MASCOT_ACTS = ["jump","dance","peck","drink","flap","wave","spin"];
+    var MASCOT_ACT_CLASSES = MASCOT_ACTS.map(function(a){ return "act-" + a; }).concat(["act-sad"]);
+    function clearMascotActs(el){
+      if(!el) return;
+      MASCOT_ACT_CLASSES.forEach(function(c){ el.classList.remove(c); });
+      void el.offsetWidth;
+    }
+    function playMascotAct(el){
+      if(!el) return;
+      var i = (el._actIdx == null ? -1 : el._actIdx);
+      i = (i + 1) % MASCOT_ACTS.length;
+      el._actIdx = i;
+      clearMascotActs(el);
+      el.classList.add("act-" + MASCOT_ACTS[i]);
+    }
+    function wireMascot(el){
+      if(!el || el._wired) return;
+      el._wired = true;
+      el.addEventListener("click", function(){ playMascotAct(el); });
+      el.addEventListener("animationend", function(){
+        /* hết động tác thì trả về trạng thái nền (múa/bob mặc định, hoặc đứng yên) */
+        MASCOT_ACT_CLASSES.forEach(function(c){ el.classList.remove(c); });
+      });
+    }
+    wireMascot($("q-mascot"));
+    document.querySelectorAll(".mascot-hero,.mascot-end").forEach(function(el){ wireMascot(el); });
 
     function renderQuestion(first){
       answered = false;
@@ -2393,9 +2943,23 @@
         box.className = "answers long";
         var wrap = document.createElement("div");
         wrap.innerHTML = '<div class="short-box"><input class="short-input" id="short-input" type="text" autocomplete="off" placeholder="Gõ đáp án của em vào đây…" aria-label="Ô nhập đáp án" /><button class="btn-check" id="btn-check" type="button">✔ Trả lời</button></div>' +
-          '<p class="short-hint">✍️ Gõ số hoặc chữ đều được — dấu phẩy hay dấu chấm thập phân đều chấp nhận nghen (ví dụ: 7,8 hay 7.8).</p>';
+          '<div class="sym-kb" role="group" aria-label="Bàn phím ký hiệu toán">' +
+          ["√","²","³","π","/","±","°"].map(function(s){ return '<button type="button" class="sym-key" data-sym="' + s + '">' + s + '</button>'; }).join("") + '</div>' +
+          '<p class="short-hint">✍️ Gõ số hoặc chữ đều được — dấu phẩy hay dấu chấm thập phân đều chấp nhận nghen (ví dụ: 7,8 hay 7.8). Cần ký hiệu toán thì bấm nút √, ², ³, π, /, ±, ° ở trên, khỏi cần gõ.</p>';
         box.appendChild(wrap);
         $("btn-check").addEventListener("click", onShortSubmit);
+        wrap.querySelectorAll(".sym-key").forEach(function(k){
+          k.addEventListener("click", function(){
+            var inp = $("short-input"); if(!inp || inp.disabled) return;
+            var sym = k.getAttribute("data-sym");
+            var s = (inp.selectionStart != null) ? inp.selectionStart : inp.value.length;
+            var e = (inp.selectionEnd != null) ? inp.selectionEnd : inp.value.length;
+            inp.value = inp.value.slice(0, s) + sym + inp.value.slice(e);
+            var pos = s + sym.length;
+            try{ inp.setSelectionRange(pos, pos); }catch(err){}
+            inp.focus({ preventScroll:true });
+          });
+        });
         $("short-input").addEventListener("keydown", function(e){ if(e.key === "Enter"){ onShortSubmit(); } });
         setTimeout(function(){ var inp = $("short-input"); if(inp && !tvMode) inp.focus({ preventScroll:true }); }, 60);
       } else {
@@ -2439,6 +3003,7 @@
       var inp = $("short-input"), btn = $("btn-check");
       if(inp){ inp.disabled = true; inp.classList.add(isCorrect ? "ok" : "no"); }
       if(btn){ btn.disabled = true; }
+      document.querySelectorAll(".sym-kb .sym-key").forEach(function(k){ k.disabled = true; });
     }
 
     function showFeedback(isCorrect, timedOut){
@@ -2629,7 +3194,9 @@
       var eb = $("end-board");
       if(eb){
         var wk = gameMode === "week" ? curWeek : null;
-        eb.innerHTML = gmv2BoardHTML(curCls, wk, "🏆 Bảng xếp hạng");
+        var ex = null;
+        if(gameMode === "exam"){ EXAM_PERIODS.forEach(function(pp){ if(pp.id === curPeriod) ex = pp.name; }); }
+        eb.innerHTML = gmv2BoardHTML(curCls, wk, "🏆 Bảng xếp hạng", ex);
         eb.classList.remove("hidden");
       }
       gmv2RenderReview();
@@ -2681,7 +3248,7 @@
     function gmv2WeakTopics(){
       var counts = {};
       order.forEach(function(item, i){
-        var r = results[i];
+        var r = results[i] || { picked: -1, correctPos: item.correctPos, ok: false, typed: null };
         if(r && !r.ok){ var t = (item.q && item.q.s) || item.src || "Khác"; counts[t] = (counts[t]||0) + 1; }
       });
       return Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; }).slice(0,3)
@@ -2690,7 +3257,7 @@
     /* ----- v2 bổ sung: mã chia sẻ GM2, bảng xếp hạng, kết quả của em ----- */
     function gmv2Breakdown(){
       var cnt = { mc:[0,0], tf:[0,0], short:[0,0] };
-      if(gameMode === "mid"){ cnt.mc = [correctCount, order.length]; }
+      if(gameMode === "mid" || gameMode === "exam"){ cnt.mc = [correctCount, order.length]; }
       else {
         order.forEach(function(item, i){
           var c = cnt[item.type]; if(!c) return;
@@ -2737,12 +3304,13 @@
     }
     /* Bảng xếp hạng top 10 của một tuần + khối: điểm cao nhất mỗi học sinh,
        hòa thì xét số câu đúng rồi điểm thưởng. weekNum null = ôn giữa kì 1. */
-    function gmv2BoardHTML(grade, weekNum, titlePrefix){
-      var label = weekNum != null ? ("Tuần " + weekNum) : "Giữa kì 1";
+    function gmv2BoardHTML(grade, weekNum, titlePrefix, examLabel){
+      var label = weekNum != null ? ("Tuần " + weekNum) : (examLabel ? examLabel : "Giữa kì 1");
       var map = {};
       gmv2Load().forEach(function(r){
         if(r.grade !== grade) return;
         if(weekNum != null){ if(r.mode !== "week" || r.week !== weekNum) return; }
+        else if(examLabel){ if(r.mode !== "exam" || r.label !== ("Toán " + grade + " · " + examLabel)) return; }
         else if(r.mode !== "mid") return;
         var k = r.name + "|" + r.cls + "|" + (r.school || GMV2_SCHOOL_DEFAULT);
         if(!map[k] || gmv2Better(r, map[k]) > 0) map[k] = r;
@@ -2838,7 +3406,7 @@
       var d = new Date(rec.ts);
       var date = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear() + " " +
         ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
-      var wk = rec.mode === "week" ? ("Tuần " + rec.week) : "Ôn giữa kì 1";
+      var wk = rec.mode === "week" ? ("Tuần " + rec.week) : (rec.mode === "exam" ? ((rec.label || "Ôn thi").replace(/^Toán \d+ · /, "")) : "Ôn giữa kì 1");
       return "Game Math — " + rec.name + " (" + rec.cls + ") — " + (rec.school || GMV2_SCHOOL_DEFAULT) + " — Toán " + rec.grade + " · " + wk +
         ": " + fmtPts(gmv2ScoreNum(rec)) + "/10, đúng " + rec.correct + "/" + rec.total + " câu, " + date;
     }
@@ -3709,7 +4277,7 @@
       var list = $("review-list"); if(!list) return;
       list.innerHTML = "";
       order.forEach(function(item, i){
-        var r = results[i];
+        var r = results[i] || { picked: -1, correctPos: item.correctPos, ok: false, typed: null };
         var div = document.createElement("div");
         div.className = "rev-item " + (r.ok ? "ok" : "no");
         var pickedTxt, correctTxt;
