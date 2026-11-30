@@ -14,7 +14,7 @@
     <meta name="twitter:description" content="Mini game trắc nghiệm Toán 6, Toán 7, Toán 8, Toán 9 — ôn theo tuần (16 câu gộp 2 buổi, 3 dạng câu, thời gian theo độ khó Nhận biết 45 giây – Thông hiểu 1 phút – Vận dụng 1 phút 30 giây) và Tab Ôn thi 4 kỳ thi, chấm theo thang điểm 10." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <style>
@@ -560,6 +560,17 @@
       .slip h2{margin:0 0 4px;font-size:1.25rem}
       .slip .slip-sub{color:var(--ink-soft);margin:0 0 10px}
       .roster-note{font-size:.92rem;color:var(--ink-soft);line-height:1.6;margin:6px 0}
+      /* ====== KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy, sau khóa PIN) ====== */
+      .admin-box{border-color:#B3261E !important;background:#FFF5F4}
+      @media (prefers-color-scheme: dark){.admin-box{background:#3A1F1E}}
+      .btn-danger{display:inline-flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem;color:#fff;background:#B3261E;padding:12px 22px;border-radius:999px;border:3px solid #8F1D16;box-shadow:0 4px 0 #8F1D16;cursor:pointer}
+      .btn-danger:active{transform:translateY(3px);box-shadow:0 1px 0 #8F1D16}
+      .btn-danger:disabled{opacity:.45;cursor:not-allowed}
+      .pin-input{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.45em;text-align:center;width:11em;max-width:100%;padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);outline:none}
+      .pin-input:focus{border-color:var(--blue)}
+      .admin-del-btn{font-size:.9rem;padding:6px 12px;margin-left:0}
+      .admin-warn{background:#FDECEA;border:2px solid #E57373;border-radius:12px;padding:10px 12px;line-height:1.6;margin:10px 0}
+      .admin-preview{background:#FFF8E1;border:2px solid #F0B429;border-radius:12px;padding:10px 12px;line-height:1.6;margin:10px 0}
       #print-area{display:none}
       @media print{
         body *{visibility:hidden !important}
@@ -680,6 +691,75 @@
       .week-card,.exam-period,.board{box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12),-2px -2px 5px rgba(255,255,255,.7)}
       .field label .opt{font-weight:700;color:var(--ink-soft);font-size:12px}
       .name-pick-list{background:#FFFDF7}
+    </style>
+    <style id="result-clay">
+      /* ===== MÀN HÌNH KẾT QUẢ — Claymorphism (mẫu duyệt 30/11/2026) ===== */
+      #screen-end .end-card{background:#FFFFFF;border:3px solid #E4ECFC;border-radius:28px;box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 -10px 18px rgba(37,99,235,.07), 0 18px 36px rgba(37,99,235,.16), 0 4px 10px rgba(37,99,235,.10);padding:28px 24px 24px;text-align:center;font-family:"Comic Neue","Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif}
+      @media (min-width:768px){#screen-end .end-card{padding:36px 36px 30px}}
+      #screen-end .cr-eyebrow{margin:0 0 10px;text-align:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:#2563EB;text-transform:uppercase}
+      #screen-end .cr-title{margin:0;text-align:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,2.6rem);line-height:1.1;color:#0F172A}
+      #screen-end .cr-en-sub{margin:6px 0 0;text-align:center;font-size:15px;font-weight:700;color:#475569}
+      #screen-end .cr-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;margin-top:22px}
+      @media (min-width:768px){#screen-end .cr-hero{flex-wrap:nowrap;justify-content:flex-start;text-align:left}}
+      #screen-end .cr-ring-wrap{position:relative;width:180px;height:180px;flex:none}
+      #screen-end .cr-ring-wrap svg{display:block;width:180px;height:180px;transform:rotate(-90deg)}
+      #screen-end .cr-ring-track{fill:none;stroke:#E4ECFC;stroke-width:16}
+      #screen-end .cr-ring-fill{fill:none;stroke:url(#cr-ringGrad);stroke-width:16;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;filter:drop-shadow(0 3px 4px rgba(37,99,235,.25));transition:stroke-dashoffset 1s cubic-bezier(.34,1.56,.64,1) .15s}
+      #screen-end .cr-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+      #screen-end .cr-score-num{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:58px;line-height:1;color:#0F172A}
+      #screen-end .cr-score-den{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:18px;color:#475569;margin-top:2px}
+      #screen-end .cr-hero-side{text-align:center;min-width:0}
+      @media (min-width:768px){#screen-end .cr-hero-side{text-align:left}}
+      #screen-end .cr-stars{display:flex;gap:8px;justify-content:center;align-items:flex-end;margin-bottom:10px}
+      @media (min-width:768px){#screen-end .cr-stars{justify-content:flex-start}}
+      #screen-end .cr-star svg{width:40px;height:40px;fill:#E2E8F0;stroke:#CBD5E1;stroke-width:1.4;filter:drop-shadow(0 3px 0 rgba(100,116,139,.25))}
+      #screen-end .cr-star:nth-child(2) svg{width:48px;height:48px;transform:translateY(-4px)}
+      #screen-end .cr-star.lit svg{fill:#F59E0B;stroke:#B45309;filter:drop-shadow(0 3px 0 rgba(180,83,9,.28));animation:cr-starpop .5s cubic-bezier(.34,1.56,.64,1) both}
+      #screen-end .cr-star:nth-child(2).lit svg{animation-name:cr-starpop-mid}
+      @keyframes cr-starpop{from{transform:scale(0) rotate(-24deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+      @keyframes cr-starpop-mid{from{transform:translateY(-4px) scale(0) rotate(-24deg);opacity:0}to{transform:translateY(-4px) scale(1) rotate(0deg);opacity:1}}
+      #screen-end .cr-verdict{margin:0;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1.15;color:#2563EB}
+      #screen-end .cr-verdict-sub{margin:6px 0 0;font-size:16px;line-height:1.5;color:#0F172A}
+      #screen-end .cr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+      #screen-end .cr-stat{background:#F1F5FD;border:3px solid #E4ECFC;border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -6px 12px rgba(37,99,235,.06), 0 10px 20px rgba(37,99,235,.14), 0 3px 6px rgba(37,99,235,.08);padding:14px 6px 12px;text-align:center}
+      #screen-end .cr-stat-icon{width:42px;height:42px;margin:0 auto 8px;background:#fff;border:3px solid #E4ECFC;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.95), inset 0 -4px 8px rgba(37,99,235,.08), 0 4px 8px rgba(37,99,235,.12)}
+      #screen-end .cr-stat-icon svg{width:22px;height:22px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+      #screen-end .cr-stat-icon--blue svg{stroke:#2563EB}
+      #screen-end .cr-stat-icon--amber svg{stroke:#D97706}
+      #screen-end .cr-stat-icon--pink svg{stroke:#DB2777}
+      #screen-end .cr-stat-v{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1.1;color:#0F172A}
+      #screen-end .cr-stat-k{font-size:13px;font-weight:700;line-height:1.35;color:#475569;margin-top:2px}
+      #screen-end .cr-breakdown{margin-top:22px;background:#F1F5FD;border:3px solid #E4ECFC;border-radius:24px;box-shadow:inset 0 2px 6px rgba(37,99,235,.07);padding:20px 18px 18px;text-align:left}
+      #screen-end .cr-breakdown h2{margin:0 0 16px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;line-height:1.25;color:#0F172A}
+      #screen-end .cr-breakdown h2 .en{display:block;font-size:13px;font-weight:700;color:#475569;margin-top:2px}
+      #screen-end .cr-bd-row{margin-bottom:16px}
+      #screen-end .cr-bd-row:last-child{margin-bottom:0}
+      #screen-end .cr-bd-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+      #screen-end .cr-bd-name{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:16px;color:#0F172A}
+      #screen-end .cr-bd-name .en{font-size:13px;font-weight:700;color:#475569}
+      #screen-end .cr-bd-count{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;color:#0F172A;white-space:nowrap}
+      #screen-end .cr-bd-bar{height:16px;background:#fff;border:3px solid #E4ECFC;border-radius:999px;box-shadow:inset 0 2px 4px rgba(15,23,42,.10);overflow:hidden}
+      #screen-end .cr-bd-fill{height:100%;width:0;border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55);animation:cr-grow .9s cubic-bezier(.34,1.56,.64,1) forwards}
+      #screen-end .cr-bd-fill--blue{background:linear-gradient(90deg,#2563EB,#60A5FA);animation-delay:.3s}
+      #screen-end .cr-bd-fill--pink{background:linear-gradient(90deg,#DB2777,#EC4899);animation-delay:.45s}
+      #screen-end .cr-bd-fill--amber{background:linear-gradient(90deg,#D97706,#F59E0B);animation-delay:.6s}
+      @keyframes cr-grow{to{width:var(--w)}}
+      #screen-end .cr-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+      @media (min-width:640px){#screen-end .cr-actions{grid-template-columns:1fr 1fr}#screen-end .cr-btn-primary{grid-column:1 / -1}}
+      #screen-end .cr-btn{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;line-height:1.2;min-height:56px;padding:12px 16px;border-radius:18px;border:3px solid;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out, border-color .2s ease-out;-webkit-tap-highlight-color:transparent}
+      #screen-end .cr-btn-primary{background:#EC4899;color:#000;border-color:#BE185D;box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -6px 12px rgba(0,0,0,.12), 0 10px 20px rgba(236,72,153,.35)}
+      #screen-end .cr-btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -6px 12px rgba(0,0,0,.12), 0 14px 26px rgba(236,72,153,.42)}
+      #screen-end .cr-btn-primary:active{transform:translateY(2px) scale(.98);box-shadow:inset 0 2px 0 rgba(255,255,255,.4), inset 0 -3px 6px rgba(0,0,0,.14), 0 4px 8px rgba(236,72,153,.3)}
+      #screen-end .cr-btn-secondary{background:#fff;color:#2563EB;border-color:#BFDBFE;box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -6px 12px rgba(37,99,235,.06), 0 10px 20px rgba(37,99,235,.14), 0 3px 6px rgba(37,99,235,.08)}
+      #screen-end .cr-btn-secondary:hover{transform:translateY(-2px);border-color:#2563EB}
+      #screen-end .cr-btn-secondary:active{transform:translateY(2px) scale(.98);box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -3px 6px rgba(37,99,235,.08), 0 3px 6px rgba(37,99,235,.12)}
+      #screen-end .cr-btn:focus-visible{outline:3px solid #2563EB;outline-offset:3px}
+      #screen-end .cr-save-note{margin:18px 0 0;text-align:center;font-size:14px;font-weight:700;color:#475569}
+      #screen-end .cr-save-note:empty{display:none}
+      @media (prefers-reduced-motion: reduce){
+        #screen-end *{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+        #screen-end .cr-bd-fill{width:var(--w)}
+      }
     </style>
   </head>
   <body>
@@ -850,29 +930,65 @@
       <!-- END -->
       <section id="screen-end" class="hidden">
         <div class="end-card">
-          <img class="mascot-end" src="assets/mascot.webp" alt="Cú mèo Cú Vọ ăn mừng" />
-          <div class="stars" id="stars"><span class="st">⭐</span><span class="st">⭐</span><span class="st">⭐</span></div>
-          <h2 class="end-title" id="end-title">Hoàn thành! 🎉</h2>
-          <p class="grade-label">🎯 Điểm của em</p>
-          <p class="grade-big"><span class="gv" id="grade-big-num">0</span><span class="grade-den"> / 10</span></p>
-          <p class="end-verdict" id="end-verdict"></p>
-          <p class="end-msg" id="end-msg"></p>
-          <div class="stat-row">
-            <div class="stat grade-stat"><div class="v" id="stat-grade">0</div><div class="k">🎯 Điểm thang 10</div></div>
-            <div class="stat"><div class="v" id="stat-score">0</div><div class="k">⭐ Điểm game</div></div>
-            <div class="stat"><div class="v" id="stat-correct">0/16</div><div class="k">✅ Câu đúng</div></div>
-            <div class="stat"><div class="v" id="stat-streak">0</div><div class="k">🔥 Chuỗi dài nhất</div></div>
+          <p class="cr-eyebrow">Trường THCS Hồ Văn Long · Tổ Toán</p>
+          <h2 class="cr-title" id="end-title">Hoàn thành!</h2>
+          <p class="cr-en-sub">Round complete — great job!</p>
+          <div class="cr-hero">
+            <div class="cr-ring-wrap" id="cr-ring-wrap" role="img" aria-label="Điểm 0 trên 10">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cr-ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2563EB"/>
+                    <stop offset="100%" stop-color="#EC4899"/>
+                  </linearGradient>
+                </defs>
+                <circle class="cr-ring-track" cx="100" cy="100" r="84"/>
+                <circle class="cr-ring-fill" id="cr-ring-fill" cx="100" cy="100" r="84"/>
+              </svg>
+              <div class="cr-ring-center">
+                <span class="cr-score-num" id="grade-big-num">0</span>
+                <span class="cr-score-den">/ 10</span>
+              </div>
+            </div>
+            <div class="cr-hero-side">
+              <div class="cr-stars" id="stars" aria-label="Sao"><span class="cr-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.11 1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg></span><span class="cr-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.11 1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg></span><span class="cr-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.11 1.13-6.58L2.45 9.44l6.6-.96L12 2.5z"/></svg></span></div>
+              <p class="cr-verdict" id="end-verdict"></p>
+              <p class="cr-verdict-sub" id="end-msg"></p>
+            </div>
           </div>
-          <div class="week-note hidden" id="end-breakdown" style="text-align:left;max-width:520px;margin:0 auto 20px"></div>
-          <button class="btn-big btn-teal" id="btn-again">🔁 Chơi lại nào!</button>
-          <button class="btn-big btn-teal hidden" id="btn-retry-wrong" type="button">🔁 Luyện lại câu sai</button>
-          <button class="btn-ghost" id="btn-change">📅 Đổi tuần</button>
-          <button class="btn-ghost" id="btn-copy-result" type="button">📩 Chia sẻ kết quả cho thầy</button>
-          <button class="btn-ghost" id="btn-board" type="button">🏆 Xem bảng xếp hạng</button>
-          <button class="btn-ghost" id="btn-home" type="button">🏠 Đổi khối</button>
-          <p class="save-note hidden" id="save-note"></p>
+          <div class="cr-stats">
+            <div class="cr-stat">
+              <div class="cr-stat-icon cr-stat-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div class="cr-stat-v" id="stat-correct">0/16</div>
+              <div class="cr-stat-k">Câu đúng<br>Correct</div>
+            </div>
+            <div class="cr-stat">
+              <div class="cr-stat-icon cr-stat-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+              <div class="cr-stat-v" id="stat-streak">0</div>
+              <div class="cr-stat-k">Chuỗi dài nhất<br>Best streak</div>
+            </div>
+            <div class="cr-stat">
+              <div class="cr-stat-icon cr-stat-icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+              <div class="cr-stat-v" id="stat-bonus">+0</div>
+              <div class="cr-stat-k">Điểm thưởng<br>Bonus</div>
+            </div>
+          </div>
+          <section class="cr-breakdown hidden" id="end-breakdown" aria-labelledby="cr-bd-title">
+            <h2 id="cr-bd-title">Chi tiết từng dạng câu<span class="en">Breakdown by question type</span></h2>
+            <div id="cr-bd-rows"></div>
+          </section>
+          <div class="cr-actions">
+            <button class="cr-btn cr-btn-primary" id="btn-again" type="button">🔁 Chơi lại</button>
+            <button class="cr-btn cr-btn-primary hidden" id="btn-retry-wrong" type="button">🔁 Luyện lại câu sai</button>
+            <button class="cr-btn cr-btn-secondary" id="btn-explain" type="button">📖 Xem giải thích</button>
+            <button class="cr-btn cr-btn-secondary" id="btn-copy-result" type="button">📩 Chia sẻ kết quả cho thầy</button>
+            <button class="cr-btn cr-btn-secondary" id="btn-change" type="button">📅 Đổi tuần</button>
+            <button class="cr-btn cr-btn-secondary" id="btn-board" type="button">🏆 Xem bảng xếp hạng</button>
+            <button class="cr-btn cr-btn-secondary" id="btn-home" type="button">🏠 Đổi khối</button>
+          </div>
+          <p class="cr-save-note hidden" id="save-note"></p>
           <div id="end-board"></div>
-          <div class="review">
+          <div class="review" id="end-review">
             <h2>📖 Xem lại bài làm</h2>
             <div id="review-list"></div>
           </div>
@@ -923,6 +1039,33 @@
               <button class="btn-ghost" id="btn-roster-export" type="button">⬇️ Xuất danh sách ra CSV</button>
               <button class="btn-ghost" id="btn-roster-clear" type="button">🗑️ Xóa danh sách lớp</button>
             </div>
+          </div>
+          <!-- KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy — màn này chỉ mở được sau khi nhập đúng mã PIN) -->
+          <div class="import-box admin-box" id="admin-box">
+            <label>🔐 Quản trị dữ liệu (chỉ thầy)</label>
+            <p class="roster-note">Các thao tác dưới đây <b>xóa / thay dữ liệu thật trên máy này</b>. Mỗi lần bấm xóa đều hiện rõ sẽ xóa cái gì — thầy kiểm tra kỹ rồi mới bấm xác nhận. Học sinh mở link chơi <b>không thấy</b> khu vực này.</p>
+            <div id="admin-results-summary"></div>
+            <h3 style="margin:14px 0 6px">🗑️ Xóa kết quả từng học sinh</h3>
+            <div id="admin-student-results"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn-danger" id="btn-admin-clear-all" type="button">🗑️ Xóa TOÀN BỘ kết quả</button>
+              <button class="btn-ghost" id="btn-admin-change-pin" type="button">🔑 Đổi mã PIN</button>
+            </div>
+            <h3 style="margin:16px 0 6px">📥 Dán danh sách lớp mới</h3>
+            <p class="roster-note">Dán danh sách mới để <b>thay</b> danh sách đang dùng. Dòng đầu là tiêu đề (<b>Mã số HS, Họ tên, Lớp</b>), mỗi em một dòng, các cột cách nhau bằng dấu phẩy hoặc Tab. Thầy xem trước số lượng rồi mới bấm xác nhận thay.</p>
+            <textarea id="admin-roster-paste" rows="4" placeholder="Mã số HS, Họ tên, Lớp&#10;8751425269, Nguyễn Hữu Đức, 8/18&#10;7942093197, Nguyễn Minh Khang, 8/18"></textarea>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn-check" id="btn-admin-roster-paste" type="button">👀 Xem trước rồi thay danh sách</button>
+              <span id="admin-roster-paste-msg" style="font-weight:600"></span>
+            </div>
+            <div id="admin-roster-preview" style="margin-top:10px"></div>
+            <h3 style="margin:16px 0 6px">🗑️ Xóa danh sách lớp</h3>
+            <p class="roster-note">Xóa <b>từng lớp</b> hoặc <b>toàn bộ</b> danh sách đã nhập. Sau khi xóa, game quay lại dùng danh sách mặc định 244 học sinh (nếu xóa hết) hoặc danh sách còn lại.</p>
+            <div id="admin-roster-classes"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+              <button class="btn-danger" id="btn-admin-roster-clear-all" type="button">🗑️ Xóa toàn bộ danh sách đã nhập</button>
+            </div>
+            <p id="admin-msg" style="font-weight:700;margin:12px 0 0"></p>
           </div>
           <div class="teacher-actions">
             <button class="btn-big btn-teal" id="btn-export-csv" type="button" style="font-size:1.15rem;padding:12px 26px">⬇️ Xuất file CSV</button>
@@ -3293,11 +3436,19 @@
       $("progress-fill").style.setProperty("--fill", "100%");
       $("progress-num").textContent = order.length + "/" + order.length;
       show("end");
-      $("stat-grade").textContent = fmtPts(grade);
       $("grade-big-num").textContent = fmtPts(grade);
-      $("stat-score").textContent = score;
       $("stat-correct").textContent = correctCount + "/" + order.length;
       $("stat-streak").textContent = bestStreak;
+      var sb = $("stat-bonus"); if(sb) sb.textContent = "+" + bonusScore;
+      /* Vong diem kieu Clay: to day theo diem thang 10 */
+      var ring = $("cr-ring-fill");
+      if(ring){
+        var CIRC = 527.8;
+        ring.style.strokeDashoffset = CIRC;
+        var off = CIRC * (1 - Math.max(0, Math.min(10, grade)) / 10);
+        setTimeout(function(){ ring.style.strokeDashoffset = off; }, 60);
+        var rw = $("cr-ring-wrap"); if(rw) rw.setAttribute("aria-label", "Điểm " + fmtPts(grade) + " trên 10");
+      }
       var ratio = order.length ? correctCount / order.length : 0;
       var starCount = ratio >= 0.84 ? 3 : (ratio >= 0.58 ? 2 : (ratio >= 0.34 ? 1 : 0));
       var stars = $("stars").children;
@@ -3311,27 +3462,34 @@
       else if(ratio >= 0.58){ title = "Khá lắm nè! 😎"; msg = "Nền tảng vững rồi đó. Ôn lại phần giải thích của mấy câu sai là điểm sẽ còn lên nữa. 📈"; }
       else if(ratio >= 0.34){ title = "Cố lên, đang tiến bộ! 🌱"; msg = "Đừng nản nghen — đọc kỹ phần giải thích từng câu sai, rồi bấm Chơi lại, chắc chắn điểm sẽ cao hơn! 🔁"; }
       else { title = "Không sao, làm lại nè! 🐣"; msg = "Ai cũng có lần đầu bỡ ngỡ. Xem lại giải thích ở dưới, hít thở sâu rồi chơi lại một vòng, Cú Vọ tin em làm được! 🦉"; }
-      /* Bài ôn tuần: thống kê riêng từng dạng câu + điểm thưởng (tốc độ & chuỗi),
-         điểm thưởng chỉ để vui, không cộng vào điểm thang 10. */
+      /* Man hinh ket qua kieu Clay: thanh chi tiet tung dang cau (chi hien dang co cau);
+         diem thuong toc do + chuoi chi de vui, khong cong vao diem thang 10. */
       var bd = $("end-breakdown");
-      if(gameMode === "week"){
-        var cnt = { mc:[0,0], tf:[0,0], short:[0,0] };
-        order.forEach(function(item, i){
-          var c = cnt[item.type]; if(!c) return;
-          c[1]++;
-          if(results[i] && results[i].ok) c[0]++;
-        });
-        bd.innerHTML = "📊 <b>Kết quả từng dạng câu:</b> Trắc nghiệm " + cnt.mc[0] + "/" + cnt.mc[1] +
-          " · Đúng/sai " + cnt.tf[0] + "/" + cnt.tf[1] +
-          " · Trả lời ngắn " + cnt.short[0] + "/" + cnt.short[1] +
-          "<br />⚡ <b>Điểm thưởng tốc độ + chuỗi đúng:</b> " + bonusScore + " điểm (điểm thưởng riêng, không cộng vào điểm thang 10)" +
-          "<br />🔥 <b>Chuỗi đúng dài nhất:</b> " + bestStreak + " câu";
-        bd.classList.remove("hidden");
-      } else {
-        bd.classList.add("hidden");
-        bd.innerHTML = "";
-      }
-      $("end-title").textContent = title;
+      var bdRows = $("cr-bd-rows");
+      var cnt = { mc:[0,0], tf:[0,0], short:[0,0] };
+      order.forEach(function(item, i){
+        /* Đề thi không có trường type — tất cả là trắc nghiệm (như gmv2Breakdown) */
+        var c = cnt[item.type || "mc"]; if(!c) return;
+        c[1]++;
+        if(results[i] && results[i].ok) c[0]++;
+      });
+      var BD_META = {
+        mc:    { name: "Trắc nghiệm",  en: "Multiple choice", cls: "cr-bd-fill--blue" },
+        tf:    { name: "Đúng – Sai",   en: "True / False",    cls: "cr-bd-fill--pink" },
+        short: { name: "Trả lời ngắn", en: "Short answer",    cls: "cr-bd-fill--amber" }
+      };
+      var bdHtml = "";
+      ["mc", "tf", "short"].forEach(function(k){
+        var c = cnt[k]; if(!c[1]) return;
+        var pct = Math.round(c[0] / c[1] * 1000) / 10;
+        bdHtml += '<div class="cr-bd-row"><div class="cr-bd-head"><span class="cr-bd-name">' + BD_META[k].name +
+          ' <span class="en">· ' + BD_META[k].en + '</span></span><span class="cr-bd-count">' + c[0] + " / " + c[1] +
+          '</span></div><div class="cr-bd-bar"><div class="cr-bd-fill ' + BD_META[k].cls + '" style="--w:' + pct + '%"></div></div></div>';
+      });
+      if(bdRows) bdRows.innerHTML = bdHtml;
+      if(bd){ if(bdHtml){ bd.classList.remove("hidden"); } else { bd.classList.add("hidden"); } }
+      $("end-title").textContent = "Hoàn thành!";
+      $("end-verdict").textContent = title;
       $("end-msg").textContent = msg;
       gmv2SaveResult(); /* V2: lưu kết quả lượt chơi này */
       /* Khối 6: nút luyện lại câu sai (chỉ hiện khi có câu sai) + hiện lại các nút chia sẻ */
@@ -3344,12 +3502,7 @@
       }
       var cr2 = $("btn-copy-result"); if(cr2) cr2.classList.remove("hidden");
       var bb2 = $("btn-board"); if(bb2) bb2.classList.remove("hidden");
-      /* v2: nhận xét theo mức điểm thang 10 + bảng xếp hạng của bài vừa chơi */
-      $("end-verdict").textContent =
-        grade >= 9 ? "🏅 Xếp loại: Xuất sắc — quá đỉnh luôn!" :
-        grade >= 7 ? "🏅 Xếp loại: Giỏi lắm — gần chạm đỉnh rồi!" :
-        grade >= 5 ? "🏅 Xếp loại: Khá rồi — cố thêm chút nữa nghen!" :
-                     "🏅 Xếp loại: Chưa đạt — đừng nản, làm lại sẽ nhớ lâu hơn!";
+      /* v2: bảng xếp hạng của bài vừa chơi */
       var eb = $("end-board");
       if(eb){
         var wk = gameMode === "week" ? curWeek : null;
@@ -3671,6 +3824,7 @@
       h += gmv2AtRiskSection(arr, stus);
       h += gmv2WrongSection(arr);
       box.innerHTML = h;
+      gmv2AdminRender(); /* KHỐI 7 */
     }
     function gmv2OpenTeacher(){ gmv2RenderTeacher(); gmv2RenderRosterSummary(); show("teacher"); }
     (function gmv2Init(){
@@ -3896,7 +4050,7 @@
         "<p style=\"margin:4px 0\"><b>Mã định danh:</b> " + escHtml(entry.code || "—") + " · <b>Ngày sinh:</b> " + escHtml(entry.dob || "—") + "</p>" +
         "<p style=\"margin:4px 0\"><b>Số lần chơi:</b> " + st.n + " lượt · <b>Điểm trung bình:</b> <b>" + (st.avg == null ? "—" : fmtPts(st.avg) + "/10") + "</b> · <b>Điểm cao nhất:</b> <b>" + fmtPts(st.best) + "/10</b></p>" +
         (st.weak ? "<p style=\"margin:4px 0\"><b>Chủ đề yếu nhất:</b> " + escHtml(st.weak) + "</p>" : "") +
-        (st.n ? "<button class=\"btn-ghost search-history-btn\" type=\"button\">📜 Xem toàn bộ " + st.n + " lượt chơi của em</button><div class=\"search-history\" style=\"margin-top:8px\"></div>"
+        (st.n ? "<button class=\"btn-ghost search-history-btn\" type=\"button\">📜 Xem toàn bộ " + st.n + " lượt chơi của em</button> <button class=\"btn-ghost admin-del-btn\" type=\"button\" data-admin-del-student=\"" + escHtml(entry.name) + "\" data-admin-del-cls=\"" + escHtml(entry.cls) + "\">🗑️ Xóa kết quả của em</button><div class=\"search-history\" style=\"margin-top:8px\"></div>"
                : "<p style=\"margin:4px 0;color:var(--ink-soft)\">Em chưa chơi lượt nào trên máy này.</p>") +
         "</div>";
       return h;
@@ -4034,18 +4188,15 @@
         setTimeout(function(){ fin(!!window.XLSX); }, 10000);
       });
     }
-    function gmv2ApplyRosterResult(res){
+    function gmv2ApplyRosterResult(res, sourceLabel){
       var msg = $("roster-msg");
       if(!res.roster.length && res.errors.length){
         if(msg) msg.textContent = "⚠️ " + res.errors[0].reason;
         return;
       }
-      var old = gmv2RosterLoad();
-      if(old.length && !confirm("Đã có danh sách " + old.length + " học sinh. Nhập file mới sẽ thay thế danh sách cũ. Tiếp tục?")) return;
-      gmv2RosterSave(res.roster);
-      if(msg) msg.textContent = "✅ Đã nhập " + res.roster.length + " học sinh" + (res.errors.length ? " (" + res.errors.length + " dòng lỗi đã bỏ qua: " + res.errors.slice(0,3).map(function(e){ return "dòng " + e.row + " — " + e.reason; }).join("; ") + ")" : "") + ".";
-      gmv2RenderRosterSummary();
-      gmv2RenderTeacher();
+      /* KHỐI 7: không thay ngay — hiện bản xem trước (số lượng, từng lớp, 5 em đầu,
+         dòng lỗi) để thầy kiểm rồi mới bấm xác nhận thay. */
+      gmv2AdminPreviewRoster(res, sourceLabel || "file");
     }
     function gmv2HandleRosterFile(file){
       var msg = $("roster-msg");
@@ -4108,12 +4259,363 @@
       var list = gmv2RosterLoad();
       var msg = $("roster-msg");
       if(!list.length){ if(msg) msg.textContent = "Đang dùng danh sách mặc định 244 học sinh — không có danh sách nhập tay nào để xóa."; return; }
-      if(!confirm("Xóa danh sách " + list.length + " học sinh đã nhập? App sẽ quay lại dùng danh sách mặc định 244 học sinh.")) return;
-      try{ localStorage.removeItem(GMV2_ROSTER_KEY); }catch(e){}
-      if(msg) msg.textContent = "🗑️ Đã xóa danh sách đã nhập — quay lại dùng danh sách mặc định (244 học sinh).";
-      gmv2RenderRosterSummary();
-      gmv2RenderTeacher();
+      var byCls = {};
+      list.forEach(function(r){ byCls[r.cls] = (byCls[r.cls]||0) + 1; });
+      var parts = Object.keys(byCls).sort().map(function(c){ return escHtml(c) + ": " + byCls[c] + " em"; }).join(" · ");
+      var recs = gmv2Load().length;
+      /* KHỐI 7: hộp xác nhận chi tiết thay cho confirm() sơ sài. */
+      gmv2AdminConfirm({
+        title: "🗑️ Xóa toàn bộ danh sách đã nhập?",
+        body: "<p>Sẽ xóa danh sách đã nhập: <b>" + list.length + " học sinh</b> (" + parts + ").</p>" +
+          "<p>Sau khi xóa, game quay lại dùng <b>danh sách mặc định 244 học sinh</b> (7/11, 7/20, 8/13, 8/15, 8/18).</p>" +
+          "<p>Kết quả đã lưu trên máy này: <b>" + recs + " lượt chơi</b> — <b>không bị xóa theo</b> (muốn xóa kết quả thì dùng nút “Xóa TOÀN BỘ kết quả” ở khu Quản trị).</p>",
+        okLabel: "🗑️ Xóa danh sách này"
+      }).then(function(ok){
+        if(!ok) return;
+        try{ localStorage.removeItem(GMV2_ROSTER_KEY); }catch(e){}
+        if(msg) msg.textContent = "🗑️ Đã xóa danh sách đã nhập — quay lại dùng danh sách mặc định (244 học sinh).";
+        var am = $("admin-msg"); if(am) am.textContent = "🗑️ Đã xóa toàn bộ danh sách đã nhập.";
+        gmv2RenderRosterSummary();
+        gmv2RenderTeacher();
+      });
     }
+
+    /* ================= KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy — sau khóa PIN) ================
+       Thầy yêu cầu 30/11/2026 (call): xóa kết quả từng HS, xóa toàn bộ kết quả,
+       up nguyên danh sách lớp mới (file .xlsx/.csv hoặc dán), xóa nguyên danh sách
+       lớp (từng lớp hoặc toàn bộ) — mỗi thao tác đều hiện rõ sẽ xóa/thay cái gì
+       trước khi xác nhận. Học sinh mở link CHỈ thấy màn chơi: toàn bộ khu vực
+       này nằm trong màn "Bảng tổng kết (dành cho thầy)", mà màn đó chỉ mở được
+       sau khi nhập đúng mã PIN do thầy tự đặt lần đầu (chỉ lưu dạng băm trên máy
+       thầy, đổi được trong khu quản trị). Không có máy chủ, không gửi dữ liệu đi đâu. */
+    var GMV2_ADMIN_PIN_KEY = "gameMathV2AdminPin";
+    var gmv2AdminUnlocked = false;
+    var gmv2AdminConfirmResolve = null;
+    var gmv2AdminPinFails = 0, gmv2AdminPinLockUntil = 0;
+    var gmv2AdminPendingRoster = null; /* bản xem trước danh sách chờ thầy xác nhận thay */
+
+    function gmv2AdminHash(pin, salt){
+      var s = String(salt) + ":" + String(pin), h = 5381;
+      for(var i=0;i<s.length;i++){ h = (((h << 5) + h) + s.charCodeAt(i)) >>> 0; }
+      return h.toString(16);
+    }
+    function gmv2AdminPinStored(){
+      try{ return localStorage.getItem(GMV2_ADMIN_PIN_KEY) || ""; }catch(e){ return ""; }
+    }
+    function gmv2AdminPinSet(){ return !!gmv2AdminPinStored(); }
+    function gmv2AdminSetPin(pin){
+      var salt = "";
+      for(var i=0;i<8;i++){ salt += "0123456789abcdef"[Math.floor(Math.random()*16)]; }
+      try{ localStorage.setItem(GMV2_ADMIN_PIN_KEY, salt + ":" + gmv2AdminHash(pin, salt)); }catch(e){}
+    }
+    function gmv2AdminCheckPin(pin){
+      var stored = gmv2AdminPinStored();
+      if(!stored) return false;
+      var parts = stored.split(":");
+      return parts.length === 2 && gmv2AdminHash(pin, parts[0]) === parts[1];
+    }
+    function gmv2AdminValidPin(pin){ return /^\d{4,6}$/.test(String(pin || "")); }
+
+    /* Hộp xác nhận chung: hiện rõ sẽ xóa/thay cái gì, trả về Promise<boolean>. */
+    function gmv2AdminConfirm(opts){
+      return new Promise(function(resolve){
+        var card = $("modal-card"); if(!card){ resolve(false); return; }
+        gmv2AdminConfirmResolve = resolve;
+        card.innerHTML = "<h2>" + (opts.title || "Xác nhận") + "</h2>" +
+          "<div style=\"line-height:1.65\">" + (opts.body || "") + "</div>" +
+          (opts.extra || "") +
+          "<div class=\"modal-actions\">" +
+          "<button class=\"btn-danger\" type=\"button\" id=\"admin-confirm-ok\">" + escHtml(opts.okLabel || "Xác nhận xóa") + "</button>" +
+          "<button class=\"btn-ghost\" type=\"button\" id=\"admin-confirm-cancel\">Hủy — không xóa gì cả</button></div>";
+        $("modal-overlay").classList.remove("hidden");
+        $("admin-confirm-ok").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); var r = gmv2AdminConfirmResolve; gmv2AdminConfirmResolve = null; if(r) r(true); });
+        $("admin-confirm-cancel").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); var r = gmv2AdminConfirmResolve; gmv2AdminConfirmResolve = null; if(r) r(false); });
+      });
+    }
+    function gmv2AdminFmtDate(ts){
+      var d = new Date(ts);
+      return d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear() + " " + ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
+    }
+    function gmv2AdminGroupResults(){
+      var arr = gmv2Load(), map = {};
+      arr.forEach(function(r){
+        var k = gmv2NormName(r.name) + "|" + gmv2NormName(r.cls);
+        var s = map[k] || (map[k] = { name: r.name, cls: r.cls, n: 0, best: 0, sum: 0, first: r.ts, last: r.ts });
+        s.n++; var sc = gmv2ScoreNum(r); s.sum += sc; if(sc > s.best) s.best = sc;
+        if(r.ts < s.first) s.first = r.ts; if(r.ts > s.last) s.last = r.ts;
+      });
+      return Object.keys(map).map(function(k){ return map[k]; }).sort(function(a,b){
+        var ca = gmv2NormCls(a.cls), cb = gmv2NormCls(b.cls);
+        if(ca !== cb) return ca < cb ? -1 : 1;
+        var na = gmv2NormName(a.name), nb = gmv2NormName(b.name);
+        return na < nb ? -1 : (na > nb ? 1 : 0);
+      });
+    }
+
+    /* ----- Khóa PIN: cổng vào màn thầy ----- */
+    function gmv2AdminGateTeacher(){
+      if(gmv2AdminUnlocked){ gmv2OpenTeacher(); return; }
+      gmv2AdminAskPin(function(){ gmv2AdminUnlocked = true; gmv2OpenTeacher(); });
+    }
+    function gmv2AdminAskPin(onOk){
+      var card = $("modal-card"); if(!card) return;
+      var isSetup = !gmv2AdminPinSet();
+      var locked = Date.now() < gmv2AdminPinLockUntil;
+      var waitSec = locked ? Math.ceil((gmv2AdminPinLockUntil - Date.now())/1000) : 0;
+      card.innerHTML = "<h2>🔐 Khu vực dành cho thầy</h2>" +
+        (isSetup
+          ? "<p style=\"line-height:1.6\">Thầy đặt <b>mã PIN 4–6 chữ số</b> để khóa khu vực này (chỉ lưu trên máy thầy; nhập sai không vào được). Học sinh mở link sẽ <b>không thấy</b> khu vực này — các em chỉ chơi thôi.</p>" +
+            "<p><label style=\"font-weight:700\">Mã PIN mới (4–6 chữ số)</label><br><input id=\"admin-pin-new\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
+            "<p><label style=\"font-weight:700\">Nhập lại mã PIN</label><br><input id=\"admin-pin-new2\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>"
+          : "<p style=\"line-height:1.6\">Nhập <b>mã PIN của thầy</b> để mở bảng tổng kết và khu quản trị dữ liệu.</p>" +
+            "<p><input id=\"admin-pin-entry\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>") +
+        "<p id=\"admin-pin-err\" style=\"color:#B3261E;font-weight:700;min-height:1.4em\">" + (locked ? "⏳ Nhập sai quá 5 lần — chờ " + waitSec + " giây rồi thử lại." : "") + "</p>" +
+        "<div class=\"modal-actions\">" +
+        "<button class=\"btn-check\" type=\"button\" id=\"admin-pin-ok\"" + (locked ? " disabled" : "") + ">" + (isSetup ? "🔐 Đặt mã PIN và mở khu vực thầy" : "🔓 Mở khu vực thầy") + "</button>" +
+        "<button class=\"btn-ghost\" type=\"button\" id=\"admin-pin-cancel\">Đóng</button></div>";
+      $("modal-overlay").classList.remove("hidden");
+      var first = $(isSetup ? "admin-pin-new" : "admin-pin-entry");
+      if(first) first.focus();
+      function fail(msg){ var e = $("admin-pin-err"); if(e) e.textContent = msg; }
+      function submit(){
+        if(Date.now() < gmv2AdminPinLockUntil){ fail("⏳ Đang khóa tạm — thử lại sau ít phút."); return; }
+        if(isSetup){
+          var p1 = $("admin-pin-new").value.trim(), p2 = $("admin-pin-new2").value.trim();
+          if(!gmv2AdminValidPin(p1)){ fail("⚠️ Mã PIN phải là 4–6 chữ số."); return; }
+          if(p1 !== p2){ fail("⚠️ Hai lần nhập chưa khớp — thầy nhập lại nhé."); return; }
+          gmv2AdminSetPin(p1); gmv2CloseModal(); onOk();
+        } else {
+          var p = $("admin-pin-entry").value.trim();
+          if(gmv2AdminCheckPin(p)){ gmv2AdminPinFails = 0; gmv2CloseModal(); onOk(); }
+          else {
+            gmv2AdminPinFails++;
+            if(gmv2AdminPinFails >= 5){ gmv2AdminPinLockUntil = Date.now() + 60000; gmv2AdminPinFails = 0; fail("⛔ Sai quá 5 lần — khóa 60 giây."); var okb = $("admin-pin-ok"); if(okb) okb.disabled = true; }
+            else fail("❌ Sai mã PIN (" + gmv2AdminPinFails + "/5). Thầy nhập lại nhé.");
+            var inp = $("admin-pin-entry"); if(inp){ inp.value = ""; inp.focus(); }
+          }
+        }
+      }
+      $("admin-pin-ok").addEventListener("click", function(){ sndClick(); submit(); });
+      $("admin-pin-cancel").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); });
+      card.querySelectorAll("input").forEach(function(inp){ inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); submit(); } }); });
+    }
+    function gmv2AdminChangePin(){
+      var card = $("modal-card"); if(!card) return;
+      card.innerHTML = "<h2>🔑 Đổi mã PIN quản trị</h2>" +
+        "<p><label style=\"font-weight:700\">Mã PIN hiện tại</label><br><input id=\"admin-pin-cur\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
+        "<p><label style=\"font-weight:700\">Mã PIN mới (4–6 chữ số)</label><br><input id=\"admin-pin-new3\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
+        "<p><label style=\"font-weight:700\">Nhập lại mã PIN mới</label><br><input id=\"admin-pin-new4\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
+        "<p id=\"admin-pin-err\" style=\"color:#B3261E;font-weight:700;min-height:1.4em\"></p>" +
+        "<div class=\"modal-actions\"><button class=\"btn-check\" type=\"button\" id=\"admin-pin-change-ok\">🔑 Đổi mã PIN</button>" +
+        "<button class=\"btn-ghost\" type=\"button\" id=\"admin-pin-change-cancel\">Đóng</button></div>";
+      $("modal-overlay").classList.remove("hidden");
+      var cur = $("admin-pin-cur"); if(cur) cur.focus();
+      function fail(msg){ var e = $("admin-pin-err"); if(e) e.textContent = msg; }
+      $("admin-pin-change-ok").addEventListener("click", function(){
+        sndClick();
+        var curV = $("admin-pin-cur").value.trim();
+        var p1 = $("admin-pin-new3").value.trim(), p2 = $("admin-pin-new4").value.trim();
+        if(!gmv2AdminCheckPin(curV)){ fail("❌ Mã PIN hiện tại chưa đúng."); return; }
+        if(!gmv2AdminValidPin(p1)){ fail("⚠️ Mã PIN mới phải là 4–6 chữ số."); return; }
+        if(p1 !== p2){ fail("⚠️ Hai lần nhập mã mới chưa khớp."); return; }
+        gmv2AdminSetPin(p1); gmv2CloseModal();
+        var m = $("admin-msg"); if(m) m.textContent = "✅ Đã đổi mã PIN quản trị.";
+      });
+      $("admin-pin-change-cancel").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); });
+    }
+
+    /* ----- Vẽ khu quản trị (gọi từ gmv2RenderTeacher) ----- */
+    function gmv2AdminRender(){
+      var sumBox = $("admin-results-summary"); if(!sumBox) return;
+      var arr = gmv2Load();
+      var groups = gmv2AdminGroupResults();
+      if(!arr.length){
+        sumBox.innerHTML = "<p>📈 Chưa có lượt chơi nào lưu trên máy này.</p>";
+      } else {
+        var first = Math.min.apply(null, arr.map(function(r){ return r.ts; }));
+        var last = Math.max.apply(null, arr.map(function(r){ return r.ts; }));
+        sumBox.innerHTML = "<p>📈 Đang lưu <b>" + arr.length + " lượt chơi</b> của <b>" + groups.length + " học sinh</b> · từ " + gmv2AdminFmtDate(first) + " đến " + gmv2AdminFmtDate(last) + ".</p>";
+      }
+      var box = $("admin-student-results");
+      if(!groups.length){
+        box.innerHTML = "<p class=\"roster-note\">Chưa có học sinh nào chơi trên máy này nên chưa có gì để xóa.</p>";
+      } else {
+        box.innerHTML = "<div class=\"t-table-wrap\"><table class=\"teacher-table\"><tr><th>Họ tên</th><th>Lớp</th><th>Lượt</th><th>Cao nhất</th><th>Trung bình</th><th></th></tr>" +
+          groups.map(function(s){
+            return "<tr><td>" + escHtml(s.name) + "</td><td>" + escHtml(s.cls) + "</td><td>" + s.n + "</td><td><b>" + fmtPts(s.best) + "</b></td><td>" + fmtPts(s.sum/s.n) + "</td>" +
+              "<td><button class=\"btn-ghost admin-del-btn\" type=\"button\" data-admin-del-student=\"" + escHtml(s.name) + "\" data-admin-del-cls=\"" + escHtml(s.cls) + "\">🗑️ Xóa</button></td></tr>";
+          }).join("") + "</table></div>";
+      }
+      var clsBox = $("admin-roster-classes");
+      var imp = gmv2RosterLoad();
+      var list = imp.length ? imp : gmv2RosterEffective();
+      var byCls = {};
+      list.forEach(function(r){ byCls[r.cls] = (byCls[r.cls]||0) + 1; });
+      var clss = Object.keys(byCls).sort();
+      clsBox.innerHTML = "<div class=\"t-table-wrap\"><table class=\"teacher-table\"><tr><th>Lớp</th><th>Số HS</th><th>Nguồn</th><th></th></tr>" +
+        clss.map(function(c){
+          return "<tr><td><b>" + escHtml(c) + "</b></td><td>" + byCls[c] + " em</td><td>" + (imp.length ? "Đã nhập tay" : "Mặc định") + "</td>" +
+            "<td><button class=\"btn-ghost admin-del-btn\" type=\"button\" data-admin-del-class=\"" + escHtml(c) + "\">🗑️ Xóa lớp này</button></td></tr>";
+        }).join("") + "</table></div>";
+    }
+
+    /* ----- 1. Xóa kết quả từng học sinh ----- */
+    function gmv2AdminDeleteStudent(name, cls){
+      var groups = gmv2AdminGroupResults();
+      var s = null;
+      groups.forEach(function(g){ if(gmv2NormName(g.name) === gmv2NormName(name) && gmv2NormName(g.cls) === gmv2NormName(cls)) s = g; });
+      if(!s){ var m = $("admin-msg"); if(m) m.textContent = "Không tìm thấy kết quả của em này trên máy này."; return; }
+      gmv2AdminConfirm({
+        title: "🗑️ Xóa kết quả của một học sinh?",
+        body: "<p>Sẽ xóa <b>toàn bộ kết quả</b> của:</p>" +
+          "<p>👩‍🎓 <b>" + escHtml(s.name) + "</b> · Lớp <b>" + escHtml(s.cls) + "</b></p>" +
+          "<p>• <b>" + s.n + " lượt chơi</b> · Điểm cao nhất <b>" + fmtPts(s.best) + "/10</b> · Điểm trung bình <b>" + fmtPts(s.sum/s.n) + "/10</b><br>" +
+          "• Từ " + gmv2AdminFmtDate(s.first) + " đến " + gmv2AdminFmtDate(s.last) + "</p>" +
+          "<p>Các học sinh khác <b>không bị ảnh hưởng</b>. Đã xóa là <b>không lấy lại được</b>.</p>",
+        okLabel: "🗑️ Xóa " + s.n + " lượt của em này"
+      }).then(function(ok){
+        if(!ok) return;
+        var kept = gmv2Load().filter(function(r){ return !(gmv2NormName(r.name) === gmv2NormName(name) && gmv2NormName(r.cls) === gmv2NormName(cls)); });
+        gmv2SaveAll(kept);
+        var sb = $("teacher-search-result"); if(sb) sb.innerHTML = "";
+        var inp = $("teacher-search"); if(inp) inp.value = "";
+        var mm = $("admin-msg"); if(mm) mm.textContent = "🗑️ Đã xóa " + s.n + " lượt chơi của " + s.name + " (" + s.cls + ").";
+        gmv2RenderTeacher();
+      });
+    }
+
+    /* ----- 2. Xóa toàn bộ kết quả ----- */
+    function gmv2AdminClearAllResults(){
+      var arr = gmv2Load();
+      var m0 = $("admin-msg");
+      if(!arr.length){ if(m0) m0.textContent = "Chưa có kết quả nào để xóa."; return; }
+      var groups = gmv2AdminGroupResults();
+      var first = Math.min.apply(null, arr.map(function(r){ return r.ts; }));
+      var last = Math.max.apply(null, arr.map(function(r){ return r.ts; }));
+      gmv2AdminConfirm({
+        title: "🗑️ Xóa TOÀN BỘ kết quả?",
+        body: "<p>Sẽ xóa <b>toàn bộ " + arr.length + " lượt chơi</b> của <b>" + groups.length + " học sinh</b> đã lưu trên máy này.</p>" +
+          "<p>• Từ " + gmv2AdminFmtDate(first) + " đến " + gmv2AdminFmtDate(last) + "<br>" +
+          "• Danh sách lớp <b>không bị xóa</b> — chỉ xóa kết quả chơi.</p>" +
+          "<p>⚠️ Đã xóa là <b>không lấy lại được</b>. Thầy xuất file CSV trước nếu còn cần bảng điểm nhé.</p>",
+        okLabel: "🗑️ Xóa hết " + arr.length + " lượt chơi"
+      }).then(function(ok){
+        if(!ok) return;
+        gmv2Clear();
+        var mm = $("admin-msg"); if(mm) mm.textContent = "🗑️ Đã xóa toàn bộ " + arr.length + " lượt chơi.";
+        gmv2RenderTeacher();
+      });
+    }
+
+    /* ----- 3. Xem trước danh sách mới (file hoặc dán) rồi mới thay ----- */
+    function gmv2AdminPreviewRoster(res, sourceLabel){
+      var box = $("admin-roster-preview");
+      var msg = $("roster-msg");
+      if(!res.roster.length){
+        if(box) box.innerHTML = "<p style=\"color:#B3261E;font-weight:700\">⚠️ Không đọc được học sinh nào" + (res.errors.length ? ": " + escHtml(res.errors[0].reason) : ". Thầy kiểm tra lại file / danh sách dán nhé.") + "</p>";
+        return;
+      }
+      gmv2AdminPendingRoster = res.roster;
+      var byCls = {};
+      res.roster.forEach(function(r){ byCls[r.cls] = (byCls[r.cls]||0) + 1; });
+      var parts = Object.keys(byCls).sort().map(function(c){ return escHtml(c) + ": " + byCls[c] + " em"; }).join(" · ");
+      var old = gmv2RosterLoad();
+      var oldTxt = old.length ? ("Danh sách đang dùng: <b>" + old.length + " học sinh</b> (đã nhập tay).") : "Danh sách đang dùng: <b>danh sách mặc định 244 học sinh</b>.";
+      var sample = res.roster.slice(0, 5).map(function(r){ return escHtml(r.name) + " (" + escHtml(r.cls) + (r.code ? " · " + escHtml(r.code) : "") + ")"; }).join("<br>");
+      var errTxt = res.errors.length ? ("<p style=\"color:#B3261E;margin:6px 0 0\">⚠️ " + res.errors.length + " dòng lỗi đã bỏ qua: " + res.errors.slice(0,5).map(function(e){ return "dòng " + e.row + " — " + escHtml(e.reason); }).join("; ") + "</p>") : "";
+      if(box){
+        box.innerHTML = "<div class=\"admin-preview\">" +
+          "<p style=\"margin:0 0 6px\"><b>👀 Xem trước danh sách mới (" + escHtml(sourceLabel || "file") + "):</b></p>" +
+          "<p style=\"margin:4px 0\">• <b>" + res.roster.length + " học sinh</b> — " + parts + "</p>" +
+          "<p style=\"margin:4px 0\">• " + oldTxt + "</p>" +
+          "<p style=\"margin:4px 0\">• 5 em đầu:<br>" + sample + "</p>" + errTxt +
+          "<p style=\"margin:6px 0 0\">Bấm <b>“Xác nhận thay danh sách”</b> thì danh sách cũ mới bị thay. Bấm Hủy thì không đổi gì.</p></div>" +
+          "<div style=\"display:flex;gap:10px;flex-wrap:wrap\">" +
+          "<button class=\"btn-danger\" type=\"button\" id=\"btn-admin-roster-apply\">✅ Xác nhận thay danh sách (" + res.roster.length + " em)</button>" +
+          "<button class=\"btn-ghost\" type=\"button\" id=\"btn-admin-roster-cancel\">Hủy — giữ danh sách cũ</button></div>";
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        $("btn-admin-roster-apply").addEventListener("click", function(){
+          sndClick();
+          var list = gmv2AdminPendingRoster || [];
+          gmv2AdminPendingRoster = null;
+          gmv2RosterSave(list);
+          if(msg) msg.textContent = "✅ Đã nhập " + list.length + " học sinh.";
+          var am = $("admin-msg"); if(am) am.textContent = "✅ Đã thay danh sách lớp: " + list.length + " học sinh.";
+          var ta = $("admin-roster-paste"); if(ta) ta.value = "";
+          box.innerHTML = "";
+          gmv2RenderRosterSummary(); gmv2RenderTeacher();
+        });
+        $("btn-admin-roster-cancel").addEventListener("click", function(){
+          sndClick();
+          gmv2AdminPendingRoster = null; box.innerHTML = "";
+          if(msg) msg.textContent = "Đã hủy — giữ nguyên danh sách cũ.";
+        });
+      }
+    }
+    function gmv2AdminPasteRoster(){
+      var ta = $("admin-roster-paste"), msg = $("admin-roster-paste-msg");
+      var text = ta ? ta.value : "";
+      if(!text.trim()){ if(msg) msg.textContent = "⚠️ Thầy dán danh sách vào ô trên đã nhé."; return; }
+      /* Dán từ Excel thường cách cột bằng Tab — đổi Tab thành dấu phẩy cho bộ đọc CSV sẵn có. */
+      var norm = text.replace(/\t/g, ",");
+      var rows = gmv2ParseCsvText(norm);
+      if(!rows.length){ if(msg) msg.textContent = "⚠️ Không đọc được dòng nào."; return; }
+      if(msg) msg.textContent = "";
+      gmv2AdminPreviewRoster(gmv2RowsToRoster(rows), "dán");
+    }
+
+    /* ----- 4. Xóa nguyên một lớp khỏi danh sách ----- */
+    function gmv2AdminDeleteClass(cls){
+      var imp = gmv2RosterLoad();
+      var list = imp.length ? imp : gmv2RosterEffective();
+      var inCls = list.filter(function(r){ return gmv2NormName(r.cls) === gmv2NormName(cls); });
+      var m0 = $("admin-msg");
+      if(!inCls.length){ if(m0) m0.textContent = "Lớp " + cls + " không có trong danh sách."; return; }
+      var arr = gmv2Load();
+      var recs = arr.filter(function(r){ return gmv2NormName(r.cls) === gmv2NormName(cls); });
+      var remaining = {};
+      list.forEach(function(r){ if(gmv2NormName(r.cls) !== gmv2NormName(cls)) remaining[r.cls] = true; });
+      var lastClass = Object.keys(remaining).length === 0;
+      gmv2AdminConfirm({
+        title: "🗑️ Xóa danh sách lớp " + escHtml(cls) + "?",
+        body: "<p>Sẽ xóa lớp <b>" + escHtml(cls) + "</b> khỏi danh sách: <b>" + inCls.length + " học sinh</b>.</p>" +
+          (lastClass
+            ? "<p>⚠️ Đây là lớp <b>cuối cùng</b> trong danh sách — sau khi xóa, game sẽ quay lại dùng <b>danh sách mặc định 244 học sinh</b>.</p>"
+            : "<p>Các lớp khác giữ nguyên. Muốn lấy lại lớp này thì nhập lại file / dán lại danh sách.</p>") +
+          (!imp.length ? "<p>Danh sách đang dùng là <b>danh sách mặc định</b> — sau khi xóa lớp này, game sẽ lưu danh sách còn lại (" + (list.length - inCls.length) + " em) thành danh sách nhập tay.</p>" : "") +
+          "<p>Kết quả đã lưu của lớp này: <b>" + recs.length + " lượt chơi</b> — mặc định KHÔNG xóa theo.</p>",
+        extra: recs.length ? "<p><label style=\"font-weight:600\"><input type=\"checkbox\" id=\"admin-del-class-also-results\" /> Đồng thời xóa luôn " + recs.length + " lượt chơi của lớp " + escHtml(cls) + "</label></p>" : "",
+        okLabel: "🗑️ Xóa lớp " + escHtml(cls)
+      }).then(function(ok){
+        if(!ok) return;
+        var cb = document.getElementById("admin-del-class-also-results");
+        var alsoResults = !!(cb && cb.checked);
+        if(lastClass){ try{ localStorage.removeItem(GMV2_ROSTER_KEY); }catch(e){} }
+        else {
+          var kept = list.filter(function(r){ return gmv2NormName(r.cls) !== gmv2NormName(cls); });
+          gmv2RosterSave(kept);
+        }
+        if(alsoResults){
+          var keptRecs = gmv2Load().filter(function(r){ return gmv2NormName(r.cls) !== gmv2NormName(cls); });
+          gmv2SaveAll(keptRecs);
+        }
+        var mm = $("admin-msg"); if(mm) mm.textContent = "🗑️ Đã xóa lớp " + cls + " (" + inCls.length + " em)" + (alsoResults ? " và " + recs.length + " lượt chơi của lớp." : ".");
+        gmv2RenderRosterSummary(); gmv2RenderTeacher();
+      });
+    }
+
+    /* ----- Gắn nút khu quản trị (chạy 1 lần lúc tải trang) ----- */
+    $("btn-admin-clear-all").addEventListener("click", function(){ sndClick(); gmv2AdminClearAllResults(); });
+    $("btn-admin-change-pin").addEventListener("click", function(){ sndClick(); gmv2AdminChangePin(); });
+    $("btn-admin-roster-paste").addEventListener("click", function(){ sndClick(); gmv2AdminPasteRoster(); });
+    $("btn-admin-roster-clear-all").addEventListener("click", function(){ sndClick(); gmv2ClearRoster(); });
+    document.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("[data-admin-del-student]") : null;
+      if(t){ sndClick(); gmv2AdminDeleteStudent(t.getAttribute("data-admin-del-student"), t.getAttribute("data-admin-del-cls")); return; }
+      var c = e.target && e.target.closest ? e.target.closest("[data-admin-del-class]") : null;
+      if(c){ sndClick(); gmv2AdminDeleteClass(c.getAttribute("data-admin-del-class")); return; }
+    });
+
     /* ---------- Câu sai (mục 1): mã tham chiếu + tra cứu ---------- */
     function gmv2WrongRef(item){
       if(gameMode === "week"){
@@ -4452,11 +4954,12 @@
       $("progress-fill").style.setProperty("--fill", "100%");
       $("progress-num").textContent = order.length + "/" + order.length;
       show("end");
-      $("stat-grade").textContent = "—";
       $("grade-big-num").textContent = "—";
-      $("stat-score").textContent = score;
       $("stat-correct").textContent = correctCount + "/" + order.length;
       $("stat-streak").textContent = bestStreak;
+      var sb2 = $("stat-bonus"); if(sb2) sb2.textContent = "+" + bonusScore;
+      var ring2 = $("cr-ring-fill"); if(ring2) ring2.style.strokeDashoffset = 527.8;
+      var rw2 = $("cr-ring-wrap"); if(rw2) rw2.setAttribute("aria-label", "Lượt luyện tập — không tính điểm");
       var stars = $("stars").children;
       for(var i=0;i<3;i++){ stars[i].classList.remove("lit"); }
       var wrongLeft = 0;
@@ -4466,7 +4969,8 @@
         ? "Em đã ôn xong, còn " + wrongLeft + " câu chưa đúng — bấm Chơi lại để luyện tiếp những câu đó nghen! 💪"
         : "Tuyệt vời, em đã làm đúng hết " + order.length + " câu luyện lại rồi! 🎉 Lượt luyện này chỉ để học, không lưu vào bảng tổng kết.";
       $("end-verdict").textContent = "🔁 Lượt luyện tập — không tính điểm thi đua, không lưu vào bảng tổng kết.";
-      var bd = $("end-breakdown"); bd.classList.add("hidden"); bd.innerHTML = "";
+      var bd = $("end-breakdown"); if(bd) bd.classList.add("hidden");
+      var bdRows2 = $("cr-bd-rows"); if(bdRows2) bdRows2.innerHTML = "";
       var rb = $("btn-retry-wrong"); if(rb) rb.classList.add("hidden");
       var cr = $("btn-copy-result"); if(cr) cr.classList.add("hidden");
       var bb = $("btn-board"); if(bb) bb.classList.add("hidden");
@@ -4505,6 +5009,7 @@
     }
 
     $("btn-again").addEventListener("click", function(){ ac(); sndClick(); if(practiceMode){ startPractice(); } else { startGame(); } });
+    $("btn-explain").addEventListener("click", function(){ ac(); sndClick(); var r = $("end-review"); if(r) r.scrollIntoView({ behavior:"smooth", block:"start" }); });
     $("btn-retry-wrong").addEventListener("click", function(){ ac(); sndClick(); startPractice(); });
     $("btn-report").addEventListener("click", function(){ ac(); sndClick(); gmv2ShowReport(); });
     $("roster-file").addEventListener("change", function(){ gmv2HandleRosterFile(this.files && this.files[0]); this.value = ""; });
@@ -4521,7 +5026,7 @@
     })();
     $("btn-roster-export").addEventListener("click", function(){ sndClick(); gmv2ExportRosterCsv(); });
     $("btn-roster-clear").addEventListener("click", function(){ sndClick(); gmv2ClearRoster(); });
-    $("modal-overlay").addEventListener("click", function(e){ if(e.target === this) gmv2CloseModal(); });
+    $("modal-overlay").addEventListener("click", function(e){ if(e.target === this){ gmv2CloseModal(); if(gmv2AdminConfirmResolve){ var r = gmv2AdminConfirmResolve; gmv2AdminConfirmResolve = null; r(false); } } });
     document.addEventListener("click", function(e){
       var t = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
       if(!t) return;
@@ -4537,10 +5042,10 @@
     $("btn-change").addEventListener("click", function(){ sndClick(); stopTimer(); practiceMode = false; renderWeekList(); show("week"); });
     $("btn-home").addEventListener("click", function(){ sndClick(); stopTimer(); practiceMode = false; show("start"); gmv2RenderClassRaceStart(); });
     $("btn-copy-result").addEventListener("click", function(){ sndClick(); gmv2CopyResult(); });
-    $("btn-teacher").addEventListener("click", function(){ ac(); sndClick(); gmv2OpenTeacher(); });
+    $("btn-teacher").addEventListener("click", function(){ ac(); sndClick(); gmv2AdminGateTeacher(); }); /* KHỐI 7: khóa PIN */
     $("btn-teacher-back").addEventListener("click", function(){ sndClick(); show("start"); gmv2RenderClassRaceStart(); });
     $("btn-export-csv").addEventListener("click", function(){ sndClick(); gmv2ExportCsv(); });
-    $("btn-clear-results").addEventListener("click", function(){ if(confirm("Xóa hết kết quả đã lưu trên máy này?")){ gmv2Clear(); gmv2RenderTeacher(); } });
+    $("btn-clear-results").addEventListener("click", function(){ sndClick(); gmv2AdminClearAllResults(); }); /* KHỐI 7 */
     /* v2 bổ sung: lưu tên, kết quả của em, bảng xếp hạng, nhập mã, sao chép bảng */
     $("btn-save-player").addEventListener("click", function(){
       ac(); sndClick();
