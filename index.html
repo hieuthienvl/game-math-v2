@@ -263,6 +263,16 @@
       .exam-grade-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(38,49,78,.22)}
       .exam-grade-btn.locked{background:var(--ink-soft);opacity:.75}
       .exam-note-txt{color:var(--ink-soft);font-size:.92rem;line-height:1.45;margin:11px 0 0}
+      /* ====== LÝ THUYẾT CK1 (Tab Ôn thi) ====== */
+      .theory-card{border-color:#2563EB !important}
+      .theory-chapter{display:block;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 7px rgba(146,110,46,.07),5px 6px 12px rgba(146,110,46,.12);padding:14px 16px;margin:12px 0;cursor:pointer;font-family:inherit;color:var(--ink)}
+      .theory-chapter:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(38,49,78,.22)}
+      .theory-ch-title{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.12rem;line-height:1.35}
+      .theory-ch-meta{display:block;color:var(--ink-soft);font-size:.9rem;margin-top:4px}
+      .theory-note{background:#FFF8E1;border:2px solid #F0B429;border-radius:14px;padding:12px 14px;line-height:1.6;margin:12px 0}
+      .theory-points{margin:14px 0;padding-left:26px;line-height:1.7;font-size:1.02rem}
+      .theory-points li{margin:9px 0}
+      @media (prefers-color-scheme: dark){.theory-note{background:#3A2F10;border-color:#8A6D1B}}
       body.tv .short-input{font-size:1.7rem;padding:16px 20px}
       body.tv .btn-check{font-size:1.5rem;padding:16px 34px}
       .ans.tf-yes .letter{background:var(--green-dark)}
@@ -535,6 +545,12 @@
       .board-me{border-color:var(--orange);background:#FFF3D6}
       @media (prefers-color-scheme: dark){.board-me{background:#4A3410}}
       .board-empty{color:var(--ink-soft);font-weight:600;padding:8px 4px;line-height:1.5}
+      /* ====== BẢNG XẾP HẠNG THI ĐUA LIÊN LỚP, LIÊN KHỐI (07/12/2026) ====== */
+      .rank-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 4px}
+      .rank-filters .rank-field label{font-weight:800;font-size:.92rem;display:block;margin-bottom:5px}
+      .rank-select{font-family:inherit;font-weight:600;font-size:1rem;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:9px 10px;max-width:100%}
+      .rank-note{color:var(--ink-soft);font-size:.93rem;line-height:1.55;margin:8px 0 12px}
+      .rank-note b{color:var(--ink)}
       .stat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
       .stat-chip{background:var(--bg-soft);border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.95rem}
       .import-box{
@@ -847,6 +863,7 @@
           <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Bấm nút <b>?</b> góc trên để xem hướng dẫn chơi 📖</p>
           <div><button class="btn-ghost" id="btn-mine" type="button" style="margin:16px 6px 0 0">📊 Kết quả của em</button><button class="btn-ghost" id="btn-tv-start" type="button" style="margin:16px 0 0">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button></div>
           <div><button class="btn-ghost" id="btn-teacher" type="button" style="margin:10px 0 0">👨‍🏫 Bảng tổng kết (dành cho thầy)</button></div>
+          <div><button class="btn-ghost" id="btn-rank" type="button" style="margin:10px 0 0">🏆 Bảng xếp hạng thi đua</button></div>
           <div id="class-race-start" style="margin-top:18px"></div>
         </div>
       </section>
@@ -875,7 +892,7 @@
               <button class="btn-back" id="btn-back-home-exam" type="button">⬅️ Trang chủ</button>
               <h2>📝 Tab Ôn thi</h2>
             </div>
-            <p style="color:var(--ink-soft);margin:0 0 16px;line-height:1.5">Tab ôn thi riêng, khác với bài ôn theo tuần: 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b>. Mỗi kỳ có khối <b>6, 7, 8, 9</b>; mỗi lượt rút <b>12 câu trong 15 phút</b>, thang điểm 10. Bấm vào khối để chơi ngay; mục nào ghi <b>“Sắp có”</b> là thầy chưa đưa đề lên nghen.</p>
+            <p style="color:var(--ink-soft);margin:0 0 16px;line-height:1.5">Tab ôn thi riêng, khác với bài ôn theo tuần: 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b>. Mỗi kỳ có khối <b>6, 7, 8, 9</b>; mỗi lượt rút <b>12 câu trong 15 phút</b>, thang điểm 10. Bấm vào khối để chơi ngay; mục nào ghi <b>“Sắp có”</b> là thầy chưa đưa đề lên nghen. Có thêm mục 📖 <b>Lý thuyết CK1</b> (khối 7, 8, 9) để đọc nhanh lý thuyết trước khi làm đề.</p>
             <div class="week-note hidden" id="exam-note"></div>
             <div id="exam-list"></div>
           </div>
@@ -1005,6 +1022,23 @@
           <div id="mine-list"></div>
         </div>
       </section>
+      <!-- BẢNG XẾP HẠNG THI ĐUA LIÊN LỚP, LIÊN KHỐI (màn HS, 07/12/2026) -->
+      <section id="screen-rank" class="hidden">
+        <div class="start-card" style="text-align:left">
+          <div class="week-head">
+            <button class="btn-back" id="btn-rank-back" type="button">⬅️ Trang chủ</button>
+            <h2>🏆 Bảng xếp hạng thi đua</h2>
+          </div>
+          <p class="rank-note">Bảng này chỉ tính kết quả đã lưu <b>trên máy này</b> — bạn nào chơi ở máy khác thì chưa có tên ở đây. Muốn lên bảng toàn trường thì chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối rồi gửi mã cho thầy nhé!</p>
+          <div class="rank-filters">
+            <div class="rank-field"><label for="rank-grade">Khối</label><select id="rank-grade" class="rank-select"></select></div>
+            <div class="rank-field"><label for="rank-cls">Lớp</label><select id="rank-cls" class="rank-select"></select></div>
+            <div class="rank-field"><label for="rank-kind">Bài</label><select id="rank-kind" class="rank-select"></select></div>
+            <div class="rank-field"><label for="rank-top">Hiển thị</label><select id="rank-top" class="rank-select"></select></div>
+          </div>
+          <div id="rank-list"></div>
+        </div>
+      </section>
       <!-- TEACHER SUMMARY (V2) -->
       <section id="screen-teacher" class="hidden">
         <div class="start-card" style="text-align:left">
@@ -1019,6 +1053,7 @@
             <div id="teacher-search-result" style="margin-top:10px"></div>
           </div>
           <div id="teacher-summary"></div>
+          <div id="teacher-rank"></div>
           <div class="import-box">
             <label for="import-text">📥 Nhập kết quả học sinh gửi</label>
             <textarea id="import-text" rows="3" placeholder="Dán đoạn text hoặc mã GM2… mà học sinh gửi qua Zalo vào đây, rồi bấm “Thêm vào bảng”. Dán nhiều mã cùng lúc cũng được."></textarea>
@@ -1998,6 +2033,10 @@
         opts:["$3$","$1$","$0$","$4$"], correct:0,
         explain:"$n+5=(n+1)+4$ nên $n+1$ phải là ước của $4$: $n+1\\in\\{1;2;4\\}$, suy ra $n\\in\\{0;1;3\\}$. Số lớn nhất là $3$." }
     ];
+    /* ===== LÝ THUYẾT CK1 — tóm tắt lý thuyết cuối kỳ 1 (dữ liệu nguyên văn từ
+       ly-thuyet-ck1-cho-game.json: 3 khối · 17 chương · 216 ý; nội dung toán đã
+       kiểm tra độc lập và ĐẠT. KHÔNG gõ lại công thức — dữ liệu này là nguồn duy nhất. */
+    var CK1_THEORY = {"grades": [{"chapters": [{"id": "7-1", "notes": "Tìm x: đưa x về một vế, số về vế kia rồi chia hệ số (ví dụ: (−3/7)x = 1/2 − 1/3 = 1/6 ⇒ x = (1/6) : (−3/7) = −7/18).", "points": ["Số hữu tỉ là số viết được dưới dạng phân số a/b (a, b ∈ ℤ, b ≠ 0); tập hợp ℚ.", "Số thập phân hữu hạn hoặc vô hạn tuần hoàn đều là số hữu tỉ (ví dụ: 0,25 = 1/4; 0,333… = 1/3).", "Số đối của a là −a; a + (−a) = 0 (ví dụ: số đối của −3/5 là 3/5; số đối của 5,12 là −5,12).", "|a| = a nếu a ≥ 0; |a| = −a nếu a \u003c 0; |a| ≥ 0 với mọi a (ví dụ: |−2,7| = 2,7).", "So sánh: đưa về cùng mẫu dương rồi so sánh tử; số âm \u003c 0 \u003c số dương; hai số âm, số nào có | | lớn hơn thì nhỏ hơn.", "Trên trục số, mỗi số hữu tỉ ứng với một điểm; số lớn hơn nằm bên phải số nhỏ hơn.", "Cộng, trừ: a/b ± c/d = (ad ± bc)/bd (quy đồng mẫu); trừ: a − b = a + (−b).", "Nhân: a/b · c/d = (a·c)/(b·d); cùng dấu → dương, khác dấu → âm.", "Chia: a/b : c/d = a/b · d/c (c ≠ 0); không chia cho 0.", "Tính chất: giao hoán, kết hợp, phân phối: a·(b + c) = a·b + a·c.", "Lũy thừa: aⁿ = a·a·…·a (n thừa số, n ∈ ℕ*); a¹ = a; a⁰ = 1 (a ≠ 0).", "aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ : aⁿ = aᵐ⁻ⁿ (a ≠ 0, m ≥ n); (aᵐ)ⁿ = aᵐ·ⁿ.", "Thứ tự thực hiện: lũy thừa → nhân, chia → cộng, trừ; trong ngoặc: ( ) → [ ] → { }.", "Quy tắc dấu ngoặc: bỏ ngoặc có dấu − đằng trước thì đổi dấu tất cả các số hạng trong ngoặc; dấu + thì giữ nguyên dấu.", "Quy tắc chuyển vế: chuyển một số hạng sang vế kia thì đổi dấu (ví dụ: x + 3 = 5 ⇒ x = 5 − 3 = 2)."], "title": "Số hữu tỉ (Chương I)"}, {"id": "7-2", "notes": "", "points": ["Số vô tỉ là số thập phân vô hạn không tuần hoàn (ví dụ: √2; √3; √5; π; 0,1010010001…).", "Căn bậc hai số học của a ≥ 0, kí hiệu √a, là số x ≥ 0 sao cho x² = a.", "√a ≥ 0; (√a)² = a; √(a²) = |a| (ví dụ: √25 = 5; √0,25 = 0,5; √9 = 3, không phải ±3).", "Số thực gồm số hữu tỉ và số vô tỉ; tập hợp ℝ; ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ; mỗi số thực ứng với một điểm trên trục số và ngược lại.", "So sánh số thực: số âm \u003c 0 \u003c số dương; với a, b ≥ 0: a \u003c b ⇔ √a \u003c √b (ví dụ: 2,7 = √7,29).", "Số thập phân vô hạn tuần hoàn là số hữu tỉ: 0,(a) = a/9; 0,(ab) = ab/99 (ví dụ: 0,(12) = 12/99 = 4/33; 0,(3) = 1/3).", "Làm tròn: chỉ xét MỘT chữ số ngay sau hàng làm tròn — nhỏ hơn 5 thì giữ nguyên, lớn hơn hoặc bằng 5 thì cộng thêm 1 vào chữ số ở hàng làm tròn rồi bỏ các chữ số sau.", "Ví dụ làm tròn: √5 ≈ 2,236… ≈ 2,24 (hàng phần trăm); 3,14159 ≈ 3,14; 121,92 ≈ 121,9.", "Bỏ | | chứa căn: xét dấu trước (ví dụ: |√3 − 2| = 2 − √3 vì √3 \u003c 2)."], "title": "Số thực (Chương II)"}, {"id": "7-3", "notes": "Chứng minh song song trong đề thi: chỉ ra một cặp góc so le trong (hoặc đồng vị) bằng nhau, hoặc chỉ ra cả hai đường thẳng cùng vuông góc với một đường thẳng thứ ba.", "points": ["Góc vuông = 90°; góc nhọn \u003c 90°; góc tù > 90° và \u003c 180°; góc bẹt = 180°.", "Hai góc phụ nhau có tổng 90°; hai góc bù nhau có tổng 180°.", "Hai góc kề bù: kề nhau (chung đỉnh, chung một cạnh, hai cạnh còn lại nằm về hai phía của cạnh chung) và có tổng số đo bằng 180°.", "Hai góc đối đỉnh: mỗi cạnh của góc này là tia đối của một cạnh của góc kia; hai góc đối đỉnh thì bằng nhau.", "Tia phân giác: tia nằm giữa hai cạnh của một góc và tạo với hai cạnh ấy hai góc bằng nhau; Oz là phân giác của góc xOy ⇔ Oz nằm giữa Ox, Oy và góc xOz = góc zOy = (1/2) góc xOy.", "Tiên đề Euclid: qua một điểm ở ngoài một đường thẳng chỉ có DUY NHẤT một đường thẳng song song với đường thẳng đó.", "Dấu hiệu song song: nếu đường thẳng c cắt a, b và có một cặp góc so le trong bằng nhau (hoặc một cặp góc đồng vị bằng nhau) thì a // b.", "Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau.", "Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau.", "Tính chất: nếu a // b và c cắt a, b thì các cặp góc so le trong bằng nhau; các cặp góc đồng vị bằng nhau; các cặp góc trong cùng phía bù nhau (tổng 180°)."], "title": "Góc và đường thẳng song song (Chương III)"}, {"id": "7-4", "notes": "", "points": ["Tổng ba góc của một tam giác bằng 180°; tam giác vuông có hai góc nhọn phụ nhau (tổng 90°).", "Góc ngoài của tam giác bằng tổng hai góc trong không kề với nó (ví dụ: góc ngoài tại A = góc B + góc C).", "Tam giác vuông cân: tam giác vuông có hai cạnh góc vuông bằng nhau; hai góc nhọn bằng 45° (tam giác ABC vuông cân tại A ⇒ AB = AC và góc B = góc C = 45°).", "Tam giác cân: tam giác có hai cạnh bằng nhau; tam giác ABC cân tại A ⇔ AB = AC; A là đỉnh, BC là cạnh đáy, góc B và góc C là hai góc ở đáy.", "Tam giác cân có hai góc ở đáy bằng nhau; tam giác có hai góc bằng nhau là tam giác cân.", "Đường trung tuyến ứng với cạnh đáy của tam giác cân đồng thời là đường cao và đường phân giác (M là trung điểm BC thì AM ⊥ BC và góc BAM = góc CAM).", "Bằng nhau c.c.c: AB = A′B′, BC = B′C′, CA = C′A′.", "Bằng nhau c.g.c: AB = A′B′, góc A = góc A′, AC = A′C′ (góc xen giữa hai cạnh).", "Bằng nhau g.c.g: góc B = góc B′, BC = B′C′, góc C = góc C′ (cạnh xen giữa hai góc).", "Nhớ đúng thứ tự đỉnh tương ứng khi viết ΔABC = ΔDEF: đỉnh nào bằng đỉnh nào thì viết đúng vị trí — sai thứ tự là sai cả bài.", "Tam giác vuông bằng nhau: cạnh huyền – góc nhọn; cạnh huyền – cạnh góc vuông; hai cạnh góc vuông / một cạnh góc vuông và góc nhọn kề (suy ra từ c.g.c / g.c.g).", "Đường trung trực của đoạn thẳng AB: đường thẳng vuông góc với AB tại trung điểm của AB; điểm thuộc đường trung trực thì cách đều hai đầu mút (CA = CB); điểm cách đều hai đầu mút thì thuộc đường trung trực."], "title": "Tam giác bằng nhau (Chương IV)"}, {"id": "7-5", "notes": "", "points": ["Dữ liệu định tính: mô tả tính chất (màu sắc, môn yêu thích…), không đo bằng số; dữ liệu định lượng: đo bằng số (chiều cao, điểm số…).", "Dữ liệu phải thu thập đúng đối tượng, đủ số lượng mới có ý nghĩa.", "Biểu đồ hình quạt tròn: mỗi hình quạt ứng với một đối tượng; tỉ lệ % của hình quạt = tỉ lệ của đối tượng trong tổng thể; tổng các tỉ lệ = 100%.", "Đọc quạt tròn: số lượng của một đối tượng = tỉ lệ % × tổng số (ví dụ: tổng 240 quả, Xoài chiếm 25% ⇒ 60 quả).", "Biểu đồ đoạn thẳng: trục ngang thường là thời gian / đối tượng, trục dọc là số lượng; đọc giá trị tại từng điểm rồi so sánh, tìm lớn nhất / nhỏ nhất / tăng / giảm.", "Tỉ lệ % = (số lượng của đối tượng ÷ tổng số) × 100% (ví dụ: Xoài 60 trên tổng 240 ⇒ 60/240 × 100% = 25%)."], "title": "Thu thập và biểu diễn dữ liệu (Chương V)"}, {"id": "7-6", "notes": "Phạm vi: mục 6 thuộc SGK tập 2, Chương X (Bài 36–37: Hình hộp chữ nhật và hình lập phương; Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác) — ngoài phạm vi kiểm tra cuối kỳ 1 chuẩn (tập 1, Chương I–V). Chỉ học mục này nếu đề thi của trường có trong phạm vi. Bài sơn thùng / lát gạch: diện tích cần sơn (hoặc lát) = diện tích xung quanh + diện tích đáy (trừ nắp nếu thùng không nắp) — đọc kĩ đề xem có tính nắp hay không.", "points": ["Hình hộp chữ nhật (a, b: đáy; h: cao): Sxq = 2(a + b) · h; Stp = Sxq + 2ab; V = a·b·h.", "Hình lập phương (cạnh a): Sxq = 4a²; Stp = 6a²; V = a³.", "Lăng trụ đứng tam giác / tứ giác: Sxq = Cđáy · h; V = Sđáy · h (Cđáy: chu vi đáy; Sđáy: diện tích đáy; h: cao).", "Diện tích đáy tam giác: S = 1/2 × đáy × chiều cao tương ứng.", "Mặt bên của lăng trụ đứng là hình chữ nhật; hình hộp chữ nhật có 6 mặt, 12 cạnh, 8 đỉnh; hình lập phương là hộp chữ nhật có các cạnh bằng nhau.", "Ví dụ: hộp chữ nhật 4 cm × 3 cm × 5 cm ⇒ V = 4 × 3 × 5 = 60 cm³; Sxq = 2(4 + 3) × 5 = 70 cm².", "Đổi đơn vị thể tích: 1 dm³ = 1 lít = 1 000 cm³; 1 m³ = 1 000 dm³."], "title": "Hình khối trong thực tiễn"}, {"id": "7-7", "notes": "", "points": ["Đổi inch → cm: 1 inch ≈ 2,54 cm; chiều dài (cm) = số inch × 2,54, rồi làm tròn theo yêu cầu (ví dụ: tivi 48 inch ⇒ 48 × 2,54 = 121,92 ≈ 121,9 cm).", "Lãi / lỗ: giá bán = giá vốn × (1 + tỉ lệ lãi); bán lỗ: giá bán = giá vốn × (1 − tỉ lệ lỗ); lãi (lỗ) = tổng tiền bán − tổng tiền vốn; dương là lãi, âm là lỗ.", "Ví dụ: nhập 100 laptop × 8 triệu = 800 triệu; bán 70 chiếc lãi 30% ⇒ 10,4 triệu/chiếc ⇒ 728 triệu; 30 chiếc còn lại bán bằng 65% giá bán trước ⇒ 6,76 triệu/chiếc ⇒ 202,8 triệu; tổng bán 930,8 triệu ⇒ lãi 130,8 triệu đồng.", "Tỉ lệ % từ bảng thống kê: tính tổng trước, rồi lấy từng số lượng chia cho tổng, nhân 100% (ví dụ: Cam 120, Xoài 60, Bưởi 48, Mít 12 ⇒ tổng 240; Xoài: 60/240 = 25%)."], "title": "Bài toán thực tế hay gặp trong đề"}], "grade": 7, "title": "Tóm tắt lý thuyết — Toán 7: Ôn thi cuối kỳ 1 (Kết nối tri thức với cuộc sống)"}, {"chapters": [{"id": "8-1", "notes": "", "points": ["Đơn thức là biểu thức đại số gồm một số, hoặc một biến, hoặc một tích giữa các số và các biến (ví dụ: 5; x; 3x²y; −2xy³).", "Bậc của đơn thức (khác 0): tổng số mũ của tất cả các biến có trong đơn thức (ví dụ: 3x²y có bậc 3).", "Đơn thức thu gọn: tích của một số với các biến, mỗi biến đã được nâng lên lũy thừa với số mũ nguyên dương; số đó gọi là hệ số, phần còn lại gọi là phần biến (ví dụ: 5x²y³ có hệ số 5, phần biến x²y³).", "Đơn thức đồng dạng: hai đơn thức có cùng phần biến (hệ số khác 0) (ví dụ: 3x²y và −5x²y đồng dạng; 3x²y và 3xy² không đồng dạng).", "Đa thức là tổng của những đơn thức; mỗi đơn thức trong tổng gọi là một hạng tử (ví dụ: 2x² − 3xy + 5).", "Bậc của đa thức (khác 0): bậc của hạng tử có bậc cao nhất trong dạng thu gọn của đa thức đó.", "Thu gọn đa thức: cộng các hạng tử đồng dạng với nhau (ví dụ: 2x² + 3x − x² + 1 = x² + 3x + 1).", "Cộng hai đa thức: bỏ dấu ngoặc rồi cộng các hạng tử đồng dạng (ví dụ: (x² + 2x) + (3x² − x) = 4x² + x).", "Trừ hai đa thức: cộng đa thức bị trừ với đa thức đối của đa thức trừ — đổi dấu tất cả các hạng tử của đa thức trừ khi bỏ ngoặc (ví dụ: (2x² + 1) − (x² − 3x) = x² + 3x + 1).", "Nhân đơn thức với đa thức: A(B + C) = AB + AC (nhân đơn thức với từng hạng tử rồi cộng lại).", "Nhân đa thức với đa thức: nhân mỗi hạng tử của đa thức này với từng hạng tử của đa thức kia rồi cộng lại (ví dụ: (x + 2)(x + 3) = x² + 5x + 6).", "Chia đơn thức cho đơn thức: chia hệ số cho hệ số, chia lũy thừa cùng biến cho nhau (trừ số mũ) (ví dụ: 6x³ : 2x = 3x²).", "Chia đa thức cho đơn thức: chia từng hạng tử của đa thức cho đơn thức rồi cộng các kết quả (ví dụ: (6x³ − 4x²) : 2x = 3x² − 2x).", "Điều kiện chia được: mỗi hạng tử của đa thức đều chia hết cho đơn thức chia (số mũ của mỗi biến trong hạng tử không nhỏ hơn số mũ của biến đó trong đơn thức chia)."], "title": "Đa thức (Chương I)"}, {"id": "8-2", "notes": "", "points": ["1. Bình phương của một tổng: (A + B)² = A² + 2AB + B².", "2. Bình phương của một hiệu: (A − B)² = A² − 2AB + B².", "3. Hiệu hai bình phương: A² − B² = (A − B)(A + B).", "4. Lập phương của một tổng: (A + B)³ = A³ + 3A²B + 3AB² + B³.", "5. Lập phương của một hiệu: (A − B)³ = A³ − 3A²B + 3AB² − B³.", "6. Tổng hai lập phương: A³ + B³ = (A + B)(A² − AB + B²).", "7. Hiệu hai lập phương: A³ − B³ = (A − B)(A² + AB + B²).", "Nhớ dấu: (A − B)² và (A − B)³ đều có dấu − ở hạng tử 2AB / 3A²B; A³ + B³ đi với (A² − AB + B²) — dấu trừ ở giữa; A³ − B³ đi với (A² + AB + B²) — dấu cộng ở giữa.", "Ví dụ nhớ nhanh: (x + 3)² = x² + 6x + 9; x² − 25 = (x − 5)(x + 5); x³ + 8 = (x + 2)(x² − 2x + 4); (x − 1)³ = x³ − 3x² + 3x − 1.", "Phân tích đa thức thành nhân tử là biến đổi đa thức thành một tích của các đa thức; thứ tự ưu tiên: đặt nhân tử chung trước, rồi mới xét hằng đẳng thức hay nhóm hạng tử.", "Đặt nhân tử chung: AB + AC = A(B + C) (ví dụ: 6x²y − 9xy² = 3xy(2x − 3y)).", "Dùng hằng đẳng thức: nhận dạng đa thức có dạng một hằng đẳng thức rồi viết thành tích (ví dụ: x² − 4x + 4 − y² = (x − 2 − y)(x − 2 + y)).", "Nhóm hạng tử: nhóm các hạng tử có nhân tử chung, đặt nhân tử chung ở mỗi nhóm rồi đặt tiếp nhân tử chung mới (ví dụ: x² + 5x + 6 = (x + 2)(x + 3)).", "Phối hợp nhiều phương pháp: kết hợp cả ba cách trên trong một bài (ví dụ: 2x³ − 8x = 2x(x − 2)(x + 2)).", "Kiểm tra lại: nhân ngược các nhân tử — phải ra đúng đa thức ban đầu; phân tích đến khi mỗi nhân tử không phân tích được nữa mới dừng.", "Tìm x bằng phân tích: đưa về dạng tích bằng 0, mỗi thừa số bằng 0 cho một nghiệm (ví dụ: x³ − 2x² + x = 0 ⇔ x(x − 1)² = 0 ⇔ x = 0 hoặc x = 1)."], "title": "Hằng đẳng thức đáng nhớ và ứng dụng (Chương II)"}, {"id": "8-3", "notes": "Dễ nhầm nhất: “hình thang có hai đường chéo bằng nhau” là hình thang cân — nhưng “tứ giác có hai đường chéo bằng nhau” chưa đủ kết luận gì; “hình bình hành có hai đường chéo bằng nhau” mới là hình chữ nhật; “hình bình hành có hai đường chéo vuông góc” mới là hình thoi. Luôn kiểm tra xem đã có “hình bình hành / hình thang” trước hay chưa.", "points": ["Tổng các góc của một tứ giác bằng 360° (ví dụ: tứ giác ABCD có Â + B̂ + Ĉ + D̂ = 360°).", "Hình chữ nhật, hình thoi, hình vuông đều là hình bình hành; hình vuông vừa là hình chữ nhật, vừa là hình thoi.", "Hình thang: tứ giác có hai cạnh đối song song; hai góc kề một cạnh bên bù nhau (tổng 180°).", "Hình thang cân: hình thang có hai góc kề một đáy bằng nhau; hai cạnh bên bằng nhau; hai góc kề một đáy bằng nhau; hai đường chéo bằng nhau.", "Dấu hiệu hình thang cân: hình thang có hai góc kề một đáy bằng nhau; hình thang có hai đường chéo bằng nhau.", "Hình bình hành: tứ giác có các cạnh đối song song; các cạnh đối bằng nhau; các góc đối bằng nhau; hai đường chéo cắt nhau tại trung điểm của mỗi đường.", "Dấu hiệu hình bình hành: tứ giác có các cạnh đối song song; hoặc các cạnh đối bằng nhau; hoặc hai cạnh đối song song và bằng nhau; hoặc các góc đối bằng nhau; hoặc hai đường chéo cắt nhau tại trung điểm của mỗi đường.", "Hình chữ nhật: tứ giác có bốn góc vuông; là hình bình hành có hai đường chéo bằng nhau và cắt nhau tại trung điểm của mỗi đường.", "Dấu hiệu hình chữ nhật: tứ giác có ba góc vuông; hình bình hành có một góc vuông; hình bình hành có hai đường chéo bằng nhau; hình thang cân có một góc vuông.", "Hình thoi: tứ giác có bốn cạnh bằng nhau; là hình bình hành; hai đường chéo vuông góc với nhau; hai đường chéo là các đường phân giác của các góc của hình thoi.", "Dấu hiệu hình thoi: tứ giác có bốn cạnh bằng nhau; hình bình hành có hai cạnh kề bằng nhau; hình bình hành có hai đường chéo vuông góc; hình bình hành có một đường chéo là đường phân giác của một góc.", "Hình vuông: tứ giác có bốn góc vuông và bốn cạnh bằng nhau; vừa có tính chất của hình chữ nhật, vừa có tính chất của hình thoi.", "Dấu hiệu hình vuông: hình chữ nhật có hai cạnh kề bằng nhau; hình chữ nhật có hai đường chéo vuông góc; hình chữ nhật có một đường chéo là đường phân giác của một góc; hình thoi có một góc vuông; hình thoi có hai đường chéo bằng nhau."], "title": "Tứ giác (Chương III)"}, {"id": "8-4", "notes": "Mẹo viết tỉ lệ không sai: luôn giữ đúng thứ tự tương ứng — đoạn trên cạnh AB đối với đoạn trên cạnh AC; đoạn nhỏ đối với đoạn nhỏ, đoạn lớn đối với đoạn lớn. Viết xong thì kiểm tra lại bằng hình vẽ.", "points": ["Hai đoạn thẳng AB và CD tỉ lệ với hai đoạn thẳng A′B′ và C′D′ nếu AB/CD = A′B′/C′D′.", "Định lí Thalès (thuận): nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì nó định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ.", "Cho tam giác ABC, D ∈ AB, E ∈ AC, DE // BC thì: AD/AB = AE/AC = DE/BC và AD/DB = AE/EC.", "Ví dụ: DE // BC, AD = 12, DB = 18, CE = 30 thì AE = 30 × 12/18 = 20, suy ra AC = AE + EC = 50.", "Định lí Thalès đảo: nếu một đường thẳng cắt hai cạnh của một tam giác và định ra trên hai cạnh đó những đoạn thẳng tương ứng tỉ lệ thì đường thẳng đó song song với cạnh còn lại (D ∈ AB, E ∈ AC mà AD/AB = AE/AC hoặc AD/DB = AE/EC thì DE // BC).", "Hệ quả của định lí Thalès: đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại thì tạo thành một tam giác mới có ba cạnh tương ứng tỉ lệ với ba cạnh của tam giác đã cho (DE // BC thì AD/AB = AE/AC = DE/BC).", "Đường trung bình của tam giác là đoạn thẳng nối trung điểm hai cạnh của tam giác.", "Tính chất đường trung bình: song song với cạnh thứ ba và bằng nửa cạnh ấy (ví dụ: M, N là trung điểm AB, AC thì MN // BC và MN = ½BC).", "Định lí đảo (đường trung bình): đường thẳng đi qua trung điểm một cạnh của tam giác và song song với cạnh thứ hai thì đi qua trung điểm của cạnh thứ ba.", "Tính chất đường phân giác của tam giác: đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng tỉ lệ với hai cạnh kề hai đoạn ấy (AD là phân giác của góc A, D ∈ BC thì DB/DC = AB/AC).", "Cách tìm DB, DC khi biết BC: dùng dãy tỉ số bằng nhau DB/AB = DC/AC = BC/(AB + AC) (ví dụ: AB = 8, AC = 10, BC = 9 thì DB = 4, DC = 5)."], "title": "Định lí Thalès trong tam giác (Chương IV)"}, {"id": "8-5", "notes": "Biểu đồ hình quạt tròn chỉ dùng khi các phần cộng lại thành 100% của một tổng thể; không dùng quạt tròn để so sánh số liệu qua các năm — chỗ đó dùng biểu đồ cột hoặc đoạn thẳng.", "points": ["Dữ liệu định tính: không phải là số; thể hiện tính chất, đặc điểm (ví dụ: giới tính, màu sắc yêu thích, môn thể thao yêu thích).", "Dữ liệu định lượng: là số; đo được hoặc đếm được (ví dụ: chiều cao, cân nặng, điểm kiểm tra, số học sinh).", "Số liệu rời rạc: số liệu định lượng chỉ nhận một số giá trị rời rạc, thường là số đếm (ví dụ: số học sinh trong lớp, số quyển sách).", "Số liệu liên tục: số liệu định lượng có thể nhận mọi giá trị trong một khoảng, thường là số đo (ví dụ: chiều cao, cân nặng, nhiệt độ).", "Biểu đồ cột: so sánh số liệu của các đối tượng, hoặc của cùng một đối tượng theo thời gian (cột đơn; cột kép để so sánh hai nhóm); đọc được đối tượng nào cao/thấp nhất, chênh lệch bao nhiêu.", "Biểu đồ hình quạt tròn: thể hiện tỉ lệ phần trăm của từng thành phần trong tổng thể; đọc được mỗi thành phần chiếm bao nhiêu %, thành phần nào lớn nhất.", "Biểu đồ đoạn thẳng: thể hiện sự thay đổi của số liệu theo thời gian; đọc được xu hướng tăng/giảm, thời điểm tăng nhanh hay giảm mạnh.", "Ví dụ biểu đồ cột: khảo sát môn thể thao yêu thích của lớp 8A (sĩ số 36 em): Bóng đá được yêu thích nhất (12 em), Bóng rổ ít nhất (6 em); muốn xem tỉ lệ % thì dùng biểu đồ hình quạt tròn.", "Cách chọn biểu đồ: muốn so sánh các đối tượng → biểu đồ cột; muốn xem tỉ lệ % các thành phần trong tổng thể → biểu đồ hình quạt tròn; muốn xem xu hướng thay đổi theo thời gian → biểu đồ đoạn thẳng; muốn so sánh hai nhóm trên cùng các đối tượng → biểu đồ cột kép.", "Phân tích số liệu: so sánh đối tượng nào lớn nhất / nhỏ nhất, chênh lệch bao nhiêu; nhận xét xu hướng tăng hay giảm theo thời gian; không suy diễn quá số liệu — chỉ kết luận những gì biểu đồ cho thấy."], "title": "Dữ liệu và biểu đồ (Chương V)"}], "grade": 8, "title": "Tóm tắt lý thuyết Toán 8 — Kiểm tra cuối kỳ 1 (Kết nối tri thức với cuộc sống)"}, {"chapters": [{"id": "9-1", "notes": "Giải xong phải thử lại nghiệm vào cả hai phương trình gốc — nhất là khi nhân thêm số vào phương trình, dễ sai dấu.", "points": ["Phương trình bậc nhất hai ẩn có dạng ax + by = c, trong đó a, b không đồng thời bằng 0; cặp số (x₀; y₀) là nghiệm của phương trình nếu ax₀ + by₀ = c.", "Tập nghiệm biểu diễn bằng đường thẳng ax + by = c trên mặt phẳng tọa độ; phương trình bậc nhất hai ẩn có vô số nghiệm.", "Ví dụ: phương trình x + y = 5 có nghiệm (2; 3) vì 2 + 3 = 5; nghiệm tổng quát: y = 5 − x với x tùy ý.", "Hệ hai phương trình bậc nhất hai ẩn có dạng { a₁x + b₁y = c₁ ; a₂x + b₂y = c₂ }; nghiệm của hệ là cặp số (x₀; y₀) thỏa mãn đồng thời cả hai phương trình — chính là tọa độ giao điểm của hai đường thẳng.", "Số nghiệm của hệ: một nghiệm duy nhất ⇔ hai đường thẳng cắt nhau tại một điểm; vô số nghiệm ⇔ hai đường thẳng trùng nhau; vô nghiệm ⇔ hai đường thẳng song song với nhau.", "Phương pháp thế: từ một phương trình, biểu diễn một ẩn theo ẩn còn lại rồi thế vào phương trình kia, được phương trình một ẩn; giải ra rồi thế ngược lại tìm ẩn kia.", "Phương pháp cộng đại số: nhân hai vế của mỗi phương trình với số thích hợp sao cho hệ số của một ẩn trong hai phương trình bằng nhau (hoặc đối nhau), rồi cộng (hoặc trừ) từng vế hai phương trình để khử một ẩn.", "Chọn cách nào: một phương trình đã có sẵn ẩn với hệ số 1 hoặc −1 thì dùng thế; hệ số của một ẩn đã bằng nhau hoặc đối nhau thì dùng cộng đại số.", "Ví dụ: { x + y = 20 ; x − y = 4 } cộng vế với vế được 2x = 24, suy ra x = 12, y = 8.", "Giải bài toán bằng cách lập hệ phương trình — Bước 1: chọn hai ẩn, đặt điều kiện thích hợp cho ẩn; biểu diễn các đại lượng chưa biết theo ẩn và lập hai phương trình.", "Bước 2: giải hệ vừa lập được (bằng phương pháp thế hoặc cộng đại số).", "Bước 3: kiểm tra và kết luận — đối chiếu nghiệm với điều kiện của ẩn rồi trả lời theo đúng câu hỏi của bài.", "Dạng hay gặp: tìm hai số (tổng / hiệu); bài toán chuyển động, năng suất; bài toán có hai đại lượng chưa biết liên hệ với nhau bằng hai dữ kiện."], "title": "Phương trình và hệ hai phương trình bậc nhất hai ẩn (Chương I)"}, {"id": "9-2", "notes": "Lỗi mất điểm: quên tìm điều kiện xác định hoặc quên đối chiếu nghiệm với điều kiện — nghiệm làm mẫu bằng 0 phải loại, dù tính ra đúng.", "points": ["Phương trình tích: A · B = 0 ⇔ A = 0 hoặc B = 0 (ví dụ: (x − 2)(2x + 1) = 0 ⇔ x = 2 hoặc x = −1/2).", "Phương trình chứa ẩn ở mẫu — 4 bước: (1) tìm điều kiện xác định (mẫu thức khác 0); (2) quy đồng mẫu thức rồi khử mẫu; (3) giải phương trình thu được; (4) đối chiếu nghiệm với điều kiện xác định rồi kết luận.", "Ví dụ: 1/(x − 1) = 2 có điều kiện xác định x ≠ 1; khử mẫu được 1 = 2(x − 1), suy ra x = 3/2 (thỏa mãn điều kiện).", "Bất đẳng thức: hệ thức dạng a \u003c b, a > b, a ≤ b hoặc a ≥ b.", "Tính chất cộng: a \u003c b thì a + c \u003c b + c với mọi số c (cộng cùng một số vào hai vế thì bất đẳng thức không đổi chiều).", "Tính chất nhân: a \u003c b và c > 0 thì ac \u003c bc (giữ nguyên chiều); a \u003c b và c \u003c 0 thì ac > bc (đổi chiều).", "Tính chất bắc cầu: a \u003c b và b \u003c c thì a \u003c c.", "Bất phương trình bậc nhất một ẩn có dạng ax + b > 0 (hoặc \u003c, ≥, ≤), với a ≠ 0.", "Quy tắc chuyển vế: chuyển một hạng tử từ vế này sang vế kia thì đổi dấu hạng tử đó.", "Quy tắc nhân (chia): nhân (chia) hai vế với cùng một số dương thì giữ nguyên chiều; nhân (chia) hai vế với cùng một số âm thì đổi chiều bất phương trình.", "Tập nghiệm: x > a ⇔ {x | x > a} — tia từ a hướng sang phải, không lấy điểm a (khoanh tròn rỗng tại a).", "x ≥ a ⇔ {x | x ≥ a} — tia từ a hướng sang phải, lấy cả điểm a (chấm đặc tại a).", "x \u003c a ⇔ {x | x \u003c a} — tia từ a hướng sang trái, không lấy điểm a (khoanh tròn rỗng tại a).", "x ≤ a ⇔ {x | x ≤ a} — tia từ a hướng sang trái, lấy cả điểm a (chấm đặc tại a).", "Ví dụ: 2x − 6 > 0 ⇔ 2x > 6 ⇔ x > 3.", "Giải bất phương trình đưa về dạng bậc nhất: khai triển, rút gọn, chuyển vế đưa về dạng ax + b > 0 (hoặc \u003c, ≥, ≤) rồi giải như trên."], "title": "Phương trình và bất phương trình bậc nhất một ẩn (Chương II)"}, {"id": "9-3", "notes": "Lỗi hay gặp: √(a²) = a là SAI khi a \u003c 0 — phải viết √(a²) = |a| (ví dụ: √((−3)²) = 3, không phải −3).", "points": ["Căn bậc hai của số a ≥ 0 là số x sao cho x² = a; số a > 0 có hai căn bậc hai là √a và −√a; số 0 có một căn bậc hai là 0; số âm không có căn bậc hai.", "Căn bậc hai số học của a ≥ 0, kí hiệu √a, là số x ≥ 0 sao cho x² = a (ví dụ: √25 = 5, không phải ±5).", "Tính chất (a ≥ 0): (√a)² = a; √(a²) = |a|; với 0 ≤ a \u003c b thì √a \u003c √b.", "Căn thức bậc hai √A xác định khi A ≥ 0; √(A²) = |A| (ví dụ: √(x − 1) xác định ⇔ x ≥ 1).", "Khai phương một tích: √(a · b) = √a · √b (a ≥ 0, b ≥ 0) (ví dụ: √50 = √(25 · 2) = 5√2).", "Khai phương một thương: √(a/b) = √a / √b (a ≥ 0, b > 0) (ví dụ: √(9/4) = 3/2).", "Đưa thừa số ra ngoài dấu căn: √(A²B) = |A|√B (B ≥ 0) (ví dụ: √27 = 3√3; √(48x²) = 4|x|√3).", "Đưa thừa số vào trong dấu căn: A√B = √(A²B) (A ≥ 0, B ≥ 0); A√B = −√(A²B) (A \u003c 0, B ≥ 0) (ví dụ: 2√3 = √12; −3√2 = −√18).", "Khử mẫu của biểu thức lấy căn: A/√B = A√B / B (B > 0) (ví dụ: 3/√7 = 3√7/7).", "Trục căn thức ở mẫu: 1/(√A − √B) = (√A + √B)/(A − B); 1/(√A + √B) = (√A − √B)/(A − B) (A, B ≥ 0, A ≠ B) (ví dụ: 1/(√5 − 2) = √5 + 2).", "Trục căn thức là nhân cả tử và mẫu với biểu thức liên hợp của mẫu để mẫu không còn căn.", "Rút gọn biểu thức chứa căn: đưa về cùng dạng căn rồi cộng, trừ các căn đồng dạng; chú ý điều kiện xác định và dấu của |A| khi bỏ bình phương (ví dụ: √(48x²) = −4x√3 khi x \u003c 0 vì |x| = −x).", "Căn bậc ba của số a là số x sao cho x³ = a, kí hiệu ∛a; căn bậc ba xác định với mọi số thực a (kể cả số âm).", "Tính chất căn bậc ba: (∛a)³ = a; ∛(a³) = a; a \u003c b ⇔ ∛a \u003c ∛b; ∛(a · b) = ∛a · ∛b; ∛(a/b) = ∛a / ∛b (b ≠ 0).", "Ví dụ: ∛27 = 3; ∛(−8) = −2; ∛(−1/8) = −1/2."], "title": "Căn bậc hai và căn bậc ba (Chương III)"}, {"id": "9-4", "notes": "Lỗi hay gặp: nhầm cạnh đối với cạnh kề khi viết sin / cos / tan; bấm máy tính phải để máy ở chế độ DEG (độ), không phải RAD.", "points": ["Quy ước: tam giác ABC vuông tại A, đường cao AH (H thuộc BC): BC = a, CA = b, AB = c; AH = h; BH = c′; CH = b′.", "b² = a · b′; c² = a · c′ — bình phương mỗi cạnh góc vuông bằng tích của cạnh huyền và hình chiếu của cạnh góc vuông đó trên cạnh huyền.", "h² = b′ · c′ — bình phương đường cao ứng với cạnh huyền bằng tích hai hình chiếu của hai cạnh góc vuông trên cạnh huyền.", "a · h = b · c — tích cạnh huyền và đường cao bằng tích hai cạnh góc vuông.", "1/h² = 1/b² + 1/c² — nghịch đảo bình phương đường cao bằng tổng nghịch đảo bình phương hai cạnh góc vuông.", "a² = b² + c² (định lí Pythagore) — trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.", "Ví dụ: tam giác vuông có b = 6, c = 8 thì a = 10; h = bc/a = 4,8; b′ = b²/a = 3,6; c′ = c²/a = 6,4 (kiểm tra: h² = 23,04 = 3,6 × 6,4).", "Tỉ số lượng giác của góc nhọn α (đối = cạnh đối diện với α, kề = cạnh kề với α, huyền = cạnh huyền): sin α = đối / huyền; cos α = kề / huyền; tan α = đối / kề; cot α = kề / đối.", "Ví dụ: sin B = AC / BC; cos B = AB / BC; tan B = AC / AB; cot B = AB / AC.", "Liên hệ giữa các tỉ số: tan α = sin α / cos α; cot α = cos α / sin α; tan α · cot α = 1; sin²α + cos²α = 1.", "Hai góc phụ nhau: nếu B + C = 90° thì sin B = cos C, cos B = sin C, tan B = cot C, cot B = tan C.", "Tỉ số lượng giác góc đặc biệt — 30°: sin = 1/2, cos = √3/2, tan = √3/3, cot = √3.", "45°: sin = √2/2, cos = √2/2, tan = 1, cot = 1.", "60°: sin = √3/2, cos = 1/2, tan = √3, cot = √3/3.", "Hệ thức cạnh – góc: cạnh góc vuông = cạnh huyền × sin góc đối (hoặc × cos góc kề): b = a · sin B = a · cos C; c = a · sin C = a · cos B.", "Cạnh góc vuông = cạnh góc vuông kia × tan góc đối (hoặc × cot góc kề): b = c · tan B = c · cot C; c = b · tan C = b · cot B.", "Giải tam giác vuông là tìm tất cả các cạnh và các góc còn lại khi biết hai yếu tố, trong đó có ít nhất một cạnh.", "Ví dụ: a = 10, B = 30° thì b = a · sin 30° = 5; c = a · cos 30° = 5√3; C = 60°."], "title": "Hệ thức lượng trong tam giác vuông (Chương IV)"}, {"id": "9-5", "notes": "Ghi chú nguồn theo PDF: góc ở tâm đã học ở Bài 14 (tập 1, Chương V) — xem mục 2; góc nội tiếp thuộc tập 2, Chương IX, Bài 27; góc tạo bởi tiếp tuyến và dây cung là nội dung mở rộng của Chương IX (tập 2); đường tròn ngoại tiếp / nội tiếp tam giác thuộc tập 2, Chương IX, Bài 28 — các mục 6–7 đưa vào đây vì khung K9 CĐ5 ghi rõ trong ôn cuối kỳ 1; thầy cân nhắc giữ hay bỏ theo đề thi thật của trường. Không có chương dữ liệu / thống kê ở Toán 9: Chương V của Toán 9 là Đường tròn (mục dữ liệu là chuyên đề của Toán 7 và Toán 8).", "points": ["Định nghĩa: đường tròn tâm O, bán kính R (kí hiệu (O; R)) là tập hợp các điểm cách điểm O một khoảng bằng R.", "Các yếu tố: tâm O; bán kính R (đoạn nối tâm với một điểm trên đường tròn); đường kính d = 2R (dây đi qua tâm — dây dài nhất); dây (đoạn nối hai điểm trên đường tròn); cung (một phần của đường tròn).", "Vị trí của điểm M so với (O; R): OM \u003c R thì M nằm trong đường tròn; OM = R thì M nằm trên đường tròn; OM > R thì M nằm ngoài đường tròn.", "Tính đối xứng: tâm O là tâm đối xứng của đường tròn; mọi đường thẳng đi qua tâm O đều là trục đối xứng — đường tròn có vô số trục đối xứng.", "Số đo cung: số đo của cung nhỏ bằng số đo của góc ở tâm chắn cung đó (không vượt quá 180°); số đo của cung lớn bằng 360° trừ số đo của cung nhỏ.", "Đường kính vuông góc với một dây thì đi qua trung điểm của dây ấy; ngược lại, đường kính đi qua trung điểm của một dây (dây không đi qua tâm) thì vuông góc với dây ấy.", "Hai dây bằng nhau khi và chỉ khi chúng cách đều tâm; dây nào lớn hơn thì gần tâm hơn.", "Tính độ dài dây: dây AB cách tâm O một khoảng d thì AH = √(R² − d²) (H là trung điểm AB), suy ra AB = 2√(R² − d²).", "Độ dài đường tròn: C = 2πR = πd (ví dụ: R = 6 thì C = 12π).", "Độ dài cung tròn n°: l = πRn / 180 (ví dụ: R = 6, n = 120° thì l = 4π).", "Diện tích hình tròn: S = πR² (ví dụ: R = 6 thì S = 36π).", "Diện tích hình quạt tròn n°: S = πR²n / 360 = lR / 2 (ví dụ: R = 6, n = 120° thì S = 12π).", "Diện tích hình vành khuyên: S = π(R² − r²) (R > r) (ví dụ: R = 7, r = 3 thì S = 40π).", "Vị trí tương đối của đường thẳng và đường tròn (d là khoảng cách từ tâm O đến đường thẳng a): d \u003c R thì cắt nhau (hai điểm phân biệt); d = R thì tiếp xúc nhau (một điểm — đường thẳng là tiếp tuyến, điểm chung là tiếp điểm); d > R thì không giao nhau.", "Tính chất của tiếp tuyến: tiếp tuyến vuông góc với bán kính tại tiếp điểm (ví dụ: a là tiếp tuyến của (O) tại T thì a ⊥ OT).", "Dấu hiệu nhận biết tiếp tuyến: nếu một đường thẳng đi qua một điểm của đường tròn và vuông góc với bán kính đi qua điểm đó thì đường thẳng ấy là tiếp tuyến của đường tròn.", "Tính chất hai tiếp tuyến cắt nhau: hai tiếp tuyến MA, MB kẻ từ điểm M ở ngoài (O) thì MA = MB; MO là tia phân giác của góc AMB; OM là tia phân giác của góc AOB.", "Vị trí tương đối của hai đường tròn (O; R) và (O′; r), R > r, d = OO′: d > R + r thì ở ngoài nhau; d = R + r thì tiếp xúc ngoài; R − r \u003c d \u003c R + r thì cắt nhau (hai điểm chung); d = R − r thì tiếp xúc trong; d \u003c R − r thì (O′) đựng trong (O); d = 0 thì đồng tâm.", "Góc ở tâm là góc có đỉnh trùng với tâm đường tròn; số đo của góc ở tâm bằng số đo của cung bị chắn.", "Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó; cung nằm bên trong góc gọi là cung bị chắn.", "Định lí: số đo của góc nội tiếp bằng nửa số đo của cung bị chắn; góc nội tiếp (chắn cung nhỏ) bằng nửa góc ở tâm cùng chắn một cung (ví dụ: góc ACB = ½ góc AOB, cùng chắn cung AB).", "Hệ quả: các góc nội tiếp cùng chắn một cung (hoặc chắn các cung bằng nhau) thì bằng nhau; góc nội tiếp chắn nửa đường tròn là góc vuông.", "Góc tạo bởi tiếp tuyến và dây cung: góc có đỉnh là tiếp điểm, một cạnh là tiếp tuyến, cạnh kia chứa dây cung; số đo của góc này bằng nửa số đo của cung bị chắn — bằng góc nội tiếp cùng chắn cung đó.", "Đường tròn ngoại tiếp tam giác là đường tròn đi qua ba đỉnh của tam giác; tâm O là giao điểm của ba đường trung trực; bán kính R = OA = OB = OC.", "Tam giác vuông: tâm đường tròn ngoại tiếp là trung điểm của cạnh huyền, R = a/2 (a là cạnh huyền).", "Đường tròn nội tiếp tam giác là đường tròn tiếp xúc với ba cạnh của tam giác; tâm I là giao điểm của ba đường phân giác trong; bán kính r là khoảng cách từ I đến mỗi cạnh.", "Tam giác đều cạnh a: tâm của hai đường tròn trùng với trọng tâm của tam giác; R = a√3/3, r = a√3/6, R = 2r."], "title": "Đường tròn (Chương V)"}], "grade": 9, "title": "Tóm tắt lý thuyết Toán 9 — Kiểm tra cuối kỳ 1 (Kết nối tri thức với cuộc sống)"}]};
     /* Ngân hàng Tab Ôn thi — mỗi kỳ thi là một "bank" dùng chung luật rút đề 12 câu/15 phút.
        GK1 Toán 7/8 dùng lại ngân hàng giữa kì 1 đã có (SETS7/SETS8, 60 câu mỗi khối).
        GK1 Toán 6/9, GK2, CK2: chưa có đề — thầy gửi đề thì thêm vào đây là tab tự nhận. */
@@ -2041,7 +2080,8 @@
       { n:11, dates:"16/11 – 21/11/2026" },
       { n:12, dates:"23/11 – 28/11/2026" },
       { n:13, dates:"30/11 – 05/12/2026" },
-      { n:14, dates:"07/12 – 12/12/2026" }
+      { n:14, dates:"07/12 – 12/12/2026" },
+      { n:15, dates:"14/12 – 19/12/2026" } /* khung tuần 15 — chưa có ngân hàng câu hỏi, thẻ hiện "Sắp có", khóa như các tuần chưa mở */
     ];
     var WEEK10_7 = [
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"Căn bậc hai số học của $49$ bằng:",
@@ -2485,6 +2525,21 @@
       { t:"short", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 14", q:"Cho $\\triangle ABC$ vuông tại $A$, $AB = 3$ cm, $AC = 4$ cm. Đường thẳng $BC$ cắt đường tròn $(A; 3\\,\\text{cm})$ tại mấy điểm?",
         accept:["2"], label:"2", explain:"Khoảng cách từ $A$ đến $BC$ là $\\frac{3 \\times 4}{5} = 2{,}4$ cm $< 3$ cm nên $BC$ cắt đường tròn tại hai điểm." }
     ];
+    /* ====== KHUNG KHỐI 6 — CHỜ TỜ BỒI DƯỠNG (07/12/2026, CHƯA CÓ CÂU HỎI, KHÔNG TỰ BỊA) ======
+       Khối 6 hiện chỉ có tuần 13 (WEEK13_6: 16 câu, cả 2 buổi đều "Số nguyên" — CHƯA được
+       thầy xác nhận khớp tờ bồi dưỡng thật) và đề EXAM_CK1_6 (12 câu). Muốn mở tuần mới
+       cho khối 6: thêm hằng WEEK14_6 / WEEK15_6 (đúng luật 16 câu: 8 trắc nghiệm + 4 ý
+       đúng/sai + 4 trả lời ngắn, xem đầu khối "BÀI ÔN THEO TUẦN"), thêm "6": WEEKxx_6
+       vào WEEK_BANKS bên dưới VÀ thêm "6": [...] (16 mức độ 1/2/3) vào WEEK_LEVELS —
+       thêm đủ 3 chỗ là game tự nhận, thẻ tuần tự mở khóa. Tuần 14, 15 đã có trong WEEKS
+       nên thẻ đã hiện "Sắp có" cho khối 6.
+       Chủ đề theo giáo án KNTT Toán 6 (chỉ để đặt tên buổi/chương, KHÔNG tự sinh câu hỏi):
+       C1 Số tự nhiên · C2 Số nguyên · C3 Các hình phẳng trong thực tiễn ·
+       C4 Một số yếu tố thống kê · C5 Phân số · C6 Số thập phân ·
+       C7 Hình học trực quan – Tính đối xứng của hình phẳng trong thế giới tự nhiên ·
+       C8 Hình học phẳng: Các hình hình học cơ bản · C9 Một số yếu tố xác suất.
+       Khung GK2/CK2 trong Tab Ôn thi đã có sẵn (EXAM_BANKS "gk2"/"ck2" còn trống,
+       thẻ hiện "Sắp có") — thầy gửi đề thì thêm ngân hàng vào là tab tự nhận. */
     var WEEK_BANKS = {
       "10": { "7": WEEK10_7, "8": WEEK10_8, "9": WEEK10_9 },
       "11": { "7": WEEK11_7, "8": WEEK11_8, "9": WEEK11_9 },
@@ -2804,7 +2859,7 @@
     var timerId = null, timeLeft = 75, curTime = 75, answered = false, results = [];
 
     var $ = function(id){ return document.getElementById(id); };
-    var screens = { start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam") };
+    var screens = { start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam"), rank: $("screen-rank") };
     function show(name){
       Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k !== name); });
       window.scrollTo({top:0});
@@ -3121,9 +3176,71 @@
       n.classList.remove("hidden");
       n.scrollIntoView({ behavior:"smooth", block:"nearest" });
     }
+
+    /* ----- Lý thuyết CK1 (Tab Ôn thi): chọn khối → danh sách chương → xem từng ý.
+       Chỉ đọc dữ liệu CK1_THEORY, không sửa dữ liệu, không chạm luật chơi/luật chấm. */
+    function theoryGrade(g){
+      var r = null;
+      CK1_THEORY.grades.forEach(function(x){ if(String(x.grade) === String(g)) r = x; });
+      return r;
+    }
+    function theoryCard(){
+      var card = document.createElement("div");
+      card.className = "exam-period theory-card";
+      var btns = ["7","8","9"].map(function(g){
+        var gr = theoryGrade(g);
+        var nCh = gr ? gr.chapters.length : 0;
+        var nPt = gr ? gr.chapters.reduce(function(s, c){ return s + c.points.length; }, 0) : 0;
+        return '<button type="button" class="exam-grade-btn theory-grade-btn" data-theory-grade="' + g + '">' +
+          GRADE_META[g].icon + " Toán " + g + "<small>" + nCh + " chương · " + nPt + " ý · 📖 Đọc</small></button>";
+      }).join("");
+      card.innerHTML = '<div class="exam-head"><span class="exam-ic">📖</span><div><b>Lý thuyết CK1</b><span>Tóm tắt lý thuyết cuối kỳ 1 — đọc nhanh trước khi làm đề, công thức giữ nguyên như tài liệu thầy đã duyệt.</span></div></div>' +
+        '<div class="exam-grades">' + btns + '</div>';
+      return card;
+    }
+    function theoryRenderChapters(grade){
+      var gr = theoryGrade(grade); if(!gr) return;
+      var list = $("exam-list");
+      var h = '<div class="week-head"><button class="btn-back" id="btn-theory-back-list" type="button">⬅️ Tab Ôn thi</button><h2>📖 Lý thuyết CK1 — Toán ' + grade + '</h2></div>' +
+        '<p class="exam-note-txt">' + escHtml(gr.title) + '</p>';
+      gr.chapters.forEach(function(c){
+        h += '<button type="button" class="theory-chapter" data-theory-chapter="' + escHtml(c.id) + '">' +
+          '<span class="theory-ch-title">' + escHtml(c.title) + '</span>' +
+          '<span class="theory-ch-meta">' + c.points.length + ' ý lý thuyết' + (c.notes ? ' · 💡 có ghi chú' : '') + '</span></button>';
+      });
+      list.innerHTML = h;
+      $("exam-note").classList.add("hidden");
+      $("btn-theory-back-list").addEventListener("click", function(){ sndClick(); renderExamList(); });
+      list.querySelectorAll(".theory-chapter").forEach(function(b){
+        b.addEventListener("click", function(){ ac(); sndClick(); theoryRenderChapter(grade, b.getAttribute("data-theory-chapter")); });
+      });
+      list.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+    function theoryRenderChapter(grade, chapterId){
+      var gr = theoryGrade(grade); if(!gr) return;
+      var ch = null;
+      gr.chapters.forEach(function(c){ if(c.id === chapterId) ch = c; });
+      if(!ch) return;
+      var list = $("exam-list");
+      var h = '<div class="week-head"><button class="btn-back" id="btn-theory-back-chapters" type="button">⬅️ Danh sách chương</button><h2>📖 ' + escHtml(ch.title) + '</h2></div>';
+      if(ch.notes){ h += '<div class="theory-note">💡 <b>Ghi chú:</b> ' + escHtml(ch.notes) + '</div>'; }
+      h += '<ol class="theory-points">';
+      ch.points.forEach(function(p){ h += '<li>' + escHtml(p) + '</li>'; });
+      h += '</ol>';
+      h += '<p class="exam-note-txt">Đọc xong rồi thì quay lại Tab Ôn thi làm đề CK1 của khối ' + grade + ' nghen 🦉</p>';
+      list.innerHTML = h;
+      $("exam-note").classList.add("hidden");
+      $("btn-theory-back-chapters").addEventListener("click", function(){ sndClick(); theoryRenderChapters(grade); });
+      list.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+
     function renderExamList(){
       var list = $("exam-list");
       list.innerHTML = "";
+      list.appendChild(theoryCard());
+      list.querySelectorAll(".theory-grade-btn").forEach(function(b){
+        b.addEventListener("click", function(){ ac(); sndClick(); theoryRenderChapters(b.getAttribute("data-theory-grade")); });
+      });
       $("exam-note").classList.add("hidden");
       EXAM_PERIODS.forEach(function(p){
         var banks = EXAM_BANKS[p.id] || {};
@@ -3647,13 +3764,238 @@
     }
     function gmv2LatestWeekWithResults(grade){
       var arr = gmv2Load();
-      var weeks = [12, 11, 10];
+      var weeks = WEEKS.map(function(w){ return w.n; }).sort(function(a,b){ return b - a; });
       for(var i=0;i<weeks.length;i++){
         for(var j=0;j<arr.length;j++){
           if(arr[j].grade === grade && arr[j].mode === "week" && arr[j].week === weeks[i]) return weeks[i];
         }
       }
-      return 12;
+      /* Chưa có kết quả: mặc định tuần mới nhất đã có bài của khối đó (khối 6: 13). */
+      for(var k=0;k<weeks.length;k++){
+        if(WEEK_BANKS[weeks[k]] && WEEK_BANKS[weeks[k]][grade]) return weeks[k];
+      }
+      return weeks.length ? weeks[0] : 13;
+    }
+    /* ================= BẢNG XẾP HẠNG THI ĐUA LIÊN LỚP, LIÊN KHỐI (07/12/2026) ================
+       Thiết kế (theo giới hạn site static, không backend):
+       (a) Học sinh xem top trên MÀN HÌNH RIÊNG ("Bảng xếp hạng thi đua" ở trang chủ):
+           top điểm của máy này, lọc theo khối / lớp / bài, ghi rõ "trên máy này".
+       (b) Thầy xem top trong BẢNG TỔNG KẾT (khu quản trị, sau PIN): cùng bộ lọc +
+           nút "Sao chép danh sách top" (dán lên bảng lớp/Zalo) và "Xuất top ra CSV".
+       GIỚI HẠN (ghi rõ trong giao diện, không giấu): kết quả chỉ lưu ở localStorage
+       trên từng máy — học sinh chơi ở máy khác CHƯA tự đồng bộ lên máy thầy.
+       Cách gom thật: học sinh bấm "Chia sẻ kết quả cho thầy" rồi gửi mã GM2 cho
+       thầy, thầy dán mã vào ô "Nhập kết quả học sinh gửi" ở bảng tổng kết.
+       Xếp hạng: điểm CAO NHẤT của mỗi học sinh trong phạm vi đã lọc (hòa → số câu
+       đúng, rồi điểm thưởng), giống luật bảng top 10 theo tuần đã có. */
+    function gmv2ExamPeriodOf(rec, period){
+      if(rec.period) return rec.period === period;
+      var lbl = rec.label || "";
+      if(period === "gk1") return lbl.indexOf("giữa kỳ 1") >= 0;
+      if(period === "ck1") return lbl.indexOf("cuối kỳ 1") >= 0;
+      if(period === "gk2") return lbl.indexOf("giữa kỳ 2") >= 0;
+      if(period === "ck2") return lbl.indexOf("cuối kỳ 2") >= 0;
+      return false;
+    }
+    function gmv2RankKindFilter(kindVal){
+      if(!kindVal || kindVal === "all") return { kind:"all" };
+      if(kindVal.charAt(0) === "w") return { kind:"week", week: parseInt(kindVal.slice(1), 10) };
+      if(kindVal.slice(0, 2) === "e-") return { kind:"exam", period: kindVal.slice(2) };
+      return { kind:"all" };
+    }
+    function gmv2RankFilterOf(st){
+      var f = gmv2RankKindFilter(st.kind);
+      f.grade = st.grade || ""; f.cls = st.cls || "";
+      return f;
+    }
+    function gmv2RankScope(rec, f){
+      if(f.grade && String(rec.grade) !== String(f.grade)) return false;
+      if(f.cls && gmv2NormCls(rec.cls) !== gmv2NormCls(f.cls)) return false;
+      if(f.kind === "week"){ if(rec.mode !== "week" || rec.week !== f.week) return false; }
+      else if(f.kind === "exam"){ if(rec.mode !== "exam") return false; if(f.period && !gmv2ExamPeriodOf(rec, f.period)) return false; }
+      return true;
+    }
+    /* Trả về mảng học sinh đã xếp hạng (mỗi em chỉ lấy lượt điểm cao nhất). */
+    function gmv2RankList(f){
+      var map = {};
+      gmv2Load().forEach(function(r){
+        if(!gmv2RankScope(r, f)) return;
+        var k = r.name + "|" + r.cls + "|" + (r.school || GMV2_SCHOOL_DEFAULT);
+        if(!map[k] || gmv2Better(r, map[k]) > 0) map[k] = r;
+      });
+      var arr = Object.keys(map).map(function(k){ return map[k]; });
+      arr.sort(function(a, b){ return gmv2Better(b, a); });
+      return arr;
+    }
+    function gmv2RankKindOptions(sel){
+      var h = '<option value="all">Tất cả các bài</option>';
+      WEEKS.forEach(function(w){
+        h += '<option value="w' + w.n + '"' + (sel === "w" + w.n ? " selected" : "") + '>Tuần ' + w.n + ' (' + w.dates + ')</option>';
+      });
+      EXAM_PERIODS.forEach(function(p){
+        h += '<option value="e-' + p.id + '"' + (sel === "e-" + p.id ? " selected" : "") + '>' + p.name + '</option>';
+      });
+      return h;
+    }
+    function gmv2RankGradeOptions(sel){
+      var h = '<option value="">Tất cả các khối</option>';
+      ["6","7","8","9"].forEach(function(g){
+        h += '<option value="' + g + '"' + (sel === g ? " selected" : "") + '>Khối ' + g + '</option>';
+      });
+      return h;
+    }
+    function gmv2RankClasses(grade){
+      var seen = {}, list = [];
+      gmv2Load().forEach(function(r){
+        if(grade && String(r.grade) !== String(grade)) return;
+        var c = gmv2NormCls(r.cls);
+        if(r.cls && !seen[c]){ seen[c] = true; list.push(r.cls); }
+      });
+      list.sort(function(a, b){ var x = gmv2NormCls(a), y = gmv2NormCls(b); return x < y ? -1 : (x > y ? 1 : 0); });
+      return list;
+    }
+    function gmv2RankClassOptions(grade, sel){
+      var h = '<option value="">Tất cả các lớp</option>';
+      gmv2RankClasses(grade).forEach(function(c){
+        h += '<option value="' + escHtml(c) + '"' + (sel && gmv2NormCls(sel) === gmv2NormCls(c) ? " selected" : "") + '>' + escHtml(c) + '</option>';
+      });
+      return h;
+    }
+    function gmv2RankScopeText(f){
+      var scope = f.cls ? ("Lớp " + f.cls) : (f.grade ? ("Khối " + f.grade) : "Toàn trường");
+      var kind = "Tất cả các bài";
+      if(f.kind === "week") kind = "Tuần " + f.week;
+      else if(f.kind === "exam"){
+        EXAM_PERIODS.forEach(function(p){ if(p.id === f.period) kind = p.name; });
+      }
+      return scope + " · " + kind;
+    }
+    function gmv2RankRowsHTML(arr, top, me){
+      var show = arr.slice(0, top);
+      if(!show.length) return '<p class="board-empty">Chưa có kết quả nào trong phạm vi này trên máy này — chơi xong một lượt là tên em sẽ hiện ở đây nè! 🏆</p>';
+      var h = '<div class="board">';
+      show.forEach(function(r, i){
+        var isMe = me && me.name && r.name === me.name && r.cls === me.cls && (r.school || GMV2_SCHOOL_DEFAULT) === me.school;
+        var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : (i + 1)));
+        h += '<div class="board-row' + (isMe ? " board-me" : "") + '">' +
+          '<span class="board-rank">' + medal + "</span>" +
+          '<span class="board-name">' + escHtml(r.name) + (r.cls ? " · " + escHtml(r.cls) : "") + (isMe ? " (em nè!)" : "") + "</span>" +
+          '<span class="board-score">' + escHtml(fmtPts(gmv2ScoreNum(r))) + "/10 · " + r.correct + "/" + r.total + "</span></div>";
+      });
+      return h + "</div>";
+    }
+    /* ----- Màn HS: bảng xếp hạng thi đua ----- */
+    var gmv2RankStudent = { grade:"", cls:"", kind:"all", top:20 };
+    function gmv2RenderRankStudent(){
+      if(gmv2RankStudent.cls){
+        var okCls = false;
+        gmv2RankClasses(gmv2RankStudent.grade).forEach(function(c){ if(gmv2NormCls(c) === gmv2NormCls(gmv2RankStudent.cls)) okCls = true; });
+        if(!okCls) gmv2RankStudent.cls = "";
+      }
+      var g = $("rank-grade"), c = $("rank-cls"), k = $("rank-kind"), t = $("rank-top");
+      if(g) g.innerHTML = gmv2RankGradeOptions(gmv2RankStudent.grade);
+      if(c) c.innerHTML = gmv2RankClassOptions(gmv2RankStudent.grade, gmv2RankStudent.cls);
+      if(k) k.innerHTML = gmv2RankKindOptions(gmv2RankStudent.kind);
+      if(t){
+        var topHtml = "";
+        [10, 20, 50].forEach(function(n){
+          topHtml += '<option value="' + n + '"' + (gmv2RankStudent.top === n ? " selected" : "") + '>Top ' + n + '</option>';
+        });
+        t.innerHTML = topHtml;
+      }
+      var f = gmv2RankFilterOf(gmv2RankStudent);
+      var arr = gmv2RankList(f);
+      var box = $("rank-list");
+      if(box){
+        box.innerHTML = '<p style="font-weight:700;margin:6px 0 2px">🏆 ' + escHtml(gmv2RankScopeText(f)) + ' — <span style="color:var(--ink-soft)">có ' + arr.length + ' bạn trên máy này</span></p>' +
+          gmv2RankRowsHTML(arr, gmv2RankStudent.top, gmv2Player());
+      }
+    }
+    function gmv2OpenRank(){ gmv2RenderRankStudent(); show("rank"); }
+    /* ----- Khu thầy: bảng xếp hạng thi đua + sao chép / xuất top ----- */
+    var gmv2RankTeacher = { grade:"", cls:"", kind:"all", top:20 };
+    function gmv2RankTopText(f, arr, top){
+      var show = arr.slice(0, top);
+      var d = new Date();
+      var dt = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear();
+      var lines = ["🏆 BẢNG XẾP HẠNG THI ĐUA — " + gmv2RankScopeText(f),
+        "Game Math · THCS Hồ Văn Long · Tổng hợp từ dữ liệu trên máy thầy · Ngày " + dt];
+      show.forEach(function(r, i){
+        lines.push((i + 1) + ". " + r.name + " (" + r.cls + ") — " + fmtPts(gmv2ScoreNum(r)) + "/10, đúng " + r.correct + "/" + r.total + " câu — " + (r.label || ""));
+      });
+      if(!show.length) lines.push("(Chưa có kết quả nào trong phạm vi này trên máy này.)");
+      return lines.join("\n");
+    }
+    function gmv2RankCopyTop(){
+      var f = gmv2RankFilterOf(gmv2RankTeacher);
+      var txt = gmv2RankTopText(f, gmv2RankList(f), gmv2RankTeacher.top);
+      var msg = $("rank-teacher-msg");
+      function done(ok){ if(msg) msg.textContent = ok ? "✅ Đã sao chép danh sách top — thầy dán lên bảng lớp/Zalo nhé!" : "⚠️ Không sao chép được — thầy bôi đen bảng rồi sao chép tay nhé."; }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ gmv2CopyFallback(txt); done(true); }); }
+      else { gmv2CopyFallback(txt); done(true); }
+    }
+    function gmv2RankExportCsv(){
+      var f = gmv2RankFilterOf(gmv2RankTeacher);
+      var arr = gmv2RankList(f).slice(0, gmv2RankTeacher.top);
+      var m = $("rank-teacher-msg");
+      if(!arr.length){ if(m) m.textContent = "Chưa có kết quả nào trong phạm vi này để xuất."; return; }
+      var head = ["Hạng","Họ tên","Lớp","Khối","Bài","Điểm /10","Câu đúng","Tổng câu","Ngày giờ"];
+      var lines = [head.map(gmv2CsvCell).join(",")];
+      arr.forEach(function(r, i){
+        var d = new Date(r.ts);
+        var dt = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear() + " " + ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
+        lines.push([i+1, r.name, r.cls, r.grade, r.label || "", fmtPts(gmv2ScoreNum(r)), r.correct, r.total, dt].map(gmv2CsvCell).join(","));
+      });
+      var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "bang-xep-hang-game-math.csv";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      if(m) m.textContent = "✅ Đã xuất file bang-xep-hang-game-math.csv (" + arr.length + " em).";
+    }
+    function gmv2RenderTeacherRank(){
+      var box = $("teacher-rank"); if(!box) return;
+      if(!gmv2Load().length){ box.innerHTML = ""; return; }
+      if(gmv2RankTeacher.cls){
+        var okCls = false;
+        gmv2RankClasses(gmv2RankTeacher.grade).forEach(function(c){ if(gmv2NormCls(c) === gmv2NormCls(gmv2RankTeacher.cls)) okCls = true; });
+        if(!okCls) gmv2RankTeacher.cls = "";
+      }
+      var f = gmv2RankFilterOf(gmv2RankTeacher);
+      var arr = gmv2RankList(f);
+      var show = arr.slice(0, gmv2RankTeacher.top);
+      var topOpts = "";
+      [10, 20, 50].forEach(function(n){
+        topOpts += '<option value="' + n + '"' + (gmv2RankTeacher.top === n ? " selected" : "") + '>Top ' + n + '</option>';
+      });
+      var h = '<div class="import-box" style="margin-top:14px">' +
+        '<label>🏆 Bảng xếp hạng thi đua liên lớp, liên khối</label>' +
+        '<p class="rank-note">Bảng này tổng hợp từ dữ liệu <b>trên máy thầy</b> — học sinh chơi ở máy khác chưa tự đồng bộ lên đây. Muốn gom đủ cả lớp, thầy nhờ các em bấm <b>Chia sẻ kết quả cho thầy</b> rồi gửi mã GM2, sau đó dán mã vào ô <b>Nhập kết quả học sinh gửi</b> ở trên.</p>' +
+        '<div class="rank-filters">' +
+          '<div class="rank-field"><label for="tr-grade">Khối</label><select id="tr-grade" class="rank-select">' + gmv2RankGradeOptions(gmv2RankTeacher.grade) + '</select></div>' +
+          '<div class="rank-field"><label for="tr-cls">Lớp</label><select id="tr-cls" class="rank-select">' + gmv2RankClassOptions(gmv2RankTeacher.grade, gmv2RankTeacher.cls) + '</select></div>' +
+          '<div class="rank-field"><label for="tr-kind">Bài</label><select id="tr-kind" class="rank-select">' + gmv2RankKindOptions(gmv2RankTeacher.kind) + '</select></div>' +
+          '<div class="rank-field"><label for="tr-top">Hiển thị</label><select id="tr-top" class="rank-select">' + topOpts + '</select></div>' +
+        '</div>' +
+        '<p style="font-weight:700;margin:6px 0 2px">🏆 ' + escHtml(gmv2RankScopeText(f)) + ' — <span style="color:var(--ink-soft)">có ' + arr.length + ' em trên máy này</span></p>';
+      if(!show.length){ h += '<p class="board-empty">Chưa có kết quả nào trong phạm vi này trên máy này.</p>'; }
+      else {
+        h += '<div class="t-table-wrap"><table class="teacher-table"><tr><th>Hạng</th><th>Họ tên</th><th>Lớp</th><th>Khối</th><th>Bài</th><th>Điểm /10</th><th>Câu đúng</th></tr>' +
+          show.map(function(r, i){
+            return "<tr><td><b>" + (i + 1) + "</b></td><td>" + escHtml(r.name) + "</td><td>" + escHtml(r.cls) + "</td><td>" + escHtml(r.grade) + "</td><td>" + escHtml(r.label || "") + "</td><td><b>" + escHtml(fmtPts(gmv2ScoreNum(r))) + "</b></td><td>" + r.correct + "/" + r.total + "</td></tr>";
+          }).join("") + "</table></div>";
+      }
+      h += '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">' +
+        '<button class="btn-check" id="btn-rank-copy" type="button">📋 Sao chép danh sách top</button>' +
+        '<button class="btn-ghost" id="btn-rank-csv" type="button">⬇️ Xuất top ra CSV</button>' +
+        '<span id="rank-teacher-msg" style="font-weight:700;align-self:center"></span></div></div>';
+      box.innerHTML = h;
+      var g = $("tr-grade"); if(g) g.addEventListener("change", function(){ gmv2RankTeacher.grade = g.value; gmv2RankTeacher.cls = ""; gmv2RenderTeacherRank(); });
+      var c = $("tr-cls"); if(c) c.addEventListener("change", function(){ gmv2RankTeacher.cls = c.value; gmv2RenderTeacherRank(); });
+      var k = $("tr-kind"); if(k) k.addEventListener("change", function(){ gmv2RankTeacher.kind = k.value; gmv2RenderTeacherRank(); });
+      var t = $("tr-top"); if(t) t.addEventListener("change", function(){ gmv2RankTeacher.top = parseInt(t.value, 10) || 20; gmv2RenderTeacherRank(); });
+      var bc = $("btn-rank-copy"); if(bc) bc.addEventListener("click", function(){ sndClick(); gmv2RankCopyTop(); });
+      var be = $("btn-rank-csv"); if(be) be.addEventListener("click", function(){ sndClick(); gmv2RankExportCsv(); });
     }
     function gmv2TypeLabel(t){ return t === "mc" ? "Trắc nghiệm" : (t === "tf" ? "Đúng/Sai" : "Trả lời ngắn"); }
     function fmtDur(s){
@@ -3703,6 +4045,7 @@
       var rec = {
         ts: Date.now(), name: p.name || "Chưa ghi tên", cls: p.cls || "Chưa ghi lớp", school: p.school,
         grade: curCls, mode: gameMode, week: gameMode === "week" ? curWeek : null,
+        period: gameMode === "exam" ? curPeriod : null, /* để bảng xếp hạng lọc được GK1/CK1/GK2/CK2; lượt cũ không có trường này thì lọc theo tên trong label */
         label: (curBank && curBank.short) || "", score: Math.round(grade*100)/100,
         correct: correctCount, total: order.length, bonus: bonusScore, streak: bestStreak,
         mc: bd.mc, tf: bd.tf, short: bd.short,
@@ -3825,6 +4168,7 @@
       h += gmv2WrongSection(arr);
       box.innerHTML = h;
       gmv2AdminRender(); /* KHỐI 7 */
+      gmv2RenderTeacherRank(); /* BẢNG XẾP HẠNG THI ĐUA phía thầy (07/12/2026) */
     }
     function gmv2OpenTeacher(){ gmv2RenderTeacher(); gmv2RenderRosterSummary(); show("teacher"); }
     (function gmv2Init(){
@@ -5056,6 +5400,12 @@
     });
     $("btn-mine").addEventListener("click", function(){ ac(); sndClick(); gmv2RenderMine(); show("mine"); });
     $("btn-mine-back").addEventListener("click", function(){ sndClick(); show("start"); gmv2RenderClassRaceStart(); });
+    $("btn-rank").addEventListener("click", function(){ ac(); sndClick(); gmv2OpenRank(); });
+    $("btn-rank-back").addEventListener("click", function(){ sndClick(); show("start"); gmv2RenderClassRaceStart(); });
+    $("rank-grade").addEventListener("change", function(){ gmv2RankStudent.grade = this.value; gmv2RankStudent.cls = ""; gmv2RenderRankStudent(); });
+    $("rank-cls").addEventListener("change", function(){ gmv2RankStudent.cls = this.value; gmv2RenderRankStudent(); });
+    $("rank-kind").addEventListener("change", function(){ gmv2RankStudent.kind = this.value; gmv2RenderRankStudent(); });
+    $("rank-top").addEventListener("change", function(){ gmv2RankStudent.top = parseInt(this.value, 10) || 20; gmv2RenderRankStudent(); });
     $("btn-board").addEventListener("click", function(){
       ac(); sndClick();
       var eb = $("end-board");
