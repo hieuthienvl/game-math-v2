@@ -165,6 +165,24 @@
       }
       .btn-ghost:active{transform:translateY(3px)}
 
+      /* ---------- MÀN CHÀO MỪNG (12/2026) — hiện trước tiên, bấm Vào chơi mới tới trang chủ ---------- */
+      .btn-enter{font-size:1.65rem;padding:18px 56px;margin-top:4px}
+      /* ---------- TRANG CHỦ: nhóm nút gọn (12/2026) + bảng xếp hạng ẩn sau nút bấm ---------- */
+      .home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+      .home-actions .btn-ghost{margin:0;width:100%;justify-content:center;font-size:1.05rem;padding:12px 12px}
+      .home-actions .btn-tv{grid-column:1/-1}
+      .rank-panel{margin-top:14px;text-align:left;background:var(--bg-soft);border:3px solid var(--line);border-radius:22px;padding:16px 16px 18px;box-shadow:var(--shadow)}
+      .rank-panel h3{font-size:1.2rem}
+      /* SỬA LỖI NHẸ L1 (08/12/2026): bảng "Thi đua giữa các lớp" bị cắt cột "Cao nhất" trên iPhone 390px
+         (bảng rộng 309px trong khi khung panel chỉ 284px, phải vuốt ngang 25px). Trên màn hẹp: thu padding
+         panel + thu font/padding ô của bảng trong panel để cả 6 cột vừa khít, không còn cuộn ngang.
+         Chỉ CSS hiển thị — không đổi dữ liệu, cột hay luật xếp hạng. Desktop/iPad giữ nguyên. */
+      @media (max-width:600px){
+        .rank-panel{padding:12px 8px 14px}
+        .rank-panel .teacher-table{font-size:.85rem;margin:10px 0}
+        .rank-panel .teacher-table th,.rank-panel .teacher-table td{padding:6px 4px}
+      }
+
       /* ---------- CLASS PICKER ---------- */
       .class-picker{
         max-width:440px;margin:0 auto 20px;text-align:left;
@@ -705,6 +723,22 @@
       .save-btn:active{transform:translateY(4px);box-shadow:inset 2px 2px 4px rgba(255,255,255,.45),0 2px 0 #256B29,0 5px 8px rgba(46,125,50,.3)}
       #player-saved-note{display:block;text-align:center;font-size:13.5px;font-weight:800;color:var(--green-dark);margin-top:11px}
       #player-saved-note:empty{display:none}
+      /* Khung "Thông tin của em" thu gọn/mở rộng (12/2026): mặc định thu gọn chỉ hiện
+         nút tóm tắt; bấm nút thì mở form đầy đủ, bấm lại thì thu. Mở/thu mượt bằng
+         grid-template-rows (không dùng max-height vì chiều cao form thay đổi theo
+         danh sách gợi ý tên/lớp). Khi thu, nội dung ẩn hẳn (visibility) để không
+         tab/focus lọt vào ô bên trong. */
+      .player-toggle{width:100%;display:flex;align-items:center;gap:8px;border:2px solid #fff;border-radius:999px;padding:11px 14px;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink);background:#FFF9EC;box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),inset -3px -3px 6px rgba(146,110,46,.08),0 4px 0 #E8DCC3,0 7px 12px rgba(146,110,46,.14);transition:transform .1s ease,box-shadow .1s ease}
+      .player-toggle:active{transform:translateY(3px);box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),0 1px 0 #E8DCC3,0 3px 6px rgba(146,110,46,.12)}
+      .player-toggle .pt-main{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:62%}
+      .player-toggle .pt-sub{font-size:12px;color:var(--ink-soft);font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .player-toggle .pt-chev{font-size:15px;font-weight:900;color:var(--ink-soft);flex:none;transition:transform .3s ease}
+      #player-form-card:not(.collapsed) .player-toggle .pt-chev{transform:rotate(180deg)}
+      .player-form-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s ease}
+      .player-form-inner{overflow:hidden;min-height:0;opacity:1;transition:opacity .25s ease,visibility 0s}
+      #player-form-card.collapsed .player-form-body{grid-template-rows:0fr}
+      #player-form-card.collapsed .player-form-inner{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .32s}
+      #player-form-card .player-form-inner h2{margin-top:14px}
       .footer{text-align:center;font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:18px;line-height:1.6}
       /* --- modal hướng dẫn --- */
       .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
@@ -814,8 +848,26 @@
     <canvas id="confetti"></canvas>
 
     <main class="wrap">
+      <!-- MÀN CHÀO MỪNG (12/2026): hiện trước tiên khi mở game -->
+      <section id="screen-welcome">
+        <div class="start-card">
+          <div class="hero">
+            <div class="owl-wrap"><img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" /></div>
+            <p class="mascot-hint">👆 Chạm vào cú nè — mỗi lần chạm là một trò mới!</p>
+            <h1>Game Math<br><span class="hl">Toán 6–9 · THCS Hồ Văn Long</span></h1>
+            <p class="greet">Ôn theo tuần, ôn thi 4 kỳ — chơi vui, nhớ lâu, điểm cao mỗi tuần! 🧮✨</p>
+          </div>
+          <div class="pills">
+            <span class="pill">📅 Ôn theo tuần</span>
+            <span class="pill">📝 Ôn thi 4 kỳ</span>
+            <span class="pill">🏆 Thi đua liên lớp</span>
+          </div>
+          <div style="margin-top:22px"><button class="btn-big btn-enter" id="btn-enter" type="button">▶️ Vào chơi</button></div>
+          <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Chơi trên máy này — kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
+        </div>
+      </section>
       <!-- START -->
-      <section id="screen-start">
+      <section id="screen-start" class="hidden">
         <div class="start-card">
           <header class="topbar">
             <div class="brand">
@@ -855,7 +907,13 @@
             <span class="pill">🎯 Tổng thang điểm <b>10</b></span>
             <span class="pill">🏆 Có điểm &amp; <b>sao</b></span>
           </div>
-          <section class="form-card hidden" id="player-form-card">
+          <section class="form-card hidden collapsed" id="player-form-card">
+            <button class="player-toggle" id="btn-player-toggle" type="button" aria-expanded="false" aria-controls="player-form-body">
+              <span class="pt-main" id="player-toggle-label">👤 Thông tin của em</span>
+              <span class="pt-sub" id="player-toggle-sub">ghi tên + lớp để thầy tổng kết kết quả</span>
+              <span class="pt-chev">▾</span>
+            </button>
+            <div class="player-form-body" id="player-form-body"><div class="player-form-inner">
             <h2>👤 Thông tin của em</h2>
             <p class="sub">Ghi tên + lớp để thầy tổng kết kết quả làm bài. Kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
             <div class="field">
@@ -881,12 +939,30 @@
             </div>
             <button class="save-btn" id="btn-save-player" type="button">💾 Lưu tên</button>
             <span id="player-saved-note"></span>
+            </div></div>
           </section>
           <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Bấm nút <b>?</b> góc trên để xem hướng dẫn chơi 📖</p>
-          <div><button class="btn-ghost" id="btn-mine" type="button" style="margin:16px 6px 0 0">📊 Kết quả của em</button><button class="btn-ghost" id="btn-tv-start" type="button" style="margin:16px 0 0">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button></div>
-          <div><button class="btn-ghost" id="btn-teacher" type="button" style="margin:10px 0 0">👨‍🏫 Bảng tổng kết (dành cho thầy)</button></div>
-          <div><button class="btn-ghost" id="btn-rank" type="button" style="margin:10px 0 0">🏆 Bảng xếp hạng thi đua</button></div>
-          <div id="class-race-start" style="margin-top:18px"></div>
+          <div class="home-actions">
+            <button class="btn-ghost" id="btn-mine" type="button">📊 Kết quả của em</button>
+            <button class="btn-ghost" id="btn-rank" type="button" aria-expanded="false" aria-controls="rank-panel">🏆 Bảng xếp hạng thi đua ▾</button>
+            <button class="btn-ghost" id="btn-teacher" type="button">👨‍🏫 Bảng tổng kết (dành cho thầy)</button>
+            <button class="btn-ghost btn-tv" id="btn-tv-start" type="button">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button>
+          </div>
+          <!-- BẢNG XẾP HẠNG (12/2026): mặc định ẩn, bấm nút "Bảng xếp hạng thi đua" mới hiện (bấm lại thu gọn).
+               Gồm bảng thi đua giữa các lớp + bảng xếp hạng học sinh (bộ lọc Khối/Lớp/Bài/Hiển thị giữ nguyên,
+               dùng đúng hàm tính điểm/lọc cũ gmv2RenderRankStudent / gmv2RenderClassRaceStart). -->
+          <div id="rank-panel" class="rank-panel hidden" aria-live="polite">
+            <div id="class-race-start"></div>
+            <h3 style="margin:16px 0 4px">🏆 Bảng xếp hạng học sinh</h3>
+            <p class="rank-note">Bảng này chỉ tính kết quả đã lưu <b>trên máy này</b> — bạn nào chơi ở máy khác thì chưa có tên ở đây. Muốn lên bảng toàn trường thì chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối rồi gửi mã cho thầy nhé!</p>
+            <div class="rank-filters">
+              <div class="rank-field"><label for="rank-grade">Khối</label><select id="rank-grade" class="rank-select"></select></div>
+              <div class="rank-field"><label for="rank-cls">Lớp</label><select id="rank-cls" class="rank-select"></select></div>
+              <div class="rank-field"><label for="rank-kind">Bài</label><select id="rank-kind" class="rank-select"></select></div>
+              <div class="rank-field"><label for="rank-top">Hiển thị</label><select id="rank-top" class="rank-select"></select></div>
+            </div>
+            <div id="rank-list"></div>
+          </div>
         </div>
       </section>
 
@@ -1045,21 +1121,16 @@
           <div id="mine-list"></div>
         </div>
       </section>
-      <!-- BẢNG XẾP HẠNG THI ĐUA LIÊN LỚP, LIÊN KHỐI (màn HS, 07/12/2026) -->
+      <!-- BẢNG XẾP HẠNG THI ĐUA LIÊN LỚP, LIÊN KHỐI (màn HS, 07/12/2026)
+           12/2026: bảng đã chuyển vào trang chủ (rank-panel, ẩn sau nút bấm) — màn riêng này
+           chỉ giữ lại vỏ để không vỡ các hàm show()/listener cũ, không còn đường nào vào đây nữa. -->
       <section id="screen-rank" class="hidden">
         <div class="start-card" style="text-align:left">
           <div class="week-head">
             <button class="btn-back" id="btn-rank-back" type="button">⬅️ Trang chủ</button>
             <h2>🏆 Bảng xếp hạng thi đua</h2>
           </div>
-          <p class="rank-note">Bảng này chỉ tính kết quả đã lưu <b>trên máy này</b> — bạn nào chơi ở máy khác thì chưa có tên ở đây. Muốn lên bảng toàn trường thì chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối rồi gửi mã cho thầy nhé!</p>
-          <div class="rank-filters">
-            <div class="rank-field"><label for="rank-grade">Khối</label><select id="rank-grade" class="rank-select"></select></div>
-            <div class="rank-field"><label for="rank-cls">Lớp</label><select id="rank-cls" class="rank-select"></select></div>
-            <div class="rank-field"><label for="rank-kind">Bài</label><select id="rank-kind" class="rank-select"></select></div>
-            <div class="rank-field"><label for="rank-top">Hiển thị</label><select id="rank-top" class="rank-select"></select></div>
-          </div>
-          <div id="rank-list"></div>
+          <p class="rank-note">Bảng xếp hạng giờ nằm ngay ở trang chủ — bấm nút “🏆 Bảng xếp hạng thi đua” để xem nhé!</p>
         </div>
       </section>
       <!-- TEACHER SUMMARY (V2) -->
@@ -1839,7 +1910,7 @@
         opts:["$90^\\circ$","$180^\\circ$","$360^\\circ$","$45^\\circ$"], correct:1,
         explain:"Hai góc kề bù vừa kề nhau vừa bù nhau nên tổng số đo bằng $180^\\circ$." },
       { q:"Mặt bên của hình lăng trụ đứng tam giác là hình gì?", lvl:1,
-        opts:["Hình tam giác","Hình chữ nhật","Hình vuông","Hình bình hành"], correct:1,
+        opts:["Hình tam giác","Hình chữ nhật","Hình vuông","Hình bình hành"], correct:1, fig:"assets/fig-ck1-7a-q4.png",
         explain:"Các mặt bên của hình lăng trụ đứng đều là hình chữ nhật." },
       { q:"Kết quả của phép tính $\\frac{3}{7}\\cdot\\left(-\\frac{1}{9}\\right)+\\frac{3}{7}\\cdot\\left(-\\frac{2}{3}\\right)$ bằng:", lvl:2,
         opts:["$-\\frac{1}{3}$","$\\frac{1}{3}$","$-\\frac{7}{9}$","$-\\frac{1}{7}$"], correct:0,
@@ -1898,7 +1969,7 @@
         opts:["$\\frac{2}{5}$","$\\frac{4}{5}$","$\\frac{7}{9}$","$\\frac{2}{9}$"], correct:0,
         explain:"$\\frac{2}{5}\\cdot\\left(\\frac{7}{9}+\\frac{2}{9}\\right)=\\frac{2}{5}\\cdot 1=\\frac{2}{5}$." },
       { q:"Cho $a\\parallel b$, đường thẳng $c$ cắt $a$ tại $A$ và cắt $b$ tại $B$. Biết $\\widehat{A_1}=50^\\circ$. Số đo góc $\\widehat{B_1}$ ở vị trí đồng vị với $\\widehat{A_1}$ là:", lvl:3,
-        opts:["$50^\\circ$","$130^\\circ$","$40^\\circ$","$90^\\circ$"], correct:0,
+        opts:["$50^\\circ$","$130^\\circ$","$40^\\circ$","$90^\\circ$"], correct:0, fig:"assets/fig-ck1-7b-q11.png",
         explain:"Hai góc đồng vị của hai đường thẳng song song thì bằng nhau." },
       { q:"Một cửa hàng nhập $50$ chiếc áo giá $200\\,000$ đồng/chiếc. Cửa hàng bán $30$ chiếc với lãi $20\\%$, $20$ chiếc còn lại giảm $10\\%$ so với giá đã bán. Hỏi cửa hàng lãi hay lỗ bao nhiêu?", lvl:3, wide:true,
         opts:["Lãi $1\\,520\\,000$ đồng","Lỗ $1\\,520\\,000$ đồng","Lãi $1\\,200\\,000$ đồng","Hòa vốn"], correct:0,
@@ -1971,7 +2042,7 @@
         opts:["$\\{0;1\\}$","$\\{0\\}$","$\\{1\\}$","$\\{0;-1\\}$"], correct:0,
         explain:"$x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2=0$ nên $x=0$ hoặc $x=1$." },
       { q:"Cho hình thang $ABCD$ ($AB\\parallel CD$), $O$ là giao điểm của $AC$ và $BD$. Khẳng định nào sau đây là đúng?", lvl:3,
-        opts:["$\\frac{OA}{OC}=\\frac{OB}{OD}$","$\\frac{OA}{OB}=\\frac{OC}{OD}$","$OA=OC$","$OB=OD$"], correct:0,
+        opts:["$\\frac{OA}{OC}=\\frac{OB}{OD}$","$\\frac{OA}{OB}=\\frac{OC}{OD}$","$OA=OC$","$OB=OD$"], correct:0, fig:"assets/fig-ck1-8b-q10.png",
         explain:"Vì $AB\\parallel CD$ nên theo định lí Thalès trong tam giác: $\\frac{OA}{OC}=\\frac{OB}{OD}$." },
       { q:"Giá trị nhỏ nhất của biểu thức $x^2+4x+5$ là:", lvl:3,
         opts:["$1$","$0$","$5$","$-1$"], correct:0,
@@ -2546,7 +2617,7 @@
       { t:"short", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 13", q:"Đường tròn $(O; 8\\,\\text{cm})$, đường thẳng cách $O$ một khoảng $8$ cm thì đường thẳng và đường tròn có mấy điểm chung?",
         accept:["1"], label:"1", explain:"$d = 8$ cm $= R$ nên đường thẳng tiếp xúc với đường tròn: $1$ điểm chung." },
       { t:"short", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 14", q:"Cho $\\triangle ABC$ vuông tại $A$, $AB = 3$ cm, $AC = 4$ cm. Đường thẳng $BC$ cắt đường tròn $(A; 3\\,\\text{cm})$ tại mấy điểm?",
-        accept:["2"], label:"2", explain:"Khoảng cách từ $A$ đến $BC$ là $\\frac{3 \\times 4}{5} = 2{,}4$ cm $< 3$ cm nên $BC$ cắt đường tròn tại hai điểm." }
+        fig:"assets/fig-t9-q16-circle.png", accept:["2"], label:"2", explain:"Khoảng cách từ $A$ đến $BC$ là $\\frac{3 \\times 4}{5} = 2{,}4$ cm $< 3$ cm nên $BC$ cắt đường tròn tại hai điểm." }
     ];
     /* ====== KHUNG KHỐI 6 — CHỜ TỜ BỒI DƯỠNG (07/12/2026, CHƯA CÓ CÂU HỎI, KHÔNG TỰ BỊA) ======
        Khối 6 hiện chỉ có tuần 13 (WEEK13_6: 16 câu, cả 2 buổi đều "Số nguyên" — CHƯA được
@@ -2914,7 +2985,7 @@
     var timerId = null, timeLeft = 75, curTime = 75, answered = false, results = [];
 
     var $ = function(id){ return document.getElementById(id); };
-    var screens = { start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam"), rank: $("screen-rank") };
+    var screens = { welcome: $("screen-welcome"), start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam"), rank: $("screen-rank") };
     function show(name){
       Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k !== name); });
       window.scrollTo({top:0});
@@ -3194,7 +3265,8 @@
     function gmv2SelectGradeChip(g){
       selectedGrade = g; curCls = g;
       document.querySelectorAll("#gradeChips .chip").forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-grade") === g); });
-      var fc = $("player-form-card"); if(fc) fc.classList.remove("hidden");
+      var fc = $("player-form-card"); if(fc){ fc.classList.remove("hidden"); fc.classList.add("collapsed"); }
+      gmv2RefreshPlayerToggle();
       var mh = $("mode-hint"); if(mh) mh.textContent = "";
       gmv2RenderNamePicker();
       gmv2RenderClassPicker();
@@ -3747,6 +3819,35 @@
       }
       return { name:name, cls:cls, school:school || GMV2_SCHOOL_DEFAULT };
     }
+    /* ----- Thu gọn/mở rộng khung "Thông tin của em" (12/2026) -----
+       Mặc định THU GỌN: chỉ hiện nút tóm tắt. Chưa lưu → "👤 Thông tin của em" +
+       gợi ý ghi tên; đã lưu → "👤 Tên · Lớp". Bấm nút thì mở form đầy đủ, bấm
+       lại thì thu. Chỉ đổi cách hiển thị, không đổi logic lưu/gợi ý tên/mã. */
+    function gmv2PlayerSummary(){
+      var p = null;
+      try{ p = JSON.parse(localStorage.getItem(GMV2_PLAYER) || "{}"); }catch(e){}
+      var name = ($("player-name") && $("player-name").value || "").trim() || (p && p.name) || "";
+      var cls = ($("player-class") && $("player-class").value || "").trim() || (p && p.cls) || "";
+      return { name:name, cls:cls };
+    }
+    function gmv2RefreshPlayerToggle(){
+      var fc = $("player-form-card"), t = $("player-toggle-label"), s = $("player-toggle-sub"), b = $("btn-player-toggle");
+      if(!fc || !t) return;
+      var sum = gmv2PlayerSummary();
+      if(sum.name){
+        t.textContent = "👤 " + sum.name + (sum.cls ? " · " + sum.cls : "");
+        if(s) s.textContent = "đã lưu — bấm để xem / đổi";
+      } else {
+        t.textContent = "👤 Thông tin của em";
+        if(s) s.textContent = "ghi tên + lớp để thầy tổng kết kết quả";
+      }
+      if(b) b.setAttribute("aria-expanded", fc.classList.contains("collapsed") ? "false" : "true");
+    }
+    function gmv2SetPlayerCollapsed(collapsed){
+      var fc = $("player-form-card"); if(!fc) return;
+      fc.classList.toggle("collapsed", !!collapsed);
+      gmv2RefreshPlayerToggle();
+    }
 
 
     function gmv2WeakTopics(){
@@ -3984,7 +4085,17 @@
           gmv2RankRowsHTML(arr, gmv2RankStudent.top, gmv2Player());
       }
     }
-    function gmv2OpenRank(){ gmv2RenderRankStudent(); show("rank"); }
+    /* ----- BẢNG XẾP HẠNG TRÊN TRANG CHỦ (12/2026): ẩn sau nút bấm, bấm lại thu gọn -----
+       Bảng thi đua lớp + bảng học sinh (bộ lọc giữ nguyên) chỉ render khi mở panel. */
+    function gmv2ToggleRankPanel(){
+      var panel = $("rank-panel"); if(!panel) return;
+      var open = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      var b = $("btn-rank");
+      if(b){ b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "🏆 Bảng xếp hạng thi đua ▴" : "🏆 Bảng xếp hạng thi đua ▾"; }
+      if(open){ gmv2RenderClassRaceStart(); gmv2RenderRankStudent(); panel.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
+    }
+    function gmv2OpenRank(){ gmv2ToggleRankPanel(); }
     /* ----- Khu thầy: bảng xếp hạng thi đua + sao chép / xuất top ----- */
     var gmv2RankTeacher = { grade:"", cls:"", kind:"all", top:20 };
     function gmv2RankTopText(f, arr, top){
@@ -4254,11 +4365,12 @@
           if(p.cls){ var g = gmv2GradeOfCls(p.cls);
             if(g){ selectedGrade = g; curCls = g;
               document.querySelectorAll("#gradeChips .chip").forEach(function(c){ c.classList.toggle("active", c.getAttribute("data-grade") === g); });
-              var fc = $("player-form-card"); if(fc) fc.classList.remove("hidden");
+              var fc = $("player-form-card"); if(fc){ fc.classList.remove("hidden"); fc.classList.add("collapsed"); }
             }
           }
         }
       }catch(e){}
+      gmv2RefreshPlayerToggle();
       gmv2RenderClassRaceStart();
     })();
 
@@ -4380,6 +4492,7 @@
           if(note) note.textContent = "✅ Đã chọn: " + nm + " · Lớp " + cls;
           var sn = $("player-saved-note");
           if(sn) sn.textContent = "✅ Đã chọn: " + nm + " (" + cls + ")";
+          gmv2RefreshPlayerToggle();
           sndClick();
         });
       }
@@ -4447,6 +4560,7 @@
       if(note) note.textContent = "✅ Đã nhận ra: " + entry.name + " (" + entry.cls + ") — mã đã tự xóa khỏi ô này.";
       var sn = $("player-saved-note");
       if(sn) sn.textContent = "✅ Đã chọn: " + entry.name + " (" + entry.cls + ")";
+      gmv2RefreshPlayerToggle();
     }
 
     /* ---------- Tìm kiếm học sinh (mặt thầy — bảng tổng kết) ----------
@@ -5507,9 +5621,18 @@
       var n = $("player-saved-note");
       if(!p.name){ if(n) n.textContent = "⚠️ Em nhập họ tên rồi bấm Lưu tên nghen!"; $("player-name").focus(); return; }
       if(n) n.textContent = "✅ Đã lưu tên: " + p.name + (p.cls ? " (" + p.cls + ")" : "");
+      gmv2SetPlayerCollapsed(true); /* lưu xong tự thu gọn, nút hiện tóm tắt mới lưu */
+    });
+    /* Nút thu gọn/mở rộng khung "Thông tin của em" (12/2026) */
+    $("btn-player-toggle").addEventListener("click", function(){
+      ac(); sndClick();
+      var fc = $("player-form-card"); if(!fc) return;
+      gmv2SetPlayerCollapsed(!fc.classList.contains("collapsed"));
     });
     $("btn-mine").addEventListener("click", function(){ ac(); sndClick(); gmv2RenderMine(); show("mine"); });
     $("btn-mine-back").addEventListener("click", function(){ sndClick(); show("start"); gmv2RenderClassRaceStart(); });
+    /* Màn chào mừng (12/2026): bấm Vào chơi thì tới trang chủ như trước nay. */
+    $("btn-enter").addEventListener("click", function(){ ac(); sndClick(); show("start"); });
     $("btn-rank").addEventListener("click", function(){ ac(); sndClick(); gmv2OpenRank(); });
     $("btn-rank-back").addEventListener("click", function(){ sndClick(); show("start"); gmv2RenderClassRaceStart(); });
     $("rank-grade").addEventListener("change", function(){ gmv2RankStudent.grade = this.value; gmv2RankStudent.cls = ""; gmv2RenderRankStudent(); });
