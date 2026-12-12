@@ -482,6 +482,7 @@
       .feedback{
         margin-top:16px;border-radius:16px;padding:14px 16px;font-size:1.05rem;line-height:1.55;
         border:2.5px dashed var(--line);background:var(--bg-soft);animation:slidein .3s ease;
+        scroll-margin-top:14px; /* khi tự cuộn tới giải thích, chừa một khoảng thở ở mép trên */
       }
       .feedback .katex{font-size:1.12em}
       .feedback b{font-family:"Baloo 2",sans-serif}
@@ -570,6 +571,7 @@
       .explain-box{
         background:#FFF7D6;border:2.5px solid #F2C94C;border-radius:14px;
         padding:12px 14px;margin-top:10px;font-size:1.13rem;line-height:1.55;
+        max-width:100%;overflow-x:auto;overflow-wrap:break-word; /* công thức dài không đẩy tràn ngang trang */
       }
       .explain-box .explain-label{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.06rem;color:#8a5a00;margin-bottom:4px}
       .explain-box-sm{font-size:1rem;margin-top:8px}
@@ -1916,9 +1918,9 @@
       {"q": "Khẳng định nào sau đây đúng với mọi hình thoi?", "lvl": 1, "opts": ["Hai trục đối xứng", "Bốn trục đối xứng", "Một trục đối xứng", "Không có trục đối xứng"], "correct": 0, "explain": "Mọi hình thoi có hai trục đối xứng là hai đường chéo của nó.", "fig": "assets/fig-ck1-t6-d1-c7.png"},
       {"q": "Cho hình bình hành $ABCD$ có cạnh $DC=8\\,cm$ và chiều cao tương ứng $AH=5\\,cm$ (như hình vẽ). Diện tích hình bình hành $ABCD$ là:", "lvl": 2, "opts": ["$40\\,cm^2$", "$20\\,cm^2$", "$26\\,cm^2$", "$13\\,cm^2$"], "correct": 0, "explain": "$S_{ABCD}=DC\\cdot AH=8\\cdot5=40\\,cm^2$.", "fig": "assets/fig-ck1-t6-d1-c8.png"},
       {"q": "Trong các số sau đây, số nào là số tự nhiên?", "lvl": 1, "opts": ["$-15$", "$20202$", "$2,5$", "$-10$"], "correct": 1, "explain": "20202 là số tự nhiên; $-15$ và $-10$ là số nguyên âm, $2,5$ không phải số tự nhiên."},
-      {"q": "Số nào sau đây là số đối của $-6$?", "lvl": 1, "opts": ["$+(-6)$", "$\\dfrac{1}{6}$", "$-\\dfrac{1}{6}$", "$-(-6)$"], "correct": 3, "explain": "Số đối của $-6$ là $6=-(-6)$."},
+      {"q": "Số nào sau đây là số đối của $-6$?", "lvl": 1, "opts": ["$+(-6)$", "$\\dfrac{1}{6}$", "$-\\dfrac{1}{6}$", "$-(-6)$"], "correct": 3, "explain": "Hai số đối nhau có tổng bằng $0$. Số đối của $-6$ là $6$, mà $6=-(-6)$ nên đáp án đúng là $-(-6)$."},
       {"q": "Thực hiện phép tính $2025^{2026}:2025^{2025}+25-5\\cdot10$ ta được:", "lvl": 2, "opts": ["2000", "2225", "2050", "2500"], "correct": 0, "explain": "$2025^{2026}:2025^{2025}=2025$; $2025+25-50=2000$."},
-      {"q": "Tìm $x$ biết $5\\cdot4+x=25$.", "lvl": 2, "opts": ["$x=1$", "$x=5$", "$x=0$", "$x=20$"], "correct": 1, "explain": "$20+x=25$ nên $x=25-20=5$."},
+      {"q": "Tìm $x$ biết $5\\cdot4+x=25$.", "lvl": 2, "opts": ["$x=1$", "$x=5$", "$x=0$", "$x=20$"], "correct": 1, "explain": "Thực hiện phép nhân trước: $5\\cdot4=20$, ta được $20+x=25$. Chuyển $20$ sang vế phải và đổi dấu: $x=25-20=5$."},
       {"q": "Tập hợp các ước dương của 39 là:", "lvl": 1, "opts": ["{1; 3; 13; 39}", "{3; 13; 39}", "{1; 13; 39}", "{1; 3; 39}"], "correct": 0, "explain": "$39=3\\cdot13$ nên Ư$(39)=\\{1;3;13;39\\}$."},
       {"q": "Minh mua 15 quyển vở, 8 cây bút bi, 5 cây bút chì hết tổng cộng 214 000 đồng. Giá một quyển vở là 10 000 đồng, giá một cây bút chì là 3 000 đồng. Giá một cây bút bi là:", "lvl": 3, "opts": ["8 000 đồng", "6 125 đồng", "5 000 đồng", "7 000 đồng"], "correct": 1, "explain": "Tiền vở và bút chì: $15\\cdot10000+5\\cdot3000=165000$ đồng. Tiền 8 cây bút bi: $214000-165000=49000$ đồng. Giá một cây bút bi: $49000:8=6125$ đồng.", "wide": true},
       {"q": "Sắp xếp các số nguyên $-3;5;0;-1$ theo thứ tự tăng dần ta được:", "lvl": 1, "opts": ["$-3;-1;0;5$", "$-1;-3;0;5$", "$5;0;-1;-3$", "$-3;0;-1;5$"], "correct": 0, "explain": "Trên trục số, số càng ở bên trái càng nhỏ: $-3<-1<0<5$."},
@@ -1928,12 +1930,12 @@
       {"q": "Tìm $x$, biết $15\\cdot4-x=-90+40$.", "lvl": 2, "opts": ["$x=-110$", "$x=10$", "$x=110$", "$x=50$"], "correct": 2, "explain": "$60-x=-50$ nên $x=60-(-50)=110$."},
       {"q": "Lớp 6A quyên góp 48 quyển vở, 36 cây bút bi và 60 cây thước kẻ. Cô giáo chia đều thành các phần quà như nhau. Số phần quà nhiều nhất có thể chia được là:", "lvl": 3, "opts": ["6 phần quà", "12 phần quà", "18 phần quà", "24 phần quà"], "correct": 1, "explain": "Số phần quà nhiều nhất là ƯCLN$(48,36,60)=12$.", "wide": true},
       {"q": "Chia 48 quyển vở, 36 cây bút bi và 60 cây thước kẻ thành 12 phần quà như nhau. Mỗi phần quà có:", "lvl": 2, "opts": ["4 quyển vở, 3 cây bút bi, 5 cây thước kẻ", "3 quyển vở, 4 cây bút bi, 5 cây thước kẻ", "4 quyển vở, 5 cây bút bi, 3 cây thước kẻ", "6 quyển vở, 3 cây bút bi, 5 cây thước kẻ"], "correct": 0, "explain": "$48:12=4$ quyển vở; $36:12=3$ cây bút bi; $60:12=5$ cây thước kẻ.", "wide": true},
-      {"q": "Một mảnh đất hình chữ nhật có $DC=80\\,m$, $BC=50\\,m$ (hình vẽ). Chu vi mảnh đất là:", "lvl": 2, "opts": ["$130\\,m$", "$260\\,m$", "$400\\,m$", "$4\\,000\\,m$"], "correct": 1, "explain": "Chu vi $=(80+50)\\cdot2=260\\,m$.", "fig": "assets/fig-ck1-t6-d1-c22.png"},
+      {"q": "Một mảnh đất hình chữ nhật có $DC=80\\,m$, $BC=50\\,m$ (hình vẽ). Chu vi mảnh đất là:", "lvl": 2, "opts": ["$130\\,m$", "$260\\,m$", "$400\\,m$", "$4\\,000\\,m$"], "correct": 1, "explain": "Chu vi hình chữ nhật bằng hai lần tổng chiều dài và chiều rộng: $P=2\\cdot(80+50)=2\\cdot130=260\\,m$.", "fig": "assets/fig-ck1-t6-d1-c22.png"},
       {"q": "Một mảnh đất hình chữ nhật có $DC=80\\,m$, $BC=50\\,m$ (hình vẽ). Diện tích mảnh đất là:", "lvl": 2, "opts": ["$260\\,m^2$", "$1\\,300\\,m^2$", "$4\\,000\\,m^2$", "$400\\,m^2$"], "correct": 2, "explain": "Diện tích $=80\\cdot50=4000\\,m^2$.", "fig": "assets/fig-ck1-t6-d1-c23.png"},
       {"q": "Con đường hình bình hành cắt mảnh đất hình chữ nhật (hình vẽ) có $EB=30\\,m$, chiều cao $50\\,m$. Chi phí đổ xi măng là 420 000 đồng/$m^2$. Tiền làm con đường là:", "lvl": 3, "opts": ["630 000 000 đồng", "63 000 000 đồng", "1 680 000 000 đồng", "420 000 000 đồng"], "correct": 0, "explain": "Diện tích đường $=30\\cdot50=1500\\,m^2$. Chi phí $=1500\\cdot420000=630000000$ đồng.", "fig": "assets/fig-ck1-t6-d1-c24.png", "wide": true},
     ];
     const EXAM_CK1_6_D2 = [
-      {"q": "Trong các số sau, số nào là số tự nhiên?", "lvl": 1, "opts": ["$-25$", "$\\dfrac{2}{3}$", "$2026$", "$0,8$"], "correct": 2, "explain": "2026 là số tự nhiên."},
+      {"q": "Trong các số sau, số nào là số tự nhiên?", "lvl": 1, "opts": ["$-25$", "$\\dfrac{2}{3}$", "$2026$", "$0,8$"], "correct": 2, "explain": "Số tự nhiên là các số $0;1;2;3;\\ldots$ Trong các số đã cho, $-25$ là số nguyên âm, $\\dfrac{2}{3}$ và $0{,}8$ không phải số tự nhiên, chỉ có $2026$ là số tự nhiên."},
       {"q": "Cho các phát biểu: (1) Số 2 là số nguyên tố chẵn duy nhất. (2) Số 1 là hợp số nhỏ nhất. (3) Số 0 không phải là số nguyên tố cũng không là hợp số. (4) Mọi số nguyên tố đều là số lẻ. Có bao nhiêu phát biểu đúng?", "lvl": 2, "opts": ["1 câu", "2 câu", "3 câu", "4 câu"], "correct": 1, "explain": "Phát biểu (1) và (3) đúng; (2) sai vì 1 không là hợp số; (4) sai vì 2 là số nguyên tố chẵn. Có 2 phát biểu đúng.", "wide": true},
       {"q": "Khẳng định nào dưới đây đúng?", "lvl": 1, "opts": ["Số đối của số 9 là $\\dfrac{1}{9}$", "Số đối của 15 là $-(-15)$", "Số đối của $-2026$ là $-2026$", "Số đối của $-(-18)$ là $-18$"], "correct": 3, "explain": "$-(-18)=18$, số đối của 18 là $-18$.", "wide": true},
       {"q": "Trong tập hợp các số nguyên $\\mathbb{Z}$, số nào sau đây là một ước của $-15$?", "lvl": 1, "opts": ["$-30$", "$-5$", "$0$", "$30$"], "correct": 1, "explain": "$-15:(-5)=3$ nên $-5$ là ước của $-15$."},
@@ -1943,24 +1945,24 @@
       {"q": "Giá trị của biểu thức $(-25)\\cdot17+(-25)\\cdot83$ là:", "lvl": 2, "opts": ["$-2500$", "$2500$", "$-250$", "$250$"], "correct": 0, "explain": "$(-25)\\cdot(17+83)=(-25)\\cdot100=-2500$."},
       {"q": "Thực hiện phép tính $2^3\\cdot5^2\\cdot15-2026$ ta được:", "lvl": 2, "opts": ["974", "1974", "5026", "2026"], "correct": 0, "explain": "$2^3\\cdot5^2\\cdot15=8\\cdot25\\cdot15=3000$; $3000-2026=974$."},
       {"q": "Quan sát trục số trong hình vẽ. Khẳng định nào sau đây sai?", "lvl": 2, "opts": ["Điểm M biểu diễn số $-4$", "Điểm N biểu diễn số $-2$", "Số biểu diễn bởi điểm M lớn hơn số biểu diễn bởi điểm N", "Điểm Q biểu diễn số 4"], "correct": 2, "explain": "M biểu diễn $-4$, N biểu diễn $-2$ và $-4<-2$ nên khẳng định M lớn hơn N là sai.", "fig": "assets/fig-ck1-t6-d2-c10.png", "wide": true},
-      {"q": "Nếu $x-18=-32$ thì $x$ bằng:", "lvl": 2, "opts": ["$-50$", "$14$", "$-14$", "$50$"], "correct": 2, "explain": "$x=-32+18=-14$."},
+      {"q": "Nếu $x-18=-32$ thì $x$ bằng:", "lvl": 2, "opts": ["$-50$", "$14$", "$-14$", "$50$"], "correct": 2, "explain": "Từ $x-18=-32$, chuyển $-18$ sang vế phải và đổi dấu thành $+18$: $x=-32+18=-14$."},
       {"q": "Phát biểu nào sau đây sai khi nói về các hình tứ giác đặc biệt?", "lvl": 1, "opts": ["Trong hình bình hành, hai đường chéo cắt nhau tại trung điểm của mỗi đường", "Trong hình thoi, hai đường chéo vuông góc với nhau", "Trong hình thang cân, hai đường chéo bằng nhau", "Trong hình bình hành, hai đường chéo luôn bằng nhau"], "correct": 3, "explain": "Hình bình hành nói chung có hai đường chéo không bằng nhau.", "fig": "assets/fig-ck1-t6-d2-c12.png", "wide": true},
       {"q": "Tập hợp các ước dương của 36 là:", "lvl": 1, "opts": ["{1; 2; 3; 4; 6; 9; 12; 18; 36}", "{1; 2; 3; 6; 9; 12; 18; 36}", "{2; 3; 4; 6; 9; 12; 18; 36}", "{1; 2; 3; 4; 6; 8; 9; 12; 18; 36}"], "correct": 0, "explain": "$36=2^2\\cdot3^2$ nên Ư$(36)=\\{1;2;3;4;6;9;12;18;36\\}$."},
       {"q": "Minh mua 15 quyển vở, 8 cây bút bi và 5 cây thước kẻ hết 199 000 đồng. Giá một quyển vở là 8 000 đồng, giá một cây thước kẻ là 7 000 đồng. Giá một cây bút bi là:", "lvl": 3, "opts": ["4 500 đồng", "6 500 đồng", "5 500 đồng", "5 000 đồng"], "correct": 2, "explain": "Tiền vở và thước: $15\\cdot8000+5\\cdot7000=155000$ đồng. Tiền 8 cây bút: $199000-155000=44000$ đồng. Giá một cây bút: $44000:8=5500$ đồng.", "wide": true},
-      {"q": "Sắp xếp các số nguyên $-15;8;-2026;0$ theo thứ tự tăng dần ta được:", "lvl": 1, "opts": ["$-2026;-15;0;8$", "$-15;-2026;0;8$", "$8;0;-15;-2026$", "$-2026;0;-15;8$"], "correct": 0, "explain": "$-2026<-15<0<8$."},
+      {"q": "Sắp xếp các số nguyên $-15;8;-2026;0$ theo thứ tự tăng dần ta được:", "lvl": 1, "opts": ["$-2026;-15;0;8$", "$-15;-2026;0;8$", "$8;0;-15;-2026$", "$-2026;0;-15;8$"], "correct": 0, "explain": "Số nguyên âm càng xa $0$ thì càng nhỏ, số âm nhỏ hơn $0$, $0$ nhỏ hơn số dương. Vì $-2026<-15<0<8$ nên thứ tự tăng dần là $-2026;-15;0;8$."},
       {"q": "Kết quả của phép tính $(45:9+3^2)\\cdot5-(-2026)$ là:", "lvl": 2, "opts": ["1956", "2096", "2026", "70"], "correct": 1, "explain": "$(5+9)\\cdot5+2026=70+2026=2096$."},
       {"q": "Cô Mai làm 150 sản phẩm đạt chuẩn, mỗi sản phẩm được 80 000 đồng, và 16 sản phẩm lỗi, mỗi sản phẩm bị phạt 50 000 đồng. Tiền lương của cô Mai là:", "lvl": 3, "opts": ["12 800 000 đồng", "11 200 000 đồng", "10 400 000 đồng", "12 000 000 đồng"], "correct": 1, "explain": "$150\\cdot80000-16\\cdot50000=12000000-800000=11200000$ đồng.", "wide": true},
-      {"q": "Tìm $x$, biết $3x-17=2^3\\cdot5$.", "lvl": 2, "opts": ["$x=9$", "$x=19$", "$x=57$", "$x=13$"], "correct": 1, "explain": "$3x-17=40$ nên $3x=57$, $x=19$."},
-      {"q": "Tìm $x$, biết $4x+25=-15$.", "lvl": 2, "opts": ["$x=10$", "$x=-40$", "$x=2,5$", "$x=-10$"], "correct": 3, "explain": "$4x=-15-25=-40$ nên $x=-10$."},
+      {"q": "Tìm $x$, biết $3x-17=2^3\\cdot5$.", "lvl": 2, "opts": ["$x=9$", "$x=19$", "$x=57$", "$x=13$"], "correct": 1, "explain": "Tính vế phải trước: $2^3\\cdot5=8\\cdot5=40$, ta được $3x-17=40$. Suy ra $3x=40+17=57$ và $x=57:3=19$."},
+      {"q": "Tìm $x$, biết $4x+25=-15$.", "lvl": 2, "opts": ["$x=10$", "$x=-40$", "$x=2,5$", "$x=-10$"], "correct": 3, "explain": "Từ $4x+25=-15$, chuyển $25$ sang vế phải và đổi dấu: $4x=-15-25=-40$. Chia hai vế cho $4$ được $x=-10$."},
       {"q": "Khối 6 của một trường khi xếp hàng 12, hàng 15, hàng 18 đều thừa 5 học sinh, nhưng khi xếp hàng 37 thì vừa đủ. Số học sinh khối 6 là số có ba chữ số nhỏ hơn 400. Số học sinh khối 6 là:", "lvl": 3, "opts": ["365 học sinh", "180 học sinh", "185 học sinh", "222 học sinh"], "correct": 2, "explain": "Gọi số học sinh là $x$; $x-5$ là bội chung của 12, 15, 18. BCNN$(12,15,18)=180$ nên $x\\in\\{185;365\\}$ trong khoảng đã cho. Chỉ 185 chia hết cho 37.", "wide": true},
-      {"q": "Sân quảng trường hình bình hành $ABCD$ có đáy $DC=30\\,m$, chiều cao tương ứng $18\\,m$ (hình vẽ). Diện tích sân là:", "lvl": 2, "opts": ["$540\\,m^2$", "$270\\,m^2$", "$96\\,m^2$", "$480\\,m^2$"], "correct": 0, "explain": "$S_{ABCD}=30\\cdot18=540\\,m^2$.", "fig": "assets/fig-ck1-t6-d2-c21.png"},
-      {"q": "Bồn hoa hình thoi $MNPQ$ có hai đường chéo $MP=10\\,m$, $NQ=16\\,m$ (hình vẽ). Diện tích bồn hoa là:", "lvl": 2, "opts": ["$160\\,m^2$", "$80\\,m^2$", "$52\\,m^2$", "$26\\,m^2$"], "correct": 1, "explain": "$S_{MNPQ}=(10\\cdot16):2=80\\,m^2$.", "fig": "assets/fig-ck1-t6-d2-c22.png"},
+      {"q": "Sân quảng trường hình bình hành $ABCD$ có đáy $DC=30\\,m$, chiều cao tương ứng $18\\,m$ (hình vẽ). Diện tích sân là:", "lvl": 2, "opts": ["$540\\,m^2$", "$270\\,m^2$", "$96\\,m^2$", "$480\\,m^2$"], "correct": 0, "explain": "Diện tích hình bình hành bằng đáy nhân chiều cao tương ứng: $S_{ABCD}=DC\\cdot18=30\\cdot18=540\\,m^2$.", "fig": "assets/fig-ck1-t6-d2-c21.png"},
+      {"q": "Bồn hoa hình thoi $MNPQ$ có hai đường chéo $MP=10\\,m$, $NQ=16\\,m$ (hình vẽ). Diện tích bồn hoa là:", "lvl": 2, "opts": ["$160\\,m^2$", "$80\\,m^2$", "$52\\,m^2$", "$26\\,m^2$"], "correct": 1, "explain": "Diện tích hình thoi bằng nửa tích hai đường chéo: $S_{MNPQ}=\\dfrac{MP\\cdot NQ}{2}=\\dfrac{10\\cdot16}{2}=80\\,m^2$.", "fig": "assets/fig-ck1-t6-d2-c22.png"},
       {"q": "Sân hình bình hành diện tích $540\\,m^2$, bồn hoa hình thoi diện tích $80\\,m^2$ (hình vẽ). Phần còn lại lát đá granite giá 250 000 đồng/$m^2$. Tổng số tiền lát đá là:", "lvl": 3, "opts": ["135 000 000 đồng", "20 000 000 đồng", "115 000 000 đồng", "155 000 000 đồng"], "correct": 2, "explain": "Diện tích lát đá: $540-80=460\\,m^2$. Số tiền: $460\\cdot250000=115000000$ đồng.", "fig": "assets/fig-ck1-t6-d2-c23.png", "wide": true},
     ];
     const EXAM_CK1_6_D3 = [
-      {"q": "Trong các số sau, số nào là số tự nhiên?", "lvl": 1, "opts": ["$0$", "$\\dfrac{3}{4}$", "$1,5$", "$-9$"], "correct": 0, "explain": "0 là số tự nhiên."},
+      {"q": "Trong các số sau, số nào là số tự nhiên?", "lvl": 1, "opts": ["$0$", "$\\dfrac{3}{4}$", "$1,5$", "$-9$"], "correct": 0, "explain": "Tập hợp số tự nhiên gồm $0;1;2;3;\\ldots$ nên $0$ là số tự nhiên. Các số $\\dfrac{3}{4}$, $1{,}5$ và $-9$ đều không phải số tự nhiên."},
       {"q": "Trong các số sau, số nào chia hết cho 9?", "lvl": 2, "opts": ["1350", "1810", "2026", "3223"], "correct": 0, "explain": "Tổng các chữ số của 1350 là $1+3+5+0=9$ nên 1350 chia hết cho 9."},
-      {"q": "Số đối của 15 là:", "lvl": 1, "opts": ["$15$", "$-15$", "$51$", "$-51$"], "correct": 1, "explain": "Số đối của 15 là $-15$."},
+      {"q": "Số đối của 15 là:", "lvl": 1, "opts": ["$15$", "$-15$", "$51$", "$-51$"], "correct": 1, "explain": "Hai số đối nhau có tổng bằng $0$ và chỉ khác nhau ở dấu. Số đối của $15$ là $-15$ vì $15+(-15)=0$."},
       {"q": "Kết quả của phép tính $(-120)+(-50)$ là:", "lvl": 1, "opts": ["$-70$", "$70$", "$170$", "$-170$"], "correct": 3, "explain": "$(-120)+(-50)=-(120+50)=-170$."},
       {"q": "Trong các hình bên dưới, hình nào là lục giác đều?", "lvl": 1, "opts": ["Hình 2", "Hình 4", "Hình 1", "Hình 3"], "correct": 1, "explain": "Hình 4 là lục giác có sáu cạnh và sáu góc bằng nhau.", "fig": "assets/fig-ck1-t6-d3-c5.png"},
       {"q": "Trong các phát biểu sau, phát biểu nào đúng?", "lvl": 1, "opts": ["Hình bình hành có bốn góc ở bốn đỉnh bằng nhau", "Hình bình hành có hai đường chéo bằng nhau", "Hình bình hành có hai cạnh đối song song và bằng nhau", "Hình bình hành có hai đường chéo vuông góc với nhau"], "correct": 2, "explain": "Hình bình hành có các cặp cạnh đối song song và bằng nhau.", "fig": "assets/fig-ck1-t6-d3-c6.png", "wide": true},
@@ -1968,21 +1970,21 @@
       {"q": "Kết quả của phép tính $2-100:[15+2\\cdot5]$ là:", "lvl": 2, "opts": ["$2$", "$-2$", "$0$", "$6$"], "correct": 1, "explain": "$15+2\\cdot5=25$; $100:25=4$; $2-4=-2$."},
       {"q": "Kết quả của phép tính $6^{2025}:6^{2022}-3^0\\cdot200$ là:", "lvl": 2, "opts": ["216", "$-384$", "16", "18"], "correct": 2, "explain": "$6^{2025}:6^{2022}=6^3=216$; $3^0\\cdot200=200$; $216-200=16$."},
       {"q": "Cho trục số trong hình vẽ. Điểm nào biểu diễn số $-1$ trên trục số?", "lvl": 1, "opts": ["Điểm M", "Điểm N", "Điểm P", "Điểm Q"], "correct": 2, "explain": "Trên trục số, điểm P nằm tại vị trí $-1$.", "fig": "assets/fig-ck1-t6-d3-c10.png"},
-      {"q": "Cho $x-12=-4$, giá trị của $x$ là:", "lvl": 2, "opts": ["$-16$", "$16$", "$-8$", "$8$"], "correct": 3, "explain": "$x=-4+12=8$."},
+      {"q": "Cho $x-12=-4$, giá trị của $x$ là:", "lvl": 2, "opts": ["$-16$", "$16$", "$-8$", "$8$"], "correct": 3, "explain": "Từ $x-12=-4$, chuyển $-12$ sang vế phải và đổi dấu thành $+12$: $x=-4+12=8$."},
       {"q": "Cho các tứ giác: hình thang cân, hình bình hành, hình chữ nhật, hình vuông. Có bao nhiêu tứ giác có cặp cạnh đối song song và bằng nhau?", "lvl": 2, "opts": ["1", "2", "3", "4"], "correct": 2, "explain": "Hình bình hành, hình chữ nhật và hình vuông đều có cặp cạnh đối song song và bằng nhau: 3 hình.", "fig": "assets/fig-ck1-t6-d3-c12.png", "wide": true},
       {"q": "Tập hợp các ước dương của 30 là:", "lvl": 1, "opts": ["{1; 2; 3; 5; 6; 10; 15; 30}", "{1; 2; 3; 5; 6; 15; 30}", "{2; 3; 5; 6; 10; 15; 30}", "{1; 2; 3; 5; 10; 15; 30}"], "correct": 0, "explain": "$30=2\\cdot3\\cdot5$ nên Ư$(30)=\\{1;2;3;5;6;10;15;30\\}$."},
       {"q": "An mua 1 hộp bút giá 150 000 đồng, 1 máy tính Casio giá 524 000 đồng và 20 quyển vở. Tổng số tiền phải trả là 834 000 đồng. Giá một quyển vở là:", "lvl": 3, "opts": ["8 000 đồng", "8 500 đồng", "16 000 đồng", "7 500 đồng"], "correct": 0, "explain": "Tiền hộp bút và máy tính: $150000+524000=674000$ đồng. Tiền 20 quyển vở: $834000-674000=160000$ đồng. Giá một quyển: $160000:20=8000$ đồng.", "wide": true},
-      {"q": "Sắp xếp các số nguyên $0;-54;-55;2$ theo thứ tự tăng dần ta được:", "lvl": 1, "opts": ["$-54;-55;0;2$", "$-55;-54;0;2$", "$2;0;-54;-55$", "$-55;0;-54;2$"], "correct": 1, "explain": "$-55<-54<0<2$."},
+      {"q": "Sắp xếp các số nguyên $0;-54;-55;2$ theo thứ tự tăng dần ta được:", "lvl": 1, "opts": ["$-54;-55;0;2$", "$-55;-54;0;2$", "$2;0;-54;-55$", "$-55;0;-54;2$"], "correct": 1, "explain": "Trong hai số nguyên âm, số nào có giá trị tuyệt đối lớn hơn thì nhỏ hơn: $-55<-54$. Số âm nhỏ hơn $0$ và $0<2$, nên $-55<-54<0<2$."},
       {"q": "Kết quả của phép tính $34\\cdot(8^2-2^{45}:2^{40})$ là:", "lvl": 2, "opts": ["1088", "2176", "544", "34"], "correct": 0, "explain": "$8^2=64$; $2^{45}:2^{40}=2^5=32$; $34\\cdot(64-32)=34\\cdot32=1088$."},
       {"q": "Anh Minh làm 175 sản phẩm: 140 sản phẩm đạt chuẩn (mỗi sản phẩm 100 000 đồng), 25 sản phẩm hỏng hoàn toàn (mỗi sản phẩm trừ 70 000 đồng), 10 sản phẩm lỗi nhẹ (mỗi sản phẩm trừ 30 000 đồng). Tiền lương thực nhận là:", "lvl": 3, "opts": ["15 450 000 đồng", "14 000 000 đồng", "11 950 000 đồng", "12 050 000 đồng"], "correct": 2, "explain": "Tiền sản phẩm đạt chuẩn: $140\\cdot100000=14000000$ đồng. Tiền bị trừ: $25\\cdot70000+10\\cdot30000=2050000$ đồng. Lương: $14000000-2050000=11950000$ đồng.", "wide": true},
-      {"q": "Tìm $x$, biết $2x-1=17$.", "lvl": 2, "opts": ["$x=8$", "$x=9$", "$x=18$", "$x=16$"], "correct": 1, "explain": "$2x=18$ nên $x=9$."},
+      {"q": "Tìm $x$, biết $2x-1=17$.", "lvl": 2, "opts": ["$x=8$", "$x=9$", "$x=18$", "$x=16$"], "correct": 1, "explain": "Từ $2x-1=17$, chuyển $-1$ sang vế phải và đổi dấu: $2x=17+1=18$. Chia hai vế cho $2$ được $x=9$."},
       {"q": "Tìm $x$, biết $315-(60-x)=100$.", "lvl": 2, "opts": ["$x=155$", "$x=-155$", "$x=275$", "$x=-275$"], "correct": 1, "explain": "$60-x=315-100=215$ nên $x=60-215=-155$."},
       {"q": "Có 100 quyển vở và 90 bút chì được thưởng đều cho một số học sinh. Sau khi thưởng còn dư 4 quyển vở và 18 bút chì không đủ chia đều. Số học sinh được thưởng là:", "lvl": 3, "opts": ["12 học sinh", "18 học sinh", "24 học sinh", "36 học sinh"], "correct": 2, "explain": "Số vở đã chia: $100-4=96$; số bút đã chia: $90-18=72$. Số học sinh là ước chung của 96 và 72, lớn hơn 18. ƯCLN$(96,72)=24$ nên có 24 học sinh.", "wide": true},
-      {"q": "Miếng đất hình thang cân có $AB=6\\,m$, $CD=10\\,m$, chiều cao $AE=5\\,m$ (hình vẽ). Diện tích miếng đất là:", "lvl": 2, "opts": ["$80\\,m^2$", "$40\\,m^2$", "$30\\,m^2$", "$16\\,m^2$"], "correct": 1, "explain": "$S=(6+10)\\cdot5:2=40\\,m^2$.", "fig": "assets/fig-ck1-t6-d3-c21.png"},
+      {"q": "Miếng đất hình thang cân có $AB=6\\,m$, $CD=10\\,m$, chiều cao $AE=5\\,m$ (hình vẽ). Diện tích miếng đất là:", "lvl": 2, "opts": ["$80\\,m^2$", "$40\\,m^2$", "$30\\,m^2$", "$16\\,m^2$"], "correct": 1, "explain": "Diện tích hình thang bằng nửa tổng hai đáy nhân chiều cao: $S=\\dfrac{(AB+CD)\\cdot AE}{2}=\\dfrac{(6+10)\\cdot5}{2}=40\\,m^2$.", "fig": "assets/fig-ck1-t6-d3-c21.png"},
       {"q": "Miếng đất hình thang cân diện tích $40\\,m^2$; lối đi hình bình hành có $FG=2\\,m$, chiều cao $5\\,m$ (hình vẽ). Phần còn lại trồng hoa, chi phí 100 000 đồng/$m^2$. Chi phí trồng hoa là:", "lvl": 3, "opts": ["4 000 000 đồng", "1 000 000 đồng", "3 000 000 đồng", "30 000 000 đồng"], "correct": 2, "explain": "Diện tích lối đi: $2\\cdot5=10\\,m^2$. Diện tích trồng hoa: $40-10=30\\,m^2$. Chi phí: $30\\cdot100000=3000000$ đồng.", "fig": "assets/fig-ck1-t6-d3-c22.png", "wide": true},
     ];
     const EXAM_CK1_6_D4 = [
-      {"q": "Trong các số sau, số nào là số tự nhiên?", "lvl": 1, "opts": ["$0$", "$-42$", "$\\dfrac{7}{4}$", "$-3,2$"], "correct": 0, "explain": "0 là số tự nhiên."},
+      {"q": "Trong các số sau, số nào là số tự nhiên?", "lvl": 1, "opts": ["$0$", "$-42$", "$\\dfrac{7}{4}$", "$-3,2$"], "correct": 0, "explain": "Tập hợp số tự nhiên gồm $0;1;2;3;\\ldots$ nên $0$ là số tự nhiên. Các số $-42$, $\\dfrac{7}{4}$ và $-3{,}2$ đều không phải số tự nhiên."},
       {"q": "Trong phép chia một số tự nhiên cho 7, số dư có thể là số nào dưới đây?", "lvl": 1, "opts": ["7", "8", "6", "9"], "correct": 2, "explain": "Số dư phải nhỏ hơn số chia 7 nên có thể là 6."},
       {"q": "Khẳng định nào dưới đây đúng?", "lvl": 1, "opts": ["Số đối của số 11 là $\\dfrac{1}{11}$", "Số đối của 16 là $-(-16)$", "Số đối của $-2027$ là $-2027$", "Số đối của $-(-23)$ là $-23$"], "correct": 3, "explain": "$-(-23)=23$, số đối của 23 là $-23$.", "wide": true},
       {"q": "Số nào sau đây là một bội của $-6$ trong tập hợp số nguyên?", "lvl": 1, "opts": ["$-3$", "$-2$", "$-18$", "$-1$"], "correct": 2, "explain": "$-18=(-6)\\cdot3$ nên $-18$ là bội của $-6$."},
@@ -1992,17 +1994,17 @@
       {"q": "Kết quả của phép tính $145+(45-230)$ bằng:", "lvl": 2, "opts": ["330", "$-130$", "130", "$-40$"], "correct": 3, "explain": "$45-230=-185$; $145+(-185)=-40$."},
       {"q": "Thực hiện phép tính $5^2\\cdot2^4-7^{23}:7^{21}$ ta được:", "lvl": 2, "opts": ["$-351$", "351", "315", "$-315$"], "correct": 1, "explain": "$5^2\\cdot2^4=25\\cdot16=400$; $7^{23}:7^{21}=7^2=49$; $400-49=351$."},
       {"q": "Tập hợp các số nguyên $x$ thỏa mãn $-3<x\\le2$ là:", "lvl": 2, "opts": ["{-3; -2; -1; 0; 1}", "{-2; -1; 0; 1; 2}", "{-3; -2; -1; 0; 1; 2}", "{-2; -1; 0; 1}"], "correct": 1, "explain": "$x$ lớn hơn $-3$ và không vượt quá 2 nên $x\\in\\{-2;-1;0;1;2\\}$."},
-      {"q": "Nếu $x+24=-16$ thì $x$ bằng:", "lvl": 2, "opts": ["$8$", "$-8$", "$40$", "$-40$"], "correct": 3, "explain": "$x=-16-24=-40$."},
+      {"q": "Nếu $x+24=-16$ thì $x$ bằng:", "lvl": 2, "opts": ["$8$", "$-8$", "$40$", "$-40$"], "correct": 3, "explain": "Từ $x+24=-16$, chuyển $24$ sang vế phải và đổi dấu: $x=-16-24=-40$."},
       {"q": "Cho hình thoi $ABCD$ có cạnh $AB=5\\,cm$ và hai đường chéo $AC=6\\,cm$, $BD=8\\,cm$ (hình vẽ). Khẳng định nào sau đây đúng?", "lvl": 1, "opts": ["$BC=8\\,cm$", "$AC$ vuông góc với $BD$", "$AC=BD$", "$CD=10\\,cm$"], "correct": 1, "explain": "Hai đường chéo của hình thoi vuông góc với nhau.", "fig": "assets/fig-ck1-t6-d4-c12.png"},
       {"q": "Tập hợp các ước dương của 45 là:", "lvl": 1, "opts": ["{1; 3; 5; 9; 15; 45}", "{1; 3; 5; 9; 45}", "{3; 5; 9; 15; 45}", "{1; 3; 5; 15; 45}"], "correct": 0, "explain": "$45=3^2\\cdot5$ nên Ư$(45)=\\{1;3;5;9;15;45\\}$."},
       {"q": "Chị Hoa mua 12 hộp sữa tươi, 6 gói bánh quy và 4 chai nước suối hết 240 000 đồng. Giá một hộp sữa là 9 000 đồng, giá một chai nước suối là 6 000 đồng. Giá một gói bánh quy là:", "lvl": 3, "opts": ["18 000 đồng", "20 000 đồng", "12 000 đồng", "16 000 đồng"], "correct": 0, "explain": "Tiền sữa và nước: $12\\cdot9000+4\\cdot6000=132000$ đồng. Tiền 6 gói bánh: $240000-132000=108000$ đồng. Giá một gói: $108000:6=18000$ đồng.", "wide": true},
-      {"q": "Sắp xếp các số nguyên $-25;14;0;-2027$ theo thứ tự giảm dần ta được:", "lvl": 1, "opts": ["$14;0;-25;-2027$", "$-2027;-25;0;14$", "$14;-25;0;-2027$", "$0;14;-25;-2027$"], "correct": 0, "explain": "$14>0>-25>-2027$."},
+      {"q": "Sắp xếp các số nguyên $-25;14;0;-2027$ theo thứ tự giảm dần ta được:", "lvl": 1, "opts": ["$14;0;-25;-2027$", "$-2027;-25;0;14$", "$14;-25;0;-2027$", "$0;14;-25;-2027$"], "correct": 0, "explain": "Số dương lớn hơn $0$, $0$ lớn hơn số âm; trong hai số âm, $-25>-2027$ vì $25<2027$. Vậy thứ tự giảm dần là $14;0;-25;-2027$."},
       {"q": "Kết quả của phép tính $(64:8+2^4)\\cdot15-(-2026)$ là:", "lvl": 2, "opts": ["2386", "1666", "360", "2026"], "correct": 0, "explain": "$(8+16)\\cdot15+2026=360+2026=2386$."},
-      {"q": "Một tàu ngầm đang ở độ cao $-120\\,m$ so với mực nước biển. Tàu nổi lên 45 m, sau đó lặn xuống thêm 30 m. Độ cao của tàu sau hai lần di chuyển là:", "lvl": 2, "opts": ["$-75\\,m$", "$-105\\,m$", "$-195\\,m$", "$105\\,m$"], "correct": 1, "explain": "$-120+45-30=-105\\,m$."},
-      {"q": "Tìm $x$, biết $5x+14=3^2\\cdot6$.", "lvl": 2, "opts": ["$x=40$", "$x=8$", "$x=54$", "$x=12$"], "correct": 1, "explain": "$5x+14=54$ nên $5x=40$, $x=8$."},
-      {"q": "Tìm $x$, biết $23-(x+11)=35$.", "lvl": 2, "opts": ["$x=23$", "$x=-12$", "$x=-23$", "$x=12$"], "correct": 2, "explain": "$x+11=23-35=-12$ nên $x=-23$."},
+      {"q": "Một tàu ngầm đang ở độ cao $-120\\,m$ so với mực nước biển. Tàu nổi lên 45 m, sau đó lặn xuống thêm 30 m. Độ cao của tàu sau hai lần di chuyển là:", "lvl": 2, "opts": ["$-75\\,m$", "$-105\\,m$", "$-195\\,m$", "$105\\,m$"], "correct": 1, "explain": "Nổi lên $45\\,m$ là cộng $45$, lặn xuống thêm $30\\,m$ là trừ $30$: $-120+45-30=-105$. Vậy độ cao cuối cùng là $-105\\,m$ so với mực nước biển."},
+      {"q": "Tìm $x$, biết $5x+14=3^2\\cdot6$.", "lvl": 2, "opts": ["$x=40$", "$x=8$", "$x=54$", "$x=12$"], "correct": 1, "explain": "Tính vế phải trước: $3^2\\cdot6=9\\cdot6=54$, ta được $5x+14=54$. Suy ra $5x=54-14=40$ và $x=40:5=8$."},
+      {"q": "Tìm $x$, biết $23-(x+11)=35$.", "lvl": 2, "opts": ["$x=23$", "$x=-12$", "$x=-23$", "$x=12$"], "correct": 2, "explain": "Xem $x+11$ là số trừ: $x+11=23-35=-12$. Chuyển $11$ sang vế phải và đổi dấu: $x=-12-11=-23$."},
       {"q": "Một đội tình nguyện khi chia thành các nhóm 20 người, 25 người hoặc 30 người đều dư 15 người; khi chia thành các nhóm 41 người thì vừa đủ. Số người của đội chưa đến 1000. Số người của đội là:", "lvl": 3, "opts": ["315 người", "615 người", "915 người", "300 người"], "correct": 1, "explain": "Số người trừ 15 là bội chung của 20, 25, 30. BCNN$(20,25,30)=300$ nên số người thuộc {315; 615; 915}. Chỉ 615 chia hết cho 41.", "wide": true},
-      {"q": "Bồn hoa hình thoi có hai đường chéo $14\\,m$ và $10\\,m$ (hình vẽ). Diện tích bồn hoa là:", "lvl": 2, "opts": ["$140\\,m^2$", "$70\\,m^2$", "$24\\,m^2$", "$48\\,m^2$"], "correct": 1, "explain": "$S=(14\\cdot10):2=70\\,m^2$.", "fig": "assets/fig-ck1-t6-d4-c21.png"},
+      {"q": "Bồn hoa hình thoi có hai đường chéo $14\\,m$ và $10\\,m$ (hình vẽ). Diện tích bồn hoa là:", "lvl": 2, "opts": ["$140\\,m^2$", "$70\\,m^2$", "$24\\,m^2$", "$48\\,m^2$"], "correct": 1, "explain": "Diện tích hình thoi bằng nửa tích hai đường chéo: $S=\\dfrac{14\\cdot10}{2}=\\dfrac{140}{2}=70\\,m^2$.", "fig": "assets/fig-ck1-t6-d4-c21.png"},
       {"q": "Sân hình vuông cạnh $20\\,m$, bồn hoa hình thoi diện tích $70\\,m^2$ (hình vẽ). Lát đá granite phần còn lại giá 240 000 đồng/$m^2$, trồng hoa giá 90 000 đồng/$m^2$. Tổng kinh phí là:", "lvl": 3, "opts": ["79 200 000 đồng", "85 500 000 đồng", "6 300 000 đồng", "96 000 000 đồng"], "correct": 1, "explain": "Diện tích lát đá: $20\\cdot20-70=330\\,m^2$, tiền đá: $330\\cdot240000=79200000$ đồng. Tiền hoa: $70\\cdot90000=6300000$ đồng. Tổng: $85500000$ đồng.", "fig": "assets/fig-ck1-t6-d4-c22.png", "wide": true},
     ];
 
@@ -2112,7 +2114,7 @@
         explain:"$|x| = 7$ nên $x = 7$ hoặc $x = -7$." },
       { q:"Kết quả của phép tính $\\sqrt{169} - \\sqrt{9}$ là:", lvl:1,
         opts:["$160$","$16$","$10$","$4$"], correct:2,
-        explain:"$\\sqrt{169} - \\sqrt{9} = 13 - 3 = 10$." },
+        explain:"Vì $13^2=169$ nên $\\sqrt{169}=13$; vì $3^2=9$ nên $\\sqrt{9}=3$. Vậy $\\sqrt{169}-\\sqrt{9}=13-3=10$." },
       { q:"Cho $\\triangle MNP = \\triangle HIK$. Chọn đáp án đúng:", lvl:1,
         opts:["$MN = HK$","$MP = HI$","$NP = HK$","$MP = HK$"], correct:3,
         explain:"Thứ tự đỉnh tương ứng $M \\leftrightarrow H$, $N \\leftrightarrow I$, $P \\leftrightarrow K$ nên $MP = HK$." },
@@ -2133,7 +2135,7 @@
         explain:"Trên biểu đồ, Bóng đá chiếm 35%." },
       { q:"Tính $\\left|\\frac{-11}{5}\\right|$.", lvl:1,
         opts:["$\\frac{-11}{5}$","$\\frac{11}{5}$","$\\frac{5}{11}$","$\\frac{-5}{11}$"], correct:1,
-        explain:"$\\left|\\frac{-11}{5}\\right| = \\frac{11}{5}$." },
+        explain:"Giá trị tuyệt đối của một số âm bằng số đối của nó: $\\left|\\dfrac{-11}{5}\\right|=-\\left(\\dfrac{-11}{5}\\right)=\\dfrac{11}{5}$." },
       { q:"Tính $\\sqrt{\\frac{25}{36}}$.", lvl:1,
         opts:["$\\frac{25}{36}$","$\\frac{-5}{6}$","$\\frac{5}{6}$","$\\frac{6}{5}$"], correct:2,
         explain:"$\\left(\\frac{5}{6}\\right)^2 = \\frac{25}{36}$ nên $\\sqrt{\\frac{25}{36}} = \\frac{5}{6}$." },
@@ -2176,7 +2178,7 @@
         explain:"$\\sqrt{30}$ là số vô tỉ; các số còn lại đều là số hữu tỉ ($\\sqrt{49} = 7$)." },
       { q:"Số đối của số $\\frac{-2}{5}$ là:", lvl:1,
         opts:["$\\frac{-2}{5}$","$\\frac{5}{2}$","$\\frac{-5}{2}$","$\\frac{2}{5}$"], correct:3,
-        explain:"Số đối của $\\frac{-2}{5}$ là $\\frac{2}{5}$." },
+        explain:"Hai số đối nhau có tổng bằng $0$ và chỉ khác nhau ở dấu. Số đối của $\\dfrac{-2}{5}$ là $\\dfrac{2}{5}$." },
       { q:"Thứ tự thực hiện phép tính $\\frac{2}{3} \\cdot \\left(\\frac{3}{5}\\right)^2 + \\frac{1}{4}$ là:", lvl:1,
         opts:["Lũy thừa $\\rightarrow$ Phép cộng $\\rightarrow$ Phép nhân","Phép cộng $\\rightarrow$ Lũy thừa $\\rightarrow$ Phép nhân","Lũy thừa $\\rightarrow$ Phép nhân $\\rightarrow$ Phép cộng","Phép cộng $\\rightarrow$ Phép nhân $\\rightarrow$ Lũy thừa"], correct:2,
         explain:"Thực hiện lũy thừa trước, rồi nhân chia, cuối cùng cộng trừ." },
@@ -2188,7 +2190,7 @@
         explain:"$|x| = 7$ nên $x = 7$ hoặc $x = -7$." },
       { q:"Kết quả của phép tính $\\sqrt{144} + \\sqrt{9}$ là:", lvl:1,
         opts:["$15$","$153$","$9$","$12$"], correct:0,
-        explain:"$\\sqrt{144} + \\sqrt{9} = 12 + 3 = 15$." },
+        explain:"Vì $12^2=144$ nên $\\sqrt{144}=12$; vì $3^2=9$ nên $\\sqrt{9}=3$. Vậy $\\sqrt{144}+\\sqrt{9}=12+3=15$." },
       { q:"Cho $\\triangle MNP = \\triangle HIK$. Chọn đáp án đúng:", lvl:1,
         opts:["$MP = HI$","$MN = HK$","$NP = HI$","$MP = HK$"], correct:3,
         explain:"Thứ tự đỉnh tương ứng $M \\leftrightarrow H$, $N \\leftrightarrow I$, $P \\leftrightarrow K$ nên $MP = HK$." },
@@ -2209,7 +2211,7 @@
         explain:"Loại Khá chiếm 40% nên số học sinh là $40 \\cdot 40\\% = 16$ học sinh." },
       { q:"Tính $\\left|\\frac{-12}{7}\\right|$.", lvl:1,
         opts:["$\\frac{12}{7}$","$\\frac{-12}{7}$","$\\frac{7}{12}$","$\\frac{-7}{12}$"], correct:0,
-        explain:"$\\left|\\frac{-12}{7}\\right| = \\frac{12}{7}$." },
+        explain:"Giá trị tuyệt đối của một số âm bằng số đối của nó: $\\left|\\dfrac{-12}{7}\\right|=-\\left(\\dfrac{-12}{7}\\right)=\\dfrac{12}{7}$." },
       { q:"Tính $\\sqrt{\\frac{25}{36}}$.", lvl:1,
         opts:["$\\frac{25}{36}$","$\\frac{5}{6}$","$\\frac{-5}{6}$","$\\frac{6}{5}$"], correct:1,
         explain:"$\\left(\\frac{5}{6}\\right)^2 = \\frac{25}{36}$ nên $\\sqrt{\\frac{25}{36}} = \\frac{5}{6}$." },
@@ -2255,7 +2257,7 @@
         explain:"$\\sqrt{30}$ là số vô tỉ; các số còn lại đều là số hữu tỉ ($\\sqrt{36} = 6$)." },
       { q:"Số đối của số $2{,}75$ là:", lvl:1,
         opts:["$5{,}72$","$-2{,}57$","$-2{,}75$","$75{,}2$"], correct:2,
-        explain:"Số đối của $2{,}75$ là $-2{,}75$." },
+        explain:"Hai số đối nhau có tổng bằng $0$ và chỉ khác nhau ở dấu. Số đối của $2{,}75$ là $-2{,}75$." },
       { q:"Thứ tự thực hiện phép tính $\\left(\\frac{1}{2}\\right)^2 : \\frac{5}{2} - \\frac{3}{4}$ là:", lvl:1,
         opts:["Lũy thừa $\\rightarrow$ Phép trừ $\\rightarrow$ Phép chia","Phép trừ $\\rightarrow$ Lũy thừa $\\rightarrow$ Phép chia","Lũy thừa $\\rightarrow$ Phép chia $\\rightarrow$ Phép trừ","Phép trừ $\\rightarrow$ Phép chia $\\rightarrow$ Lũy thừa"], correct:2,
         explain:"Thực hiện lũy thừa trước, rồi nhân chia, cuối cùng cộng trừ." },
@@ -2433,7 +2435,7 @@
       // Đề 03 — TN Câu 2
       {"q": "Cho hai đơn thức đồng dạng $A=7x^2yz^3$ và $B=-4x^2yz^3$. Hiệu $B-A$ bằng:", "lvl": 1, "opts": ["$3x^2yz^3$", "$11x^2yz^3$", "$-11x^2yz^3$", "$-11x^4y^2z^6$"], "correct": 2, "explain": "$B-A=(-4-7)x^2yz^3=-11x^2yz^3$."},
       // Đề 03 — TN Câu 3
-      {"q": "Biểu thức nào sau đây là kết quả của hằng đẳng thức $x^2-9$?", "lvl": 1, "opts": ["$(x-3)^2$", "$(x+3)^2$", "$(x-3)(x+3)$", "$(x-9)(x+1)$"], "correct": 2, "explain": "$x^2-9=x^2-3^2=(x-3)(x+3)$."},
+      {"q": "Biểu thức nào sau đây là kết quả của hằng đẳng thức $x^2-9$?", "lvl": 1, "opts": ["$(x-3)^2$", "$(x+3)^2$", "$(x-3)(x+3)$", "$(x-9)(x+1)$"], "correct": 2, "explain": "Dùng hằng đẳng thức hiệu hai bình phương $a^2-b^2=(a-b)(a+b)$ với $a=x$, $b=3$: $x^2-9=x^2-3^2=(x-3)(x+3)$."},
       // Đề 03 — TN Câu 4
       {"q": "Hãy chọn câu sai.", "lvl": 1, "opts": ["Đường trung bình của tam giác là đoạn nối trung điểm hai cạnh của tam giác.", "Đường trung bình của tam giác là đường nối từ một đỉnh đến trung điểm cạnh đối diện.", "Trong một tam giác có 3 đường trung bình.", "Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy."], "correct": 1, "explain": "Đường nối từ một đỉnh đến trung điểm cạnh đối diện là đường trung tuyến, không phải đường trung bình. Đây là câu sai."},
       // Đề 03 — TN Câu 5
@@ -2479,7 +2481,7 @@
       // Đề 04 — TN Câu 1
       {"q": "Trong các biểu thức đại số sau, biểu thức nào là đơn thức thu gọn?", "lvl": 1, "opts": ["$2x^2y\\cdot(-3x)$", "$-5x^2y^3z$", "$x^2+2y$", "$3xy(x-y)$"], "correct": 1, "explain": "$-5x^2y^3z$ gồm một hệ số nhân với các biến, mỗi biến xuất hiện một lần, là đơn thức thu gọn."},
       // Đề 04 — TN Câu 2
-      {"q": "Cho hai đơn thức đồng dạng $A=3x^2y^3$ và $B=-5x^2y^3$. Tổng $A+B$ bằng:", "lvl": 1, "opts": ["$-2x^2y^3$", "$8x^2y^3$", "$-2x^4y^6$", "$-8x^2y^3$"], "correct": 0, "explain": "$A+B=(3-5)x^2y^3=-2x^2y^3$."},
+      {"q": "Cho hai đơn thức đồng dạng $A=3x^2y^3$ và $B=-5x^2y^3$. Tổng $A+B$ bằng:", "lvl": 1, "opts": ["$-2x^2y^3$", "$8x^2y^3$", "$-2x^4y^6$", "$-8x^2y^3$"], "correct": 0, "explain": "Hai đơn thức đồng dạng có cùng phần biến $x^2y^3$ nên cộng các hệ số và giữ nguyên phần biến: $A+B=(3-5)x^2y^3=-2x^2y^3$."},
       // Đề 04 — TN Câu 3
       {"q": "Kết quả của khai triển hằng đẳng thức $x^2-y^2$ là:", "lvl": 1, "opts": ["$(x-3y)^2$", "$(x+3y)^2$", "$(x-y)(x+y)$", "$(x^2-y^2)(x^2+y^2)$"], "correct": 2, "explain": "Hiệu hai bình phương: $x^2-y^2=(x-y)(x+y)$."},
       // Đề 04 — TN Câu 4
@@ -2649,19 +2651,19 @@
     ];
     var WEEK10_7 = [
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"Căn bậc hai số học của $49$ bằng:",
-        opts:["$7$","$-7$","$49$","$14$"], c:0, explain:"$7^2 = 49$ nên $\\sqrt{49} = 7$." },
+        opts:["$7$","$-7$","$49$","$14$"], c:0, explain:"Căn bậc hai số học của $49$ là số không âm có bình phương bằng $49$. Vì $7^2=49$ và $7\\ge0$ nên $\\sqrt{49}=7$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"Số nào sau đây là số vô tỉ?",
         opts:["$0,(5)$","$\\sqrt{4}$","$\\sqrt{3}$","$2{,}5$"], c:2, explain:"$\\sqrt{3}$ là số thập phân vô hạn không tuần hoàn." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"Làm tròn $4{,}567$ đến độ chính xác $0{,}01$ được:",
         opts:["$4{,}56$","$4{,}57$","$4{,}6$","$4{,}567$"], c:1, explain:"Chữ số sau $4{,}56$ là $7 \\ge 5$ nên làm tròn lên $4{,}57$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"$\\sqrt{9} + \\sqrt{16}$ bằng:",
-        opts:["$5$","$7$","$25$","$12$"], c:1, explain:"$3 + 4 = 7$." },
+        opts:["$5$","$7$","$25$","$12$"], c:1, explain:"Tính từng căn trước: $\\sqrt{9}=3$ vì $3^2=9$, $\\sqrt{16}=4$ vì $4^2=16$. Vậy $\\sqrt{9}+\\sqrt{16}=3+4=7$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$\\sqrt{4} = \\pm 2$.",
         a:false, explain:"Căn bậc hai số học $\\sqrt{4} = 2$, không bằng $-2$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"Mọi số thập phân vô hạn tuần hoàn đều là số hữu tỉ.",
         a:true, explain:"Số thập phân vô hạn tuần hoàn viết được dưới dạng phân số." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $\\sqrt{64} - \\sqrt{9} = \\ldots$",
-        accept:["5"], label:"5", explain:"$8 - 3 = 5$." },
+        accept:["5"], label:"5", explain:"Tính từng căn trước: $\\sqrt{64}=8$ vì $8^2=64$, $\\sqrt{9}=3$ vì $3^2=9$. Vậy $\\sqrt{64}-\\sqrt{9}=8-3=5$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Làm tròn số $7{,}845$ đến chữ số thập phân thứ nhất được $\\ldots$",
         accept:["7.8"], label:"7,8", explain:"Chữ số sau $7{,}8$ là $4 < 5$ nên giữ nguyên $7{,}8$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Hai tam giác bằng nhau theo trường hợp cạnh – góc – cạnh khi:", wide:true,
@@ -2679,7 +2681,7 @@
       { t:"short", s:"Buổi 2 · Hình học", no:"Câu 13", q:"$\\triangle ABC$ và $\\triangle DEF$ có $\\widehat{A} = \\widehat{D}$, $AB = DE$, $\\widehat{B} = \\widehat{E}$. Viết kí hiệu hai tam giác bằng nhau: $\\triangle ABC = \\ldots$",
         accept:["DEF","tam giác DEF"], label:"△DEF", explain:"Tương ứng $A$ với $D$, $B$ với $E$, $C$ với $F$." },
       { t:"short", s:"Buổi 2 · Hình học", no:"Câu 14", q:"Cho $\\triangle ABC = \\triangle MNP$ (c.g.c) với $AB = 5$ cm. Độ dài $MN$ bằng $\\ldots$ cm.",
-        accept:["5"], label:"5", explain:"$MN = AB = 5$ cm." }
+        accept:["5"], label:"5", explain:"Hai tam giác bằng nhau thì các cạnh tương ứng bằng nhau. Cạnh $MN$ của $\\triangle MNP$ tương ứng với cạnh $AB$ của $\\triangle ABC$ nên $MN=AB=5$ cm." }
     ];
     var WEEK10_8 = [
       { t:"mc", s:"Buổi 1 · Đại số — Hằng đẳng thức", no:"Câu 1", q:"$(x + 4)^2$ bằng:",
@@ -2693,15 +2695,15 @@
       { t:"tf", s:"Buổi 1 · Đại số — Hằng đẳng thức", no:"Câu 5a", q:"$(a + b)^2 = a^2 + b^2$.",
         a:false, explain:"$(a + b)^2 = a^2 + 2ab + b^2$." },
       { t:"tf", s:"Buổi 1 · Đại số — Hằng đẳng thức", no:"Câu 5b", q:"$x^2 - 9 = (x - 3)(x + 3)$.",
-        a:true, explain:"Hiệu hai bình phương." },
+        a:true, explain:"Đây là hằng đẳng thức hiệu hai bình phương $a^2-b^2=(a-b)(a+b)$ với $a=x$, $b=3$: $x^2-9=x^2-3^2=(x-3)(x+3)$. Khẳng định đúng." },
       { t:"short", s:"Buổi 1 · Đại số — Hằng đẳng thức", no:"Câu 6", q:"Tính $51^2$ (ghi kết quả).",
-        accept:["2601"], label:"2601", explain:"$51^2 = (50 + 1)^2 = 2601$." },
+        accept:["2601"], label:"2601", explain:"Dùng hằng đẳng thức bình phương của một tổng: $51^2=(50+1)^2=50^2+2\\cdot50\\cdot1+1^2=2500+100+1=2601$." },
       { t:"short", s:"Buổi 1 · Đại số — Hằng đẳng thức", no:"Câu 7", q:"Khai triển $(2a + 3)^2$, hệ số của $a$ bằng $\\ldots$",
         accept:["12"], label:"12", explain:"$(2a + 3)^2 = 4a^2 + 12a + 9$." },
       { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 8", q:"Cho $\\triangle ABC$, $DE \\parallel BC$ ($D \\in AB$, $E \\in AC$). Tỉ lệ nào sau đây đúng?",
         opts:["$\\frac{AD}{DB} = \\frac{AE}{EC}$","$\\frac{AD}{EC} = \\frac{AE}{DB}$","$\\frac{AD}{AB} = \\frac{EC}{AC}$","$\\frac{DB}{AB} = \\frac{AE}{AB}$"], c:0, explain:"Định lí Thalès: $\\frac{AD}{DB} = \\frac{AE}{EC}$." },
       { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 9", q:"Cho $\\triangle ABC$, $D \\in AB$, $E \\in AC$ và $\\frac{AD}{AB} = \\frac{AE}{AC}$. Kết luận nào đúng?",
-        opts:["$DE \\parallel BC$","$DE \\perp BC$","$DE = BC$","Chưa đủ kết luận"], c:0, explain:"Định lí Thalès đảo." },
+        opts:["$DE \\parallel BC$","$DE \\perp BC$","$DE = BC$","Chưa đủ kết luận"], c:0, explain:"Theo định lí Thalès đảo, nếu một đường thẳng cắt hai cạnh $AB$, $AC$ của tam giác và định ra các đoạn thẳng tương ứng tỉ lệ $\\dfrac{AD}{AB}=\\dfrac{AE}{AC}$ thì đường thẳng đó song song với cạnh còn lại: $DE\\parallel BC$." },
       { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 10", q:"Cho $\\triangle ABC$, $DE \\parallel BC$, $AD = 2$, $DB = 4$, $AE = 3$. Độ dài $EC$ bằng:",
         opts:["$6$","$5$","$4$","$8$"], c:0, explain:"$EC = AE \\times DB / AD = 3 \\times 4 / 2 = 6$." },
       { t:"mc", s:"Buổi 2 · Hình học — Định lí Thalès", no:"Câu 11", q:"Để kết luận $DE \\parallel BC$ theo định lí Thalès đảo, cần có:",
@@ -2717,27 +2719,27 @@
     ];
     var WEEK10_9 = [
       { t:"mc", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 1", q:"$\\sqrt{144}$ bằng bao nhiêu?",
-        opts:["$12$","$-12$","$\\pm 12$","$24$"], c:0, explain:"$12^2 = 144$ nên $\\sqrt{144} = 12$." },
+        opts:["$12$","$-12$","$\\pm 12$","$24$"], c:0, explain:"Căn bậc hai số học của $144$ là số không âm có bình phương bằng $144$. Vì $12^2=144$ nên $\\sqrt{144}=12$ (không lấy $-12$)." },
       { t:"mc", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 2", q:"Số nào có căn bậc hai số học bằng $5$?",
-        opts:["$-25$","$25$","$10$","$5$"], c:1, explain:"$\\sqrt{25} = 5$." },
+        opts:["$-25$","$25$","$10$","$5$"], c:1, explain:"Số có căn bậc hai số học bằng $5$ là $5^2=25$, vì $\\sqrt{25}=5$." },
       { t:"mc", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 3", q:"Nghiệm của phương trình $(x - 2)(x + 3) = 0$ là:",
-        opts:["$x = 2$","$x = -3$","$x = 2$ hoặc $x = -3$","$x = 5$"], c:2, explain:"$x - 2 = 0$ hoặc $x + 3 = 0$." },
+        opts:["$x = 2$","$x = -3$","$x = 2$ hoặc $x = -3$","$x = 5$"], c:2, explain:"Tích bằng $0$ khi ít nhất một thừa số bằng $0$: $x-2=0$ hoặc $x+3=0$. Suy ra $x=2$ hoặc $x=-3$." },
       { t:"mc", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 4", q:"Tập nghiệm của bất phương trình $2x + 4 < 0$ là:",
-        opts:["$x < -2$","$x > -2$","$x < 2$","$x > 2$"], c:0, explain:"$2x < -4$ nên $x < -2$." },
+        opts:["$x < -2$","$x > -2$","$x < 2$","$x > 2$"], c:0, explain:"Chuyển $4$ sang vế phải và đổi dấu: $2x<-4$. Chia hai vế cho số dương $2$ (không đổi chiều bất phương trình): $x<-2$." },
       { t:"tf", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 5a", q:"$\\sqrt{x^2} = x$ với mọi số thực $x$.",
         a:false, explain:"$\\sqrt{x^2} = |x|$; ví dụ $x = -1$ thì $\\sqrt{1} = 1 \\ne -1$." },
       { t:"tf", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 5b", q:"$(\\sqrt{3})^2 = 3$.",
         a:true, explain:"Bình phương của căn bậc hai số học." },
       { t:"short", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 6", q:"Tính: $\\sqrt{100} - \\sqrt{36} = ?$",
-        accept:["4"], label:"4", explain:"$10 - 6 = 4$." },
+        accept:["4"], label:"4", explain:"Tính từng căn trước: $\\sqrt{100}=10$ vì $10^2=100$, $\\sqrt{36}=6$ vì $6^2=36$. Vậy $\\sqrt{100}-\\sqrt{36}=10-6=4$." },
       { t:"short", s:"Buổi 1 · Đại số — Ôn tập chương II + Căn bậc hai", no:"Câu 7", q:"Tính: $\\sqrt{2} \\times \\sqrt{8} = ?$",
-        accept:["4"], label:"4", explain:"$\\sqrt{2 \\times 8} = \\sqrt{16} = 4$." },
+        accept:["4"], label:"4", explain:"Dùng quy tắc nhân hai căn bậc hai: $\\sqrt{2}\\times\\sqrt{8}=\\sqrt{2\\times8}=\\sqrt{16}=4$." },
       { t:"mc", s:"Buổi 2 · Hình học — Mở đầu về đường tròn", no:"Câu 8", q:"Đường kính của đường tròn $(O; 7\\text{ cm})$ dài bao nhiêu?",
-        opts:["$7$ cm","$14$ cm","$3{,}5$ cm","$21$ cm"], c:1, explain:"Đường kính $= 2R = 14$ cm." },
+        opts:["$7$ cm","$14$ cm","$3{,}5$ cm","$21$ cm"], c:1, explain:"Đường kính gấp đôi bán kính: $d=2R=2\\cdot7=14$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học — Mở đầu về đường tròn", no:"Câu 9", q:"Tâm đối xứng của đường tròn $(O; R)$ là điểm nào?", wide:true,
         opts:["Một điểm trên đường tròn","Tâm $O$","Một điểm ngoài đường tròn","Không có tâm đối xứng"], c:1, explain:"Tâm $O$ là tâm đối xứng của đường tròn." },
       { t:"mc", s:"Buổi 2 · Hình học — Mở đầu về đường tròn", no:"Câu 10", q:"Điểm $M$ nằm trong đường tròn $(O; R)$ khi nào?",
-        opts:["$OM = R$","$OM < R$","$OM > R$","$OM = 2R$"], c:1, explain:"$M$ nằm trong khi $OM < R$." },
+        opts:["$OM = R$","$OM < R$","$OM > R$","$OM = 2R$"], c:1, explain:"So sánh khoảng cách $OM$ với bán kính $R$: $OM<R$ thì $M$ nằm trong đường tròn, $OM=R$ thì $M$ nằm trên đường tròn, $OM>R$ thì $M$ nằm ngoài đường tròn." },
       { t:"mc", s:"Buổi 2 · Hình học — Mở đầu về đường tròn", no:"Câu 11", q:"Đường tròn có bao nhiêu trục đối xứng?",
         opts:["$1$","$2$","$4$","Vô số"], c:3, explain:"Mọi đường thẳng đi qua tâm $O$ đều là trục đối xứng." },
       { t:"tf", s:"Buổi 2 · Hình học — Mở đầu về đường tròn", no:"Câu 12a", q:"Mọi đường kính đều là dây của đường tròn.",
@@ -2751,21 +2753,21 @@
     ];
     var WEEK11_7 = [
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 1", q:"$\\sqrt{169}$ bằng bao nhiêu? (Ghi kết quả)",
-        accept:["13"], label:"13", explain:"$13^2 = 169$ nên $\\sqrt{169} = 13$." },
+        accept:["13"], label:"13", explain:"Căn bậc hai số học của $169$ là số không âm có bình phương bằng $169$. Vì $13^2=169$ nên $\\sqrt{169}=13$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"Số nào sau đây là số thực nhưng không phải số hữu tỉ?",
         opts:["$0,(7)$","$\\sqrt{9}$","$\\sqrt{5}$","$-\\dfrac{3}{4}$"], c:2, explain:"$\\sqrt{5}$ là số vô tỉ nên là số thực nhưng không phải số hữu tỉ." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"$|-\\sqrt{3}|$ bằng bao nhiêu?",
-        opts:["$-\\sqrt{3}$","$\\sqrt{3}$","$3$","$0$"], c:1, explain:"$|-\\sqrt{3}|=\\sqrt{3}$." },
+        opts:["$-\\sqrt{3}$","$\\sqrt{3}$","$3$","$0$"], c:1, explain:"Giá trị tuyệt đối của một số âm bằng số đối của nó. Vì $-\\sqrt{3}<0$ nên $|-\\sqrt{3}|=-(-\\sqrt{3})=\\sqrt{3}$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"So sánh $\\sqrt{10}$ và $3,1$:",
-        opts:["$\\sqrt{10}>3,1$","$\\sqrt{10}<3,1$","$\\sqrt{10}=3,1$","không so sánh được"], c:0, explain:"$3,1=\\sqrt{9,61}<\\sqrt{10}$." },
+        opts:["$\\sqrt{10}>3,1$","$\\sqrt{10}<3,1$","$\\sqrt{10}=3,1$","không so sánh được"], c:0, explain:"Đưa $3{,}1$ vào trong căn: $3{,}1=\\sqrt{3{,}1^2}=\\sqrt{9{,}61}$. Vì $9{,}61<10$ nên $\\sqrt{9{,}61}<\\sqrt{10}$, tức là $3{,}1<\\sqrt{10}$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$\\sqrt{(-4)^2}=-4$.",
-        a:false, explain:"$\\sqrt{(-4)^2}=\\sqrt{16}=4\\ne -4$." },
+        a:false, explain:"Căn bậc hai số học luôn không âm: $\\sqrt{(-4)^2}=\\sqrt{16}=4$. Vì $4\\ne-4$ nên khẳng định $\\sqrt{(-4)^2}=-4$ là sai." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"Mọi số thực đều có số đối.",
         a:true, explain:"Mọi số thực $a$ đều có số đối $-a$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $\\sqrt{100}-\\sqrt{36}=\\ldots$",
-        accept:["4"], label:"4", explain:"$\\sqrt{100}-\\sqrt{36}=10-6=4$." },
+        accept:["4"], label:"4", explain:"Tính từng căn trước: $\\sqrt{100}=10$ vì $10^2=100$, $\\sqrt{36}=6$ vì $6^2=36$. Vậy $\\sqrt{100}-\\sqrt{36}=10-6=4$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Số đối của $\\sqrt{7}$ là:",
-        opts:["$-\\sqrt{7}$","$\\sqrt{7}$","$7$","$-7$"], c:0, explain:"Số đối của $\\sqrt{7}$ là $-\\sqrt{7}$." },
+        opts:["$-\\sqrt{7}$","$\\sqrt{7}$","$7$","$-7$"], c:0, explain:"Hai số đối nhau có tổng bằng $0$ và chỉ khác nhau ở dấu. Số đối của $\\sqrt{7}$ là $-\\sqrt{7}$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Hai tam giác vuông bằng nhau theo trường hợp hai cạnh góc vuông khi:", wide:true,
         opts:["hai cạnh huyền bằng nhau","hai cạnh góc vuông tương ứng bằng nhau","một cạnh góc vuông và một góc nhọn bằng nhau","cạnh huyền và một góc nhọn bằng nhau"], c:1, explain:"Hai cạnh góc vuông tương ứng bằng nhau." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Cho $\\triangle ABC$ vuông tại $A$ và $\\triangle DEF$ vuông tại $D$ có $BC=EF$, $\\widehat{B}=\\widehat{E}$. Kết luận đúng là:", wide:true,
@@ -2797,7 +2799,7 @@
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"$x^3-8=(x-2)(x^2+2x+4)$.",
         a:true, explain:"$x^3-8=x^3-2^3=(x-2)(x^2+2x+4)$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính $21^3$ (ghi kết quả):",
-        accept:["9261"], label:"9261", explain:"$21^3=9261$." },
+        accept:["9261"], label:"9261", explain:"Lũy thừa bậc ba là tích của ba thừa số bằng nhau: $21^3=21\\cdot21\\cdot21=441\\cdot21=9261$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Khai triển $(x-3)^3$, hệ số của $x^2$ bằng:",
         accept:["-9","−9"], label:"-9", explain:"$(x-3)^3=x^3-9x^2+27x-27$, hệ số của $x^2$ là $-9$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Đường trung bình của tam giác là đoạn thẳng:", wide:true,
@@ -2805,35 +2807,35 @@
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Cho $\\triangle ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Khẳng định nào đúng?",
         opts:["$MN\\parallel BC$ và $MN=\\dfrac12 BC$","$MN\\parallel AB$ và $MN=\\dfrac12 BC$","$MN=BC$","$MN\\perp BC$"], c:0, explain:"$MN$ là đường trung bình nên $MN\\parallel BC$ và $MN=\\frac12 BC$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 10", q:"Cho $\\triangle ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$, $BC=18$ cm. Độ dài $MN$ bằng:",
-        opts:["$9$ cm","$6$ cm","$12$ cm","$18$ cm"], c:0, explain:"$MN=\\frac12 BC=9$ cm." },
+        opts:["$9$ cm","$6$ cm","$12$ cm","$18$ cm"], c:0, explain:"$M$, $N$ là trung điểm của $AB$, $AC$ nên $MN$ là đường trung bình của $\\triangle ABC$. Đường trung bình song song với $BC$ và bằng nửa $BC$: $MN=\\dfrac12 BC=\\dfrac12\\cdot18=9$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 11", q:"Cho $\\triangle ABC$, $D$ là trung điểm của $AB$, $E$ là trung điểm của $AC$, $DE=5$ cm. Độ dài $BC$ bằng:",
-        opts:["$10$ cm","$5$ cm","$15$ cm","$2{,}5$ cm"], c:0, explain:"$BC=2\\cdot DE=10$ cm." },
+        opts:["$10$ cm","$5$ cm","$15$ cm","$2{,}5$ cm"], c:0, explain:"$D$, $E$ là trung điểm của $AB$, $AC$ nên $DE$ là đường trung bình của $\\triangle ABC$, do đó $DE=\\dfrac12 BC$. Suy ra $BC=2\\cdot DE=2\\cdot5=10$ cm." },
       { t:"tf", s:"Buổi 2 · Hình học", no:"Câu 12a", q:"Đường trung bình của tam giác song song với cạnh thứ ba.",
         a:true, explain:"Đường trung bình song song với cạnh thứ ba." },
       { t:"tf", s:"Buổi 2 · Hình học", no:"Câu 12b", q:"Đường trung bình của tam giác bằng cạnh thứ ba.",
         a:false, explain:"Đường trung bình bằng NỬA cạnh thứ ba, không bằng cả cạnh." },
       { t:"short", s:"Buổi 2 · Hình học", no:"Câu 13", q:"Cho $\\triangle ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$, $BC=24$ cm. Độ dài $MN$ bằng:",
-        accept:["12","12cm","12 cm"], label:"12 cm", explain:"$MN=\\frac12 BC=12$ cm." },
+        accept:["12","12cm","12 cm"], label:"12 cm", explain:"$M$, $N$ là trung điểm của $AB$, $AC$ nên $MN$ là đường trung bình của $\\triangle ABC$, do đó $MN=\\dfrac12 BC=\\dfrac12\\cdot24=12$ cm." },
       { t:"short", s:"Buổi 2 · Hình học", no:"Câu 14", q:"Cho $\\triangle ABC$, $D$ là trung điểm của $AB$, $E$ là trung điểm của $AC$. Biết $DE=x+3$ (cm) và $BC=3x-1$ (cm). Giá trị của $x$ bằng:",
-        accept:["7"], label:"7", explain:"$2(x+3)=3x-1$ nên $x=7$." }
+        accept:["7"], label:"7", explain:"$D$, $E$ là trung điểm của $AB$, $AC$ nên $DE$ là đường trung bình, suy ra $BC=2\\cdot DE$, tức là $3x-1=2(x+3)$. Giải ra $3x-1=2x+6$ nên $x=7$." }
     ];
     var WEEK11_9 = [
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"Căn thức $\\sqrt{x-1}$ xác định khi nào?",
         opts:["$x\\ge 1$","$x>1$","$x\\le 1$","$x<1$"], c:0, explain:"$\\sqrt{x-1}$ xác định khi $x-1\\ge 0$, tức $x\\ge 1$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"$\\sqrt{(-3)^2}$ bằng bao nhiêu?",
-        opts:["$-3$","$3$","$\\pm 3$","$9$"], c:1, explain:"$\\sqrt{(-3)^2}=|-3|=3$." },
+        opts:["$-3$","$3$","$\\pm 3$","$9$"], c:1, explain:"Với mọi số $a$, $\\sqrt{a^2}=|a|$. Do đó $\\sqrt{(-3)^2}=|-3|=3$ (căn bậc hai số học luôn không âm)." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 3", q:"Tính: $\\sqrt{20}\\cdot\\sqrt{5}=?$",
-        accept:["10"], label:"10", explain:"$\\sqrt{20}\\cdot\\sqrt{5}=\\sqrt{100}=10$." },
+        accept:["10"], label:"10", explain:"Dùng quy tắc nhân hai căn bậc hai: $\\sqrt{20}\\cdot\\sqrt{5}=\\sqrt{20\\cdot5}=\\sqrt{100}=10$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"$\\sqrt{(1-\\sqrt{5})^2}$ bằng bao nhiêu?",
         opts:["$1-\\sqrt{5}$","$\\sqrt{5}-1$","$\\sqrt{5}+1$","$5-1$"], c:1, explain:"$1-\\sqrt{5}<0$ nên $\\sqrt{(1-\\sqrt{5})^2}=\\sqrt{5}-1$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$\\sqrt{A^2}=A$ với mọi biểu thức $A$.",
         a:false, explain:"$\\sqrt{A^2}=|A|$, chỉ bằng $A$ khi $A\\ge 0$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"$\\sqrt{9\\cdot 4}=\\sqrt{9}\\cdot\\sqrt{4}$.",
-        a:true, explain:"$\\sqrt{9\\cdot 4}=\\sqrt{36}=6=\\sqrt{9}\\cdot\\sqrt{4}$." },
+        a:true, explain:"Dùng quy tắc khai phương một tích: $\\sqrt{9\\cdot4}=\\sqrt{36}=6$ và $\\sqrt{9}\\cdot\\sqrt{4}=3\\cdot2=6$. Hai vế bằng nhau nên khẳng định đúng." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $\\sqrt{81}-\\sqrt{16}=?$",
-        accept:["5"], label:"5", explain:"$\\sqrt{81}-\\sqrt{16}=9-4=5$." },
+        accept:["5"], label:"5", explain:"Tính từng căn trước: $\\sqrt{81}=9$ vì $9^2=81$, $\\sqrt{16}=4$ vì $4^2=16$. Vậy $\\sqrt{81}-\\sqrt{16}=9-4=5$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Rút gọn: $\\sqrt{98}$ bằng:",
-        opts:["$7\\sqrt{2}$","$7\\sqrt{3}$","$14\\sqrt{2}$","$49\\sqrt{2}$"], c:0, explain:"$\\sqrt{98}=\\sqrt{49\\cdot 2}=7\\sqrt{2}$." },
+        opts:["$7\\sqrt{2}$","$7\\sqrt{3}$","$14\\sqrt{2}$","$49\\sqrt{2}$"], c:0, explain:"Tách $98=49\\cdot2$ rồi khai phương từng thừa số: $\\sqrt{98}=\\sqrt{49\\cdot2}=\\sqrt{49}\\cdot\\sqrt{2}=7\\sqrt{2}$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Dây dài nhất của đường tròn $(O;6\\,\\text{cm})$ dài bao nhiêu?",
         opts:["$6\\,\\text{cm}$","$12\\,\\text{cm}$","$3\\,\\text{cm}$","$18\\,\\text{cm}$"], c:1, explain:"Dây dài nhất là đường kính: $2R=12$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Góc ở tâm $\\widehat{AOB}=80^\\circ$. Số đo cung nhỏ $AB$ bằng bao nhiêu?",
@@ -2855,19 +2857,19 @@
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"Số lớn nhất trong các số sau là:",
         opts:["$-\\sqrt{5}$","$-2,1$","$-\\pi$","$-2,6$"], c:1, explain:"$-2,1$ lớn nhất vì $-2,1>-\\sqrt{5}\\approx-2,24>-2,6>-\\pi\\approx-3,14$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"$|\\sqrt{3}-2|$ bằng:",
-        opts:["$\\sqrt{3}-2$","$2-\\sqrt{3}$","$\\sqrt{3}+2$","$-2-\\sqrt{3}$"], c:1, explain:"Vì $\\sqrt{3}<2$ nên $|\\sqrt{3}-2|=2-\\sqrt{3}$." },
+        opts:["$\\sqrt{3}-2$","$2-\\sqrt{3}$","$\\sqrt{3}+2$","$-2-\\sqrt{3}$"], c:1, explain:"Vì $3<4$ nên $\\sqrt{3}<\\sqrt{4}=2$, do đó $\\sqrt{3}-2<0$. Giá trị tuyệt đối của số âm bằng số đối của nó: $|\\sqrt{3}-2|=-(\\sqrt{3}-2)=2-\\sqrt{3}$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"Khẳng định nào sau đây sai?",
-        opts:["$|-5|=5$","$|0|=0$","$|-\\sqrt{2}|=-\\sqrt{2}$","$|3,5|=3,5$"], c:2, explain:"$|-\\sqrt{2}|=\\sqrt{2}$, không bằng $-\\sqrt{2}$." },
+        opts:["$|-5|=5$","$|0|=0$","$|-\\sqrt{2}|=-\\sqrt{2}$","$|3,5|=3,5$"], c:2, explain:"Giá trị tuyệt đối luôn không âm và bằng số đối của số âm: $|-\\sqrt{2}|=\\sqrt{2}$, không bằng $-\\sqrt{2}$. Vậy khẳng định $|-\\sqrt{2}|=-\\sqrt{2}$ là khẳng định sai." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"Thứ tự tăng dần đúng là:",
         opts:["$-\\sqrt{2}<-1,5<0<\\sqrt{3}<2$","$-1,5<-\\sqrt{2}<0<\\sqrt{3}<2$","$-1,5<-\\sqrt{2}<\\sqrt{3}<0<2$","$-\\sqrt{2}<-1,5<\\sqrt{3}<0<2$"], c:1, explain:"$-\\sqrt{2}\\approx-1,41>-1,5$ nên $-1,5<-\\sqrt{2}<0<\\sqrt{3}<2$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"Số thực âm có giá trị tuyệt đối là số âm.",
         a:false, explain:"Giá trị tuyệt đối của số thực âm là số dương." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"Hai số đối nhau có giá trị tuyệt đối bằng nhau.",
-        a:true, explain:"$|a|=|-a|$." },
+        a:true, explain:"Hai số đối nhau $a$ và $-a$ cách đều điểm $0$ trên trục số nên có giá trị tuyệt đối bằng nhau: $|a|=|-a|$. Khẳng định đúng." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $|-4,2|+|1,5|=\\ldots$",
-        accept:["5,7","5.7"], label:"5,7", explain:"$|-4,2|+|1,5|=4,2+1,5=5,7$." },
+        accept:["5,7","5.7"], label:"5,7", explain:"Bỏ dấu giá trị tuyệt đối trước: $|-4{,}2|=4{,}2$ và $|1{,}5|=1{,}5$. Vậy $|-4{,}2|+|1{,}5|=4{,}2+1{,}5=5{,}7$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Số đối của $-\\sqrt{6}$ là:",
-        opts:["$\\sqrt{6}$","$-\\sqrt{6}$","$6$","$-6$"], c:0, explain:"Số đối của $-\\sqrt{6}$ là $\\sqrt{6}$." },
+        opts:["$\\sqrt{6}$","$-\\sqrt{6}$","$6$","$-6$"], c:0, explain:"Hai số đối nhau có tổng bằng $0$ và chỉ khác nhau ở dấu. Số đối của $-\\sqrt{6}$ là $\\sqrt{6}$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Tam giác cân là tam giác có:",
         opts:["ba cạnh bằng nhau","hai cạnh bằng nhau","ba góc bằng nhau","một góc vuông"], c:1, explain:"Định nghĩa: tam giác cân là tam giác có hai cạnh bằng nhau." },
       { t:"short", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Cho $\\triangle ABC$ cân tại $A$ có $\\widehat{B}=70^\\circ$. Số đo của $\\widehat{A}$ bằng $\\ldots^\\circ$.",
@@ -2895,7 +2897,7 @@
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 4", q:"$99^2$ bằng:",
         opts:["$9801$","$9901$","$9800$","$10001$"], c:0, explain:"$99^2=(100-1)^2=10000-200+1=9801$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$(a+b)^2=a^2+b^2$.",
-        a:false, explain:"$(a+b)^2=a^2+2ab+b^2$." },
+        a:false, explain:"Hằng đẳng thức bình phương của một tổng là $(a+b)^2=a^2+2ab+b^2$, còn thiếu hạng tử $2ab$ so với vế phải đã cho. Vậy khẳng định $(a+b)^2=a^2+b^2$ là sai." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"$3x(x+2)=3x^2+6x$.",
         a:true, explain:"Nhân vào: $3x\\cdot x+3x\\cdot 2=3x^2+6x$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Phân tích $6x^2y-9xy^2$ thành nhân tử, nhân tử chung lớn nhất là:",
@@ -2921,21 +2923,21 @@
     ];
     var WEEK12_9 = [
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"$\\dfrac{\\sqrt{50}}{\\sqrt{2}}$ bằng bao nhiêu?",
-        opts:["$5$","$25$","$5\\sqrt{2}$","$10$"], c:0, explain:"$\\dfrac{\\sqrt{50}}{\\sqrt{2}}=\\sqrt{\\dfrac{50}{2}}=\\sqrt{25}=5$." },
+        opts:["$5$","$25$","$5\\sqrt{2}$","$10$"], c:0, explain:"Dùng quy tắc chia hai căn bậc hai: $\\dfrac{\\sqrt{50}}{\\sqrt{2}}=\\sqrt{\\dfrac{50}{2}}=\\sqrt{25}=5$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 2", q:"$\\sqrt{\\dfrac{36}{49}}$ bằng bao nhiêu?",
-        opts:["$\\dfrac{6}{7}$","$\\dfrac{7}{6}$","$\\dfrac{36}{7}$","$\\dfrac{6}{49}$"], c:0, explain:"$\\sqrt{\\dfrac{36}{49}}=\\dfrac{\\sqrt{36}}{\\sqrt{49}}=\\dfrac{6}{7}$." },
+        opts:["$\\dfrac{6}{7}$","$\\dfrac{7}{6}$","$\\dfrac{36}{7}$","$\\dfrac{6}{49}$"], c:0, explain:"Dùng quy tắc khai phương một thương: $\\sqrt{\\dfrac{36}{49}}=\\dfrac{\\sqrt{36}}{\\sqrt{49}}=\\dfrac{6}{7}$." },
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 3", q:"$\\dfrac{4}{\\sqrt{2}}$ bằng bao nhiêu?",
-        opts:["$2\\sqrt{2}$","$\\sqrt{2}$","$4\\sqrt{2}$","$2$"], c:0, explain:"$\\dfrac{4}{\\sqrt{2}}=\\dfrac{4\\sqrt{2}}{2}=2\\sqrt{2}$." },
+        opts:["$2\\sqrt{2}$","$\\sqrt{2}$","$4\\sqrt{2}$","$2$"], c:0, explain:"Trục căn thức ở mẫu bằng cách nhân cả tử và mẫu với $\\sqrt{2}$: $\\dfrac{4}{\\sqrt{2}}=\\dfrac{4\\sqrt{2}}{\\sqrt{2}\\cdot\\sqrt{2}}=\\dfrac{4\\sqrt{2}}{2}=2\\sqrt{2}$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 4", q:"Tính: $\\dfrac{\\sqrt{12}}{\\sqrt{3}}=?$",
-        accept:["2"], label:"2", explain:"$\\dfrac{\\sqrt{12}}{\\sqrt{3}}=\\sqrt{\\dfrac{12}{3}}=\\sqrt{4}=2$." },
+        accept:["2"], label:"2", explain:"Dùng quy tắc chia hai căn bậc hai: $\\dfrac{\\sqrt{12}}{\\sqrt{3}}=\\sqrt{\\dfrac{12}{3}}=\\sqrt{4}=2$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5a", q:"$\\dfrac{\\sqrt{4}}{\\sqrt{9}}=\\sqrt{\\dfrac{4}{9}}$.",
         a:true, explain:"Quy tắc khai căn với phép chia: $\\dfrac{\\sqrt{A}}{\\sqrt{B}}=\\sqrt{\\dfrac{A}{B}}$." },
       { t:"tf", s:"Buổi 1 · Đại số", no:"Câu 5b", q:"$\\dfrac{\\sqrt{-4}}{\\sqrt{-9}}=\\sqrt{\\dfrac{4}{9}}$.",
         a:false, explain:"$\\sqrt{-4}$ và $\\sqrt{-9}$ không xác định (không có căn bậc hai của số âm)." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 6", q:"Tính: $\\dfrac{\\sqrt{98}}{\\sqrt{2}}=?$",
-        accept:["7"], label:"7", explain:"$\\dfrac{\\sqrt{98}}{\\sqrt{2}}=\\sqrt{\\dfrac{98}{2}}=\\sqrt{49}=7$." },
+        accept:["7"], label:"7", explain:"Dùng quy tắc chia hai căn bậc hai: $\\dfrac{\\sqrt{98}}{\\sqrt{2}}=\\sqrt{\\dfrac{98}{2}}=\\sqrt{49}=7$." },
       { t:"short", s:"Buổi 1 · Đại số", no:"Câu 7", q:"Tính: $\\dfrac{\\sqrt{75}}{\\sqrt{3}}=?$",
-        accept:["5"], label:"5", explain:"$\\dfrac{\\sqrt{75}}{\\sqrt{3}}=\\sqrt{\\dfrac{75}{3}}=\\sqrt{25}=5$." },
+        accept:["5"], label:"5", explain:"Dùng quy tắc chia hai căn bậc hai: $\\dfrac{\\sqrt{75}}{\\sqrt{3}}=\\sqrt{\\dfrac{75}{3}}=\\sqrt{25}=5$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 8", q:"Đường tròn $(O;4\\,\\text{cm})$, cung có số đo $90^\\circ$ dài bao nhiêu?",
         opts:["$2\\pi\\,\\text{cm}$","$4\\pi\\,\\text{cm}$","$\\pi\\,\\text{cm}$","$8\\pi\\,\\text{cm}$"], c:0, explain:"$l=\\dfrac{\\pi Rn}{180}=\\dfrac{\\pi\\cdot 4\\cdot 90}{180}=2\\pi$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 9", q:"Hình quạt tròn bán kính $6\\,\\text{cm}$, ứng với cung $120^\\circ$, có diện tích bằng bao nhiêu?",
@@ -2945,27 +2947,27 @@
       { t:"short", s:"Buổi 2 · Hình học", no:"Câu 11", q:"Một cung tròn dài $3\\pi\\,\\text{cm}$ trên đường tròn bán kính $9\\,\\text{cm}$ có số đo bằng bao nhiêu độ?",
         accept:["60","60°","60 độ"], label:"60°", explain:"$l=\\dfrac{\\pi Rn}{180}$ nên $3\\pi=\\dfrac{\\pi\\cdot 9\\cdot n}{180}$, suy ra $n=60^\\circ$." },
       { t:"tf", s:"Buổi 2 · Hình học", no:"Câu 12a", q:"Diện tích hình quạt tròn bằng nửa tích của độ dài cung và bán kính.",
-        a:true, explain:"$S=\\dfrac{lR}{2}$." },
+        a:true, explain:"Diện tích hình quạt tròn bán kính $R$, độ dài cung $l$ là $S=\\dfrac{lR}{2}$, tức là bằng nửa tích của độ dài cung và bán kính. Khẳng định đúng." },
       { t:"tf", s:"Buổi 2 · Hình học", no:"Câu 12b", q:"Diện tích hình vành khuyên bằng $\\pi(R-r)^2$.",
         a:false, explain:"Đúng là $S=\\pi(R^2-r^2)$, không phải $\\pi(R-r)^2$." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 13", q:"Đường tròn $(O;5\\,\\text{cm})$, cung có số đo $36^\\circ$ dài bao nhiêu xăng-ti-mét?",
-        opts:["$\\pi\\,\\text{cm}$","$2\\pi\\,\\text{cm}$","$\\frac{\\pi}{2}\\,\\text{cm}$","$5\\pi\\,\\text{cm}$"], c:0, explain:"$l=\\dfrac{\\pi\\cdot 5\\cdot 36}{180}=\\pi$ cm." },
+        opts:["$\\pi\\,\\text{cm}$","$2\\pi\\,\\text{cm}$","$\\frac{\\pi}{2}\\,\\text{cm}$","$5\\pi\\,\\text{cm}$"], c:0, explain:"Độ dài cung $n^\\circ$ của đường tròn bán kính $R$ là $l=\\dfrac{\\pi Rn}{180}$. Thay $R=5$ cm, $n=36$: $l=\\dfrac{\\pi\\cdot5\\cdot36}{180}=\\pi$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học", no:"Câu 14", q:"Hình vành khuyên có bán kính $6\\,\\text{cm}$ và $2\\,\\text{cm}$ có diện tích bằng bao nhiêu xăng-ti-mét vuông?",
         opts:["$32\\pi\\,\\text{cm}^2$","$40\\pi\\,\\text{cm}^2$","$28\\pi\\,\\text{cm}^2$","$8\\pi\\,\\text{cm}^2$"], c:0, explain:"$S=\\pi(6^2-2^2)=\\pi(36-4)=32\\pi$ cm$^2$." },
     ];
     var WEEK13_6 = [
       { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 1", q:"Số đối của $-7$ là:",
-        opts:["$7$","$-7$","$0$","$\\frac{1}{7}$"], c:0, explain:"Số đối của $-7$ là $7$." },
+        opts:["$7$","$-7$","$0$","$\\frac{1}{7}$"], c:0, explain:"Hai số đối nhau có tổng bằng $0$ và chỉ khác nhau ở dấu. Số đối của $-7$ là $7$ vì $-7+7=0$." },
       { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 2", q:"$|-9| + |5|$ bằng:",
         opts:["$-4$","$4$","$14$","$-14$"], c:2, explain:"$|-9| = 9$, $|5| = 5$ nên $9 + 5 = 14$." },
       { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 3", q:"$(-8) + 5$ bằng:",
-        opts:["$-3$","$3$","$13$","$-13$"], c:0, explain:"$(-8) + 5 = -(8 - 5) = -3$." },
+        opts:["$-3$","$3$","$13$","$-13$"], c:0, explain:"Cộng hai số nguyên khác dấu: lấy giá trị tuyệt đối lớn trừ giá trị tuyệt đối nhỏ rồi đặt dấu của số có giá trị tuyệt đối lớn hơn: $(-8)+5=-(8-5)=-3$." },
       { t:"mc", s:"Buổi 1 · Số nguyên", no:"Câu 4", q:"$12 - (-7)$ bằng:",
-        opts:["$5$","$-5$","$19$","$-19$"], c:2, explain:"$12 - (-7) = 12 + 7 = 19$." },
+        opts:["$5$","$-5$","$19$","$-19$"], c:2, explain:"Trừ một số nguyên là cộng với số đối của nó: $12-(-7)=12+7=19$." },
       { t:"tf", s:"Buổi 1 · Số nguyên", no:"Câu 5a", q:"Mọi số nguyên âm đều nhỏ hơn $0$.",
         a:true, explain:"Số nguyên âm là số nhỏ hơn $0$." },
       { t:"tf", s:"Buổi 1 · Số nguyên", no:"Câu 5b", q:"$|-4| = -4$.",
-        a:false, explain:"$|-4| = 4$." },
+        a:false, explain:"Giá trị tuyệt đối của một số âm bằng số đối của nó và luôn không âm: $|-4|=4$, không bằng $-4$. Khẳng định sai." },
       { t:"short", s:"Buổi 1 · Số nguyên", no:"Câu 6", q:"Tính: $(-6) + (-9) = \\ldots$",
         accept:["-15","−15"], label:"−15", explain:"$(-6) + (-9) = -(6 + 9) = -15$." },
       { t:"short", s:"Buổi 1 · Số nguyên", no:"Câu 7", q:"Số nguyên $x$ thỏa mãn $|x| = 6$ và $x < 0$ là $x = \\ldots$",
@@ -2979,11 +2981,11 @@
       { t:"mc", s:"Buổi 2 · Số nguyên", no:"Câu 11", q:"Tính: $15 - (8 - 3)$ bằng:",
         opts:["$10$","$4$","$20$","$26$"], c:0, explain:"$15 - (8 - 3) = 15 - 5 = 10$." },
       { t:"tf", s:"Buổi 2 · Số nguyên", no:"Câu 12a", q:"Tích của hai số nguyên âm là một số nguyên dương.",
-        a:true, explain:"Âm nhân âm ra dương." },
+        a:true, explain:"Quy tắc dấu khi nhân hai số nguyên: âm nhân âm ra dương, dương nhân dương ra dương, hai số khác dấu nhân nhau ra âm. Khẳng định đúng." },
       { t:"tf", s:"Buổi 2 · Số nguyên", no:"Câu 12b", q:"$(-2)^3 = 6$.",
         a:false, explain:"$(-2)^3 = (-2) \\times (-2) \\times (-2) = -8$." },
       { t:"short", s:"Buổi 2 · Số nguyên", no:"Câu 13", q:"Tính: $(-7) \\times (-8) = \\ldots$",
-        accept:["56"], label:"56", explain:"$(-7) \\times (-8) = 56$." },
+        accept:["56"], label:"56", explain:"Hai số nguyên âm nhân nhau cho kết quả dương, phần số là $7\\times8=56$. Vậy $(-7)\\times(-8)=56$." },
       { t:"short", s:"Buổi 2 · Số nguyên", no:"Câu 14", q:"Tính: $25 + (-17) - 8 = \\ldots$",
         accept:["0"], label:"0", explain:"$25 + (-17) - 8 = 25 - 17 - 8 = 0$." }
     ];
@@ -2991,19 +2993,19 @@
       { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 1", q:"Số nào sau đây là số vô tỉ?",
         opts:["$0{,}25$","$\\sqrt{16}$","$\\sqrt{7}$","$\\frac{3}{4}$"], c:2, explain:"$\\sqrt{7}$ là số thập phân vô hạn không tuần hoàn." },
       { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 2", q:"Viết $0,(3)$ dưới dạng phân số được:",
-        opts:["$\\frac{1}{3}$","$\\frac{3}{10}$","$\\frac{1}{9}$","$3$"], c:0, explain:"$0,(3) = \\frac{3}{9} = \\frac{1}{3}$." },
+        opts:["$\\frac{1}{3}$","$\\frac{3}{10}$","$\\frac{1}{9}$","$3$"], c:0, explain:"Số thập phân vô hạn tuần hoàn $0,(3)$ có một chữ số trong chu kì nên $0,(3)=\\dfrac{3}{9}=\\dfrac{1}{3}$." },
       { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 3", q:"$\\sqrt{25} + \\sqrt{36}$ bằng:",
-        opts:["$5$","$11$","$61$","$30$"], c:1, explain:"$5 + 6 = 11$." },
+        opts:["$5$","$11$","$61$","$30$"], c:1, explain:"Tính từng căn trước: $\\sqrt{25}=5$ vì $5^2=25$, $\\sqrt{36}=6$ vì $6^2=36$. Vậy $\\sqrt{25}+\\sqrt{36}=5+6=11$." },
       { t:"mc", s:"Buổi 1 · Đại số — Số thực", no:"Câu 4", q:"So sánh $\\sqrt{5}$ và $2{,}3$: khẳng định đúng là:",
-        opts:["$\\sqrt{5} > 2{,}3$","$\\sqrt{5} < 2{,}3$","$\\sqrt{5} = 2{,}3$","Không so sánh được"], c:1, explain:"$\\sqrt{5} \\approx 2{,}236 < 2{,}3$." },
+        opts:["$\\sqrt{5} > 2{,}3$","$\\sqrt{5} < 2{,}3$","$\\sqrt{5} = 2{,}3$","Không so sánh được"], c:1, explain:"Vì $2{,}3^2=5{,}29>5$ nên $2{,}3>\\sqrt{5}$ (cũng có thể thấy $\\sqrt{5}\\approx2{,}236<2{,}3$). Vậy $\\sqrt{5}<2{,}3$." },
       { t:"tf", s:"Buổi 1 · Đại số — Số thực", no:"Câu 5a", q:"Mọi số thập phân vô hạn tuần hoàn đều là số hữu tỉ.",
         a:true, explain:"Số thập phân vô hạn tuần hoàn viết được dưới dạng phân số." },
       { t:"tf", s:"Buổi 1 · Đại số — Số thực", no:"Câu 5b", q:"$\\sqrt{16}$ là số vô tỉ.",
-        a:false, explain:"$\\sqrt{16} = 4$ là số hữu tỉ." },
+        a:false, explain:"Vì $4^2=16$ nên $\\sqrt{16}=4$, mà $4$ là số hữu tỉ. Vậy khẳng định $\\sqrt{16}$ là số vô tỉ là sai." },
       { t:"short", s:"Buổi 1 · Đại số — Số thực", no:"Câu 6", q:"Tính: $|-3{,}7| - 1{,}2 = \\ldots$",
         accept:["2.5","2,5"], label:"2,5", explain:"$|-3{,}7| = 3{,}7$ nên $3{,}7 - 1{,}2 = 2{,}5$." },
       { t:"short", s:"Buổi 1 · Đại số — Số thực", no:"Câu 7", q:"Tính: $\\sqrt{81} - \\sqrt{16} = \\ldots$",
-        accept:["5"], label:"5", explain:"$9 - 4 = 5$." },
+        accept:["5"], label:"5", explain:"Tính từng căn trước: $\\sqrt{81}=9$ vì $9^2=81$, $\\sqrt{16}=4$ vì $4^2=16$. Vậy $\\sqrt{81}-\\sqrt{16}=9-4=5$." },
       { t:"mc", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 8", q:"Đường trung trực của đoạn thẳng $AB$ là đường thẳng:", wide:true,
         opts:["Song song với $AB$","Vuông góc với $AB$ tại trung điểm của $AB$","Đi qua trung điểm của $AB$","Vuông góc với $AB$"], c:1, explain:"Đường trung trực vuông góc với đoạn thẳng tại trung điểm của nó." },
       { t:"mc", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 9", q:"Điểm $M$ thuộc đường trung trực của đoạn thẳng $AB$, $MA = 9$ cm. Độ dài $MB$ bằng:",
@@ -3017,23 +3019,23 @@
       { t:"tf", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 12b", q:"Điểm cách đều $A$ và $B$ thì nằm trên đoạn thẳng $AB$.",
         a:false, explain:"Điểm cách đều $A$ và $B$ thuộc đường trung trực của $AB$, không nhất thiết nằm trên đoạn thẳng $AB$." },
       { t:"short", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 13", q:"Đoạn thẳng $AB = 10$ cm, $M$ là trung điểm của $AB$. Độ dài $AM$ bằng $\\ldots$ cm.",
-        accept:["5"], label:"5", explain:"$AM = \\frac{AB}{2} = 5$ cm." },
+        accept:["5"], label:"5", explain:"$M$ là trung điểm của $AB$ nên $AM=MB=\\dfrac{AB}{2}=\\dfrac{10}{2}=5$ cm." },
       { t:"short", s:"Buổi 2 · Hình học — Đường trung trực", no:"Câu 14", q:"$\\triangle ABC$ cân tại $A$ có $\\widehat{B} = 55^\\circ$. Số đo của góc $A$ bằng $\\ldots^\\circ$.",
         accept:["70","70°","70 độ"], label:"70°", explain:"$\\widehat{A} = 180^\\circ - 2 \\times 55^\\circ = 70^\\circ$." }
     ];
     var WEEK13_8 = [
       { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 1", q:"$x^2 - 4x + 4$ bằng:",
-        opts:["$(x - 2)^2$","$(x + 2)^2$","$(x - 4)^2$","$x^2 - 4$"], c:0, explain:"$(x - 2)^2 = x^2 - 4x + 4$." },
+        opts:["$(x - 2)^2$","$(x + 2)^2$","$(x - 4)^2$","$x^2 - 4$"], c:0, explain:"Dùng hằng đẳng thức bình phương của một hiệu $(a-b)^2=a^2-2ab+b^2$ với $a=x$, $b=2$: $(x-2)^2=x^2-4x+4$. Vậy $x^2-4x+4=(x-2)^2$." },
       { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 2", q:"$x^2 + 7x + 12$ bằng:",
-        opts:["$(x + 3)(x + 4)$","$(x + 2)(x + 6)$","$(x - 3)(x - 4)$","$(x + 1)(x + 12)$"], c:0, explain:"$3 + 4 = 7$ và $3 \\times 4 = 12$." },
+        opts:["$(x + 3)(x + 4)$","$(x + 2)(x + 6)$","$(x - 3)(x - 4)$","$(x + 1)(x + 12)$"], c:0, explain:"Tìm hai số có tổng bằng $7$ và tích bằng $12$, đó là $3$ và $4$ (vì $3+4=7$, $3\\times4=12$). Vậy $x^2+7x+12=(x+3)(x+4)$." },
       { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 3", q:"$x^3 + 27$ bằng:",
         opts:["$(x + 3)(x^2 - 3x + 9)$","$(x + 3)(x^2 + 3x + 9)$","$(x - 3)(x^2 + 3x + 9)$","$(x + 3)^3$"], c:0, explain:"Tổng hai lập phương: $x^3 + 3^3 = (x + 3)(x^2 - 3x + 9)$." },
       { t:"mc", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 4", q:"Nhân tử chung lớn nhất của $12x^2y - 18xy^2$ là:",
         opts:["$6xy$","$3xy$","$6x^2y^2$","$12xy$"], c:0, explain:"$12x^2y - 18xy^2 = 6xy(2x - 3y)$." },
       { t:"tf", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 5a", q:"$x^2 - 6x + 9 = (x - 3)^2$.",
-        a:true, explain:"Bình phương của một hiệu." },
+        a:true, explain:"Dùng hằng đẳng thức bình phương của một hiệu $(a-b)^2=a^2-2ab+b^2$ với $a=x$, $b=3$: $(x-3)^2=x^2-6x+9$. Khẳng định đúng." },
       { t:"tf", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 5b", q:"$x^2 + 2x + 1 = (x - 1)^2$.",
-        a:false, explain:"$x^2 + 2x + 1 = (x + 1)^2$." },
+        a:false, explain:"Dùng hằng đẳng thức bình phương của một tổng $(a+b)^2=a^2+2ab+b^2$ với $a=x$, $b=1$: $x^2+2x+1=(x+1)^2$, không phải $(x-1)^2$. Khẳng định sai." },
       { t:"short", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 6", q:"Giá trị của $x$ ($x > 0$) thỏa mãn $x^2 - 9 = 0$ là $x = \\ldots$",
         accept:["3"], label:"3", explain:"$x^2 = 9$ nên $x = 3$ hoặc $x = -3$; vì $x > 0$ nên $x = 3$." },
       { t:"short", s:"Buổi 1 · Đại số — Phân tích đa thức thành nhân tử", no:"Câu 7", q:"Tính nhanh: $37^2 - 13^2 = \\ldots$",
@@ -3057,25 +3059,25 @@
     ];
     var WEEK13_9 = [
       { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 1", q:"$\\sqrt{48}$ bằng bao nhiêu?",
-        opts:["$4\\sqrt{3}$","$3\\sqrt{4}$","$8\\sqrt{3}$","$2\\sqrt{12}$"], c:0, explain:"$\\sqrt{48} = \\sqrt{16 \\times 3} = 4\\sqrt{3}$." },
+        opts:["$4\\sqrt{3}$","$3\\sqrt{4}$","$8\\sqrt{3}$","$2\\sqrt{12}$"], c:0, explain:"Tách $48=16\\times3$ rồi khai phương từng thừa số: $\\sqrt{48}=\\sqrt{16\\times3}=\\sqrt{16}\\times\\sqrt{3}=4\\sqrt{3}$." },
       { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 2", q:"$2\\sqrt{5}$ bằng bao nhiêu?",
-        opts:["$\\sqrt{10}$","$\\sqrt{20}$","$\\sqrt{40}$","$\\sqrt{25}$"], c:1, explain:"$2\\sqrt{5} = \\sqrt{4 \\times 5} = \\sqrt{20}$." },
+        opts:["$\\sqrt{10}$","$\\sqrt{20}$","$\\sqrt{40}$","$\\sqrt{25}$"], c:1, explain:"Đưa thừa số $2$ vào trong dấu căn: $2=\\sqrt{4}$ nên $2\\sqrt{5}=\\sqrt{4}\\cdot\\sqrt{5}=\\sqrt{4\\times5}=\\sqrt{20}$." },
       { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 3", q:"$\\frac{4}{\\sqrt{3}}$ bằng bao nhiêu?",
-        opts:["$\\frac{4\\sqrt{3}}{3}$","$\\frac{\\sqrt{3}}{3}$","$\\frac{4}{3}$","$\\frac{3\\sqrt{3}}{4}$"], c:0, explain:"$\\frac{4}{\\sqrt{3}} = \\frac{4\\sqrt{3}}{3}$." },
+        opts:["$\\frac{4\\sqrt{3}}{3}$","$\\frac{\\sqrt{3}}{3}$","$\\frac{4}{3}$","$\\frac{3\\sqrt{3}}{4}$"], c:0, explain:"Trục căn thức ở mẫu bằng cách nhân cả tử và mẫu với $\\sqrt{3}$: $\\dfrac{4}{\\sqrt{3}}=\\dfrac{4\\sqrt{3}}{\\sqrt{3}\\cdot\\sqrt{3}}=\\dfrac{4\\sqrt{3}}{3}$." },
       { t:"mc", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 4", q:"$\\frac{1}{\\sqrt{6} - \\sqrt{2}}$ bằng bao nhiêu?",
         opts:["$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$","$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$","$\\sqrt{6} + \\sqrt{2}$","$2(\\sqrt{6} + \\sqrt{2})$"], c:0, explain:"Nhân tử và mẫu với biểu thức liên hợp: $\\frac{1}{\\sqrt{6} - \\sqrt{2}} = \\frac{\\sqrt{6} + \\sqrt{2}}{6 - 2} = \\frac{\\sqrt{6} + \\sqrt{2}}{4}$." },
       { t:"tf", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 5a", q:"$\\sqrt{27} = 3\\sqrt{3}$.",
-        a:true, explain:"$\\sqrt{27} = \\sqrt{9 \\times 3} = 3\\sqrt{3}$." },
+        a:true, explain:"Tách $27=9\\times3$ rồi khai phương từng thừa số: $\\sqrt{27}=\\sqrt{9\\times3}=\\sqrt{9}\\times\\sqrt{3}=3\\sqrt{3}$. Khẳng định đúng." },
       { t:"tf", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 5b", q:"$-2\\sqrt{3} = \\sqrt{12}$.",
         a:false, explain:"$-2\\sqrt{3} = -\\sqrt{12}$, không bằng $\\sqrt{12}$." },
       { t:"short", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 6", q:"Tính: $\\sqrt{100} - \\sqrt{36} = ?$",
-        accept:["4"], label:"4", explain:"$10 - 6 = 4$." },
+        accept:["4"], label:"4", explain:"Tính từng căn trước: $\\sqrt{100}=10$ vì $10^2=100$, $\\sqrt{36}=6$ vì $6^2=36$. Vậy $\\sqrt{100}-\\sqrt{36}=10-6=4$." },
       { t:"short", s:"Buổi 1 · Đại số — Căn thức bậc hai", no:"Câu 7", q:"Tính: $\\sqrt{2} \\times \\sqrt{8} = ?$",
-        accept:["4"], label:"4", explain:"$\\sqrt{2 \\times 8} = \\sqrt{16} = 4$." },
+        accept:["4"], label:"4", explain:"Dùng quy tắc nhân hai căn bậc hai: $\\sqrt{2}\\times\\sqrt{8}=\\sqrt{2\\times8}=\\sqrt{16}=4$." },
       { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 8", q:"Đường tròn $(O; 3\\,\\text{cm})$, đường thẳng cách $O$ một khoảng $4$ cm thì đường thẳng và đường tròn có vị trí tương đối như thế nào?",
         opts:["Cắt nhau","Tiếp xúc","Không giao nhau","Không xác định được"], c:2, explain:"$d = 4$ cm $> R = 3$ cm nên đường thẳng và đường tròn không giao nhau." },
       { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 9", q:"Đường thẳng là tiếp tuyến của đường tròn $(O; R)$ khi khoảng cách $d$ từ $O$ đến đường thẳng thỏa mãn điều kiện nào?",
-        opts:["$d < R$","$d = R$","$d > R$","$d = 2R$"], c:1, explain:"Tiếp xúc khi $d = R$." },
+        opts:["$d < R$","$d = R$","$d > R$","$d = 2R$"], c:1, explain:"Đường thẳng tiếp xúc với đường tròn $(O;R)$ khi khoảng cách từ tâm $O$ đến đường thẳng bằng bán kính: $d=R$. Nếu $d<R$ đường thẳng cắt đường tròn tại hai điểm, nếu $d>R$ đường thẳng không cắt đường tròn." },
       { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 10", q:"Cung có số đo $60^\\circ$ trên đường tròn $(O; 6\\,\\text{cm})$ dài bao nhiêu?",
         opts:["$2\\pi$ cm","$\\pi$ cm","$3\\pi$ cm","$6\\pi$ cm"], c:0, explain:"$l = \\frac{\\pi Rn}{180} = \\frac{\\pi \\cdot 6 \\cdot 60}{180} = 2\\pi$ cm." },
       { t:"mc", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 11", q:"Hình vành khuyên có bán kính $5$ cm và $4$ cm có diện tích bằng bao nhiêu?",
@@ -3328,11 +3330,20 @@
 
     /* ====== Render công thức KaTeX (to, rõ) ====== */
     function renderMath(html){
+      html = (html == null ? "" : String(html)); /* explain thiếu/rỗng không được làm vỡ cả khung phản hồi */
       if(!window.katex) return html;
       return html.replace(/\$([^$]+)\$/g, function(m, tex){
         try{ return katex.renderToString(tex, { throwOnError:false, strict:false }); }
         catch(e){ return m; }
       });
+    }
+    /* Khung giải thích dùng chung cho màn chơi, màn xem lại và thống kê câu sai.
+       Câu nào lỡ thiếu explain thì vẫn hiện khung với lời nhắc xem đáp án đúng
+       đã tô xanh ở trên, thay vì để trống trơn như không có giải thích. */
+    function explainBoxHTML(explain, small){
+      var txt = (explain == null ? "" : String(explain)).trim();
+      if(!txt) txt = "Em xem lại đáp án đúng đã được tô xanh ở trên nghen — câu này thầy sẽ bổ sung lời giải chi tiết sau.";
+      return '<div class="explain-box' + (small ? " explain-box-sm" : "") + '"><div class="explain-label">💡 Giải thích</div><div>' + renderMath(txt) + "</div></div>";
     }
     function figHTML(fig, alt){
       if(!fig) return "";
@@ -3615,7 +3626,7 @@
        điểm và thời gian đi theo từng câu hỏi sau khi trộn.
        Điểm theo dạng câu: mc 0,75đ · tf 0,5đ · short 0,5đ (tổng 10đ).
        Thời gian theo độ khó của chính câu đó: Nhận biết 45 giây · Thông hiểu 60 giây · Vận dụng 90 giây.
-       Hết giờ một câu: câu đó 0 điểm và game tự chuyển sang câu tiếp theo. */
+       Hết giờ một câu: câu đó 0 điểm, hiện giải thích và chờ em bấm Câu tiếp theo. */
     function buildWeekRound(cls){
       var items = WEEK_BANKS[curWeek][cls].map(function(q, qi){
         var lv = (WEEK_LEVELS[curWeek][cls] || [])[qi] || 1;
@@ -4085,12 +4096,27 @@
       else if(item.type === "tf"){ correctTxt = "<b>" + item.opts[item.correctPos] + "</b>"; }
       else { correctTxt = "<b>" + LETTERS[item.correctPos] + "</b>"; }
       var head = timedOut ? "⏰ <b>Hết giờ!</b> Câu này tính là chưa trả lời (0 điểm). " : (isCorrect ? "🎉 <b>Chính xác!</b> Cộng <b>" + fmtPts(item.points) + " điểm</b> vào thang 10. " : "😅 <b>Chưa đúng rồi!</b> ");
-      fb.innerHTML = head + "Đáp án đúng là " + correctTxt + "." +
-        '<div class="explain-box"><div class="explain-label">💡 Giải thích</div><div>' + renderMath(item.q.explain) + "</div></div>";
+      fb.innerHTML = head + "Đáp án đúng là " + correctTxt + "." + explainBoxHTML(item.q.explain, false);
       fb.classList.remove("hidden");
       $("btn-next").textContent = (idx === order.length - 1) ? "Xem kết quả 🏁" : "Câu tiếp theo ➡️";
       $("next-row").classList.remove("hidden");
       fitTV();
+      /* Câu có hình / đáp án dài: khung giải thích nằm dưới đáp án nên thường
+         rơi xuống dưới màn hình — học sinh tưởng không có giải thích.
+         Nếu khung phản hồi + nút Câu tiếp theo chưa nằm trọn trong vùng nhìn
+         thấy thì tự cuộn tới đầu khung phản hồi (thấy cả dòng đáp án đúng,
+         khung 💡 Giải thích và nút bấm ngay bên dưới). Đã thấy trọn thì
+         không cuộn, tránh nhảy màn hình vô cớ. */
+      requestAnimationFrame(function(){
+        try{
+          var fr = fb.getBoundingClientRect();
+          var nr = $("next-row").getBoundingClientRect();
+          if(fr.top < 0 || nr.bottom > window.innerHeight){
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            fb.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          }
+        }catch(e){}
+      });
     }
 
     function scorePop(points, el){
@@ -4181,12 +4207,10 @@
       $("streak-num").textContent = streak;
       $("hud-streak").classList.remove("streak-on");
       showFeedback(false, true);
-      if(gameMode === "week"){
-        /* Bài ôn tuần: hết giờ thì câu đó 0 điểm và tự chuyển sang câu tiếp theo
-           sau một thoáng cho em kịp thấy đáp án đúng. */
-        $("next-row").classList.add("hidden");
-        scheduleAutoAdvance(2200); /* đóng băng được khi hộp hỏi thoát mở — xem pendingAdvance */
-      }
+      /* Hết giờ ở mọi chế độ (tuần / Ôn thi GK1 / CK1): câu đó 0 điểm, nhưng
+         khung 💡 Giải thích và nút Câu tiếp theo ở lại cho em đọc kỹ rồi tự
+         bấm chuyển câu — không tự nhảy câu sau 2,2 giây như trước, kẻo em
+         chưa kịp đọc giải thích đã bị chuyển đi. */
     }
 
     $("btn-next").addEventListener("click", function(){
@@ -5658,7 +5682,10 @@
       if(gameMode === "week"){
         return "W" + curWeek + "G" + curCls + "#" + String(item.q.no || "").replace(/^Câu\s*/i, "");
       }
-      return "M" + curCls + "#" + (item.setIdx != null ? item.setIdx : 0) + "#" + ((item.qi || 0) + 1);
+      /* Ôn thi: mã phải mang kỳ thi + khối (vd Eck1G9#2#5) — trước đây mã
+         M<khối>#... tra vào BANKS giữa kỳ 1 nên câu sai CK1 khối 7/8 bị tra
+         nhầm sang câu GK1, còn khối 6/9 thì không tìm thấy giải thích. */
+      return "E" + (curPeriod || "gk1") + "G" + curCls + "#" + (item.setIdx != null ? item.setIdx : 0) + "#" + ((item.qi || 0) + 1);
     }
     function gmv2CollectWrong(){
       var out = [];
@@ -5690,7 +5717,16 @@
         }
         return { ref: ref, stem: "", topic: "Tuần " + m[1] + " · Toán " + m[2], grade: m[2], week: m[1], correctTxt: "", explain: "", fig: null };
       }
-      var m2 = String(ref).match(/^M(\d+)#(\d+)#(\d+)$/);
+      var me = String(ref).match(/^E(gk1|ck1|gk2|ck2)G(\d+)#(\d+)#(\d+)$/);
+      if(me){
+        var eb = EXAM_BANKS[me[1]] && EXAM_BANKS[me[1]][me[2]];
+        if(eb && eb.sets && eb.sets[+me[3]] && eb.sets[+me[3]].qs[+me[4] - 1]){
+          var eset = eb.sets[+me[3]], eq = eset.qs[+me[4] - 1];
+          return { ref: ref, stem: eq.q, topic: eset.name, grade: me[2], week: null, correctTxt: gmv2CorrectText(eq), explain: eq.explain, fig: eq.fig };
+        }
+        return { ref: ref, stem: "", topic: "Ôn thi · Toán " + me[2], grade: me[2], week: null, correctTxt: "", explain: "", fig: null };
+      }
+      var m2 = String(ref).match(/^M(\d+)#(\d+)#(\d+)$/); /* mã cũ trước 12/12/2026: giữa kỳ 1 khối 7/8 */
       if(m2){
         var b = BANKS[m2[1]];
         if(b && b.sets && b.sets[+m2[2]] && b.sets[+m2[2]].qs[+m2[3] - 1]){
@@ -5734,7 +5770,7 @@
         det.innerHTML = '<div>' + renderMath(info.stem) + "</div>" +
           figHTML(info.fig, "Hình vẽ minh họa cho câu hỏi") +
           '<div style="margin-top:6px">✔️ Đáp án đúng: <b>' + renderMath(info.correctTxt) + "</b></div>" +
-          '<div class="explain-box explain-box-sm"><div class="explain-label">💡 Giải thích</div><div>' + renderMath(info.explain || "") + "</div></div>";
+          explainBoxHTML(info.explain, true);
       }
       det.classList.remove("hidden");
     }
@@ -6042,7 +6078,7 @@
           figHTML(item.q.fig, "Hình vẽ minh họa cho câu hỏi") +
           '<div class="rev-line"><span class="ic">👉</span><span>Em ' + (item.type === "short" ? "trả lời" : "chọn") + ": " + pickedTxt + "</span></div>" +
           (r.ok ? "" : '<div class="rev-line"><span class="ic">✔️</span><span>Đáp án đúng: ' + correctTxt + "</span></div>") +
-          '<div class="explain-box explain-box-sm"><div class="explain-label">💡 Giải thích</div><div>' + renderMath(item.q.explain) + "</div></div>";
+          explainBoxHTML(item.q.explain, true);
         list.appendChild(div);
       });
     }
