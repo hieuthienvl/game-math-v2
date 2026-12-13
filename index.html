@@ -840,6 +840,90 @@
         #screen-end .cr-bd-fill{width:var(--w)}
       }
     </style>
+    <style id="dark-mode-fix">
+      /* ===== SỬA CHỮ KHÔNG ĐỌC ĐƯỢC Ở CHẾ ĐỘ TỐI (12/12/2026) =====
+         Nguyên nhân gốc: theme Clay (khối #clay-theme) cố ý giữ bảng màu sáng
+         ngay cả khi máy ở dark mode (--ink vẫn #3B3A36), nhưng các rule dark
+         cũ từ trước Clay vẫn lật một số khung sang nền tối (giải thích nâu
+         #4A3A10, đáp án đúng xanh đậm #173F26, đáp án sai đỏ đậm #4A1F24...)
+         mà không đặt màu chữ sáng đi kèm — chữ tối trên nền tối, tương phản
+         đo được chỉ ~1,0–1,2:1 nên học sinh tưởng không có giải thích.
+         Khối này chỉ chạy ở dark mode: giữ nguyên nền tối ấm của các khung
+         đó và đặt chữ màu kem sáng (tương phản ≥ 8:1, vượt WCAG AA), đồng
+         thời khóa nền công thức KaTeX trong suốt để trình duyệt ép tối
+         (forced dark trên Android) không tô vệt nền quanh từng mảnh công
+         thức. Light mode không bị đụng tới. */
+      @media (prefers-color-scheme: dark){
+        /* Chữ phụ nhỏ (ink-soft) trên nền Clay sáng: #8A8378 chỉ đạt 3,7:1,
+           đậm lên #6E675C đạt 5,5:1 cho chữ thường. */
+        :root{--ink-soft:#6E675C}
+        .field input::placeholder{color:#77694F}
+
+        /* Khung giải thích (màn chơi + xem lại explain-box-sm + thống kê câu sai) */
+        .explain-box{color:#FFF6DC}
+        .explain-box .explain-label{color:#FFD98A}
+        .explain-box a{color:#FFD98A}
+
+        /* Phương án đáp án đúng/sai + ô trả lời ngắn đúng/sai */
+        .ans.correct{color:#EAFBEF}
+        .ans.wrong{color:#FFEDED}
+        .short-input.ok{color:#EAFBEF}
+        .short-input.no{color:#FFEDED}
+
+        /* Ghi chú Lý thuyết CK1 */
+        .theory-note{color:#FFF6DC}
+        .theory-note a{color:#FFD98A}
+
+        /* Hàng của mình trong bảng xếp hạng + thống kê điểm + nút TV */
+        .board-me{color:#FFF6DC}
+        .stat.grade-stat{color:#FFF6DC}
+        .stat.grade-stat .k{color:#E8D9B0}
+        body.tv #btn-tv{color:#FFF6DC}
+
+        /* Khu thầy (quản trị): khung tối chữ kem, nhưng hai hộp cảnh báo/
+           xem trước nền sáng bên trong vẫn giữ chữ tối. */
+        .admin-box{color:#FFE9E4}
+        .admin-box .admin-warn,.admin-box .admin-preview{color:var(--ink)}
+
+        /* Vòng 2 (khu thầy): bảng trong admin-box có th + dòng chẵn nền kem
+           sáng #FFF6D8 (--bg-soft) nên chữ kem thừa hưởng từ .admin-box
+           chìm hẳn (1,08:1) — thầy không đọc được tên học sinh ở bảng
+           "Xóa kết quả từng học sinh". Khóa cả bảng thành thẻ sáng trọn
+           kiểu Clay: chữ tối --ink trên nền sáng mọi dòng (th/dòng chẵn
+           #FFF6D8 = 10,53:1, dòng lẻ #FFFDF7 = 11,19:1), nút/link trong
+           bảng cũng chữ tối. Bảng thầy ngoài admin-box không bị đụng. */
+        .admin-box .teacher-table{background:#FFF6D8;color:var(--ink)}
+        .admin-box .teacher-table th,.admin-box .teacher-table td{color:var(--ink);border-color:#E3C078}
+        .admin-box .teacher-table th{background:#FFF6D8}
+        .admin-box .teacher-table tr:nth-child(odd) td{background:#FFFDF7}
+        .admin-box .teacher-table tr:nth-child(even) td{background:#FFF6D8}
+        .admin-box .teacher-table .btn-ghost{color:var(--ink)}
+        .admin-box .teacher-table a{color:#8F1D16}
+
+        /* Ghi chú nhỏ trong admin-box nằm trên nền tối #3A1F1E, nhưng
+           .roster-note dùng --ink-soft (đã đậm xuống #6E675C cho nền sáng
+           ở trên) nên chỉ còn 2,69:1. Riêng trong admin-box đổi sang kem
+           hồng nhạt #F3D9CF (11,21:1 trên nền admin tối); roster-note
+           ngoài admin (nền sáng) giữ nguyên --ink-soft. */
+        .admin-box .roster-note{color:#F3D9CF}
+        .admin-box .roster-note b{color:inherit}
+
+        /* Dòng lỗi dán danh sách (style inline đỏ #B3261E) hiện thẳng trên
+           nền admin tối chỉ đạt 2,3:1 — đổi sang đỏ hồng nhạt 8,85:1.
+           Chỉ p con trực tiếp của khung xem trước; dòng lỗi nằm trong hộp
+           admin-preview nền sáng vẫn giữ đỏ đậm như cũ. */
+        .admin-box #admin-roster-preview>p{color:#FFB4A8 !important}
+
+        /* Điểm bay "+100" nổi trên thẻ sáng: rule dark cũ đổi thành xanh
+           nhạt #7BE495 (1,5:1 trên nền sáng) — trả về xanh đậm như light. */
+        .score-pop{color:var(--green-dark);text-shadow:0 2px 0 #fff}
+
+        /* Công thức KaTeX: kế thừa màu chữ của khung chứa, nền trong suốt
+           tuyệt đối — không vệt nền xanh xám quanh mảnh công thức. */
+        .katex{color:inherit;background:transparent !important}
+        .katex *{background:transparent !important}
+      }
+    </style>
   </head>
   <body>
     <div class="bg-emojis" aria-hidden="true">
