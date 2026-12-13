@@ -2731,7 +2731,7 @@
       { n:12, dates:"23/11 – 28/11/2026" },
       { n:13, dates:"30/11 – 05/12/2026" },
       { n:14, dates:"07/12 – 12/12/2026" },
-      { n:15, dates:"14/12 – 19/12/2026" } /* khung tuần 15 — chưa có ngân hàng câu hỏi, thẻ hiện "Sắp có", khóa như các tuần chưa mở */
+      { n:15, dates:"14/12 – 19/12/2026" } /* tuần 15: khối 7/8/9 đã có ngân hàng câu hỏi (nạp 12/12/2026); khối 6 chưa có tờ bồi dưỡng nên thẻ vẫn "Sắp có" */
     ];
     var WEEK10_7 = [
       { t:"mc", s:"Buổi 1 · Đại số", no:"Câu 1", q:"Căn bậc hai số học của $49$ bằng:",
@@ -3175,6 +3175,114 @@
       { t:"short", s:"Buổi 2 · Hình học — Đường tròn", no:"Câu 14", q:"Cho $\\triangle ABC$ vuông tại $A$, $AB = 3$ cm, $AC = 4$ cm. Đường thẳng $BC$ cắt đường tròn $(A; 3\\,\\text{cm})$ tại mấy điểm?",
         fig:"assets/fig-t9-q16-circle.png", accept:["2"], label:"2", explain:"Khoảng cách từ $A$ đến $BC$ là $\\frac{3 \\times 4}{5} = 2{,}4$ cm $< 3$ cm nên $BC$ cắt đường tròn tại hai điểm." }
     ];
+    /* Tuần 15 (14–19/12/2026) — nạp 12/12/2026 sau khi tài liệu được duyệt.
+       Nguồn câu/đáp án: mục IV của tờ bồi dưỡng tuần 15 đã giao chính thức:
+       Toán 7 Tam giác bằng nhau (1) 15/12 + (2) 17/12 (kế hoạch ôn CK1);
+       Toán 8 Bài 19 Biểu diễn dữ liệu + Bài 20 Phân tích số liệu, lãi kép;
+       Toán 9 Căn thức bậc ba + Vị trí tương đối của hai đường tròn.
+       Mỗi khối 16 câu: 8 trắc nghiệm + 4 ý đúng/sai + 4 trả lời ngắn. */
+    var WEEK15_7 = [
+      { t:"mc", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 1", q:"$\\triangle ABC=\\triangle DEF$. Khẳng định nào sau đây là <b>sai</b>?", wide:true,
+        opts:["$AB=DE$","$\\widehat{A}=\\widehat{E}$","$BC=EF$","$\\widehat{C}=\\widehat{F}$"], c:1, explain:"Đỉnh tương ứng theo thứ tự $A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$ nên $\\widehat{A}=\\widehat{D}$, không phải $\\widehat{A}=\\widehat{E}$. Các khẳng định còn lại đều đúng." },
+      { t:"mc", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 2", q:"Hai tam giác có hai cặp cạnh bằng nhau và một cặp góc bằng nhau thì bằng nhau khi nào?", wide:true,
+        opts:["Góc bằng nhau là góc xen giữa hai cạnh đó","Góc bằng nhau là góc bất kì","Hai cạnh bằng nhau là hai cạnh bất kì","Không đủ dữ kiện để kết luận"], c:0, explain:"Đây là trường hợp c.g.c: hai cạnh và góc <b>xen giữa</b> hai cạnh đó của tam giác này bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác bằng nhau." },
+      { t:"mc", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 3", q:"Cho $\\triangle ABC=\\triangle MNP$, biết $AB=4$ cm, $BC=5$ cm, $CA=6$ cm. Độ dài $MN$ là:",
+        opts:["$4$ cm","$5$ cm","$6$ cm","$15$ cm"], c:0, explain:"Cạnh $MN$ tương ứng với cạnh $AB$ (đỉnh $M\\leftrightarrow A$, $N\\leftrightarrow B$) nên $MN=AB=4$ cm." },
+      { t:"mc", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 4", q:"$\\triangle ABC$ và $\\triangle DEF$ có $\\widehat{B}=\\widehat{E}$, $BC=EF$, $\\widehat{C}=\\widehat{F}$. Hai tam giác bằng nhau theo trường hợp:", wide:true,
+        opts:["c.c.c","c.g.c","g.c.g","Chưa đủ kết luận"], c:2, explain:"Cạnh $BC$ là cạnh xen giữa hai góc $B$ và $C$; cạnh $EF$ xen giữa hai góc $E$ và $F$. Hai góc và cạnh xen giữa bằng nhau nên hai tam giác bằng nhau theo g.c.g." },
+      { t:"tf", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 5a", q:"Nếu $\\triangle ABC=\\triangle DEF$ thì $AB=DE$ và $\\widehat{A}=\\widehat{D}$.",
+        a:true, explain:"Đúng. Khi viết $\\triangle ABC=\\triangle DEF$, các đỉnh tương ứng là $A\\leftrightarrow D$, $B\\leftrightarrow E$, $C\\leftrightarrow F$ nên cạnh $AB$ tương ứng $DE$ và góc $A$ tương ứng góc $D$." },
+      { t:"tf", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 5b", q:"Hai tam giác có ba góc tương ứng bằng nhau thì bằng nhau.",
+        a:false, explain:"Sai. Ba góc bằng nhau chỉ cho hai tam giác đồng dạng (cùng hình dạng), kích thước có thể khác nhau. Muốn bằng nhau phải có thêm điều kiện về cạnh, chẳng hạn g.c.g." },
+      { t:"short", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 6", q:"Cho $\\triangle ABC$ có $\\widehat{A}=80^\\circ$, $\\widehat{B}=50^\\circ$ và $\\triangle MNP=\\triangle ABC$. Số đo góc $M$ là: $\\ldots$",
+        accept:["80","80°","80 độ"], label:"80°", explain:"Đỉnh $M$ tương ứng với đỉnh $A$ nên $\\widehat{M}=\\widehat{A}=80^\\circ$." },
+      { t:"short", s:"Buổi 1 · Tam giác bằng nhau (1)", no:"Câu 7", q:"Cho $\\triangle ABC=\\triangle XYZ$, biết $XY=9$ cm. Độ dài $AB$ là: $\\ldots$ cm.",
+        accept:["9"], label:"9", explain:"Cạnh $AB$ tương ứng với cạnh $XY$ nên $AB=XY=9$ cm." },
+      { t:"mc", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 1", q:"$\\triangle ABC$ cân tại $A$ thì khẳng định nào sau đây đúng?", wide:true,
+        opts:["$AB=BC$","$AB=AC$","$AC=BC$","$\\widehat{A}=\\widehat{B}$"], c:1, explain:"Tam giác cân tại $A$ có hai cạnh bên bằng nhau: $AB=AC$; hai góc ở đáy $\\widehat{B}=\\widehat{C}$." },
+      { t:"mc", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 2", q:"$\\triangle ABC$ cân tại $A$, $\\widehat{A}=40^\\circ$. Số đo góc $B$ là:",
+        opts:["$40^\\circ$","$60^\\circ$","$70^\\circ$","$140^\\circ$"], c:2, explain:"Hai góc ở đáy bằng nhau: $\\widehat{B}=\\widehat{C}=\\dfrac{180^\\circ-\\widehat{A}}{2}=\\dfrac{180^\\circ-40^\\circ}{2}=70^\\circ$." },
+      { t:"mc", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 3", q:"Điểm $M$ nằm trên đường trung trực của $AB$, $MA=6$ cm. Độ dài $MB$ là:",
+        opts:["$3$ cm","$6$ cm","$9$ cm","$12$ cm"], c:1, explain:"Mọi điểm nằm trên đường trung trực của đoạn thẳng thì cách đều hai đầu đoạn thẳng, nên $MB=MA=6$ cm." },
+      { t:"tf", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 4a", q:"Tam giác có hai góc bằng nhau là tam giác cân.",
+        a:true, explain:"Đúng. Tam giác có hai góc bằng nhau thì hai cạnh đối diện với hai góc đó bằng nhau, nên đó là tam giác cân." },
+      { t:"tf", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 4b", q:"Mọi điểm cách đều $A$ và $B$ đều là trung điểm của $AB$.",
+        a:false, explain:"Sai. Mọi điểm cách đều $A$ và $B$ nằm trên đường trung trực của $AB$; trung điểm chỉ là một điểm trong số đó (điểm nằm trên đoạn $AB$)." },
+      { t:"mc", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 5", q:"$\\triangle ABC$ cân tại $A$, $M$ là trung điểm của $BC$. Đường thẳng $AM$ là:", wide:true,
+        opts:["Chỉ là đường cao","Chỉ là đường phân giác","Chỉ là đường trung trực của $BC$","Cả ba: đường cao, phân giác và trung trực của $BC$"], c:3, explain:"Trong tam giác cân, đường trung tuyến ứng với cạnh đáy đồng thời là đường cao, đường phân giác và đường trung trực của cạnh đáy. $M$ là trung điểm của $BC$ nên $AM$ là cả ba đường đó." },
+      { t:"short", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 6", q:"$\\triangle ABC$ cân tại $A$, $\\widehat{B}=65^\\circ$. Số đo góc $A$ là: $\\ldots$",
+        accept:["50","50°","50 độ"], label:"50°", explain:"Tam giác cân tại $A$ nên $\\widehat{C}=\\widehat{B}=65^\\circ$. Vậy $\\widehat{A}=180^\\circ-65^\\circ-65^\\circ=50^\\circ$." },
+      { t:"short", s:"Buổi 2 · Tam giác bằng nhau (2)", no:"Câu 7", q:"$\\triangle PAB$ có $PA=PB=12$ cm, $AB=9$ cm. Chu vi của $\\triangle PAB$ là: $\\ldots$ cm.",
+        accept:["33"], label:"33", explain:"Chu vi bằng tổng ba cạnh: $PA+PB+AB=12+12+9=33$ cm." }
+    ];
+    var WEEK15_8 = [
+      { t:"mc", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 1", q:"Biểu đồ nào phù hợp nhất để thể hiện sự thay đổi của một đại lượng theo thời gian?", wide:true,
+        opts:["Biểu đồ tranh","Biểu đồ đoạn thẳng","Biểu đồ hình quạt tròn","Biểu đồ cột kép"], c:1, explain:"Biểu đồ đoạn thẳng nối các điểm theo thứ tự thời gian nên thấy rõ xu hướng tăng, giảm của đại lượng theo thời gian." },
+      { t:"mc", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 2", q:"Trong một khảo sát 60 học sinh, có 18 bạn thích môn Toán. Tỉ lệ phần trăm học sinh thích môn Toán là:",
+        opts:["$30\\%$","$25\\%$","$35\\%$","$18\\%$"], c:0, explain:"Tỉ lệ là $\\dfrac{18}{60}=0{,}3=30\\%$." },
+      { t:"mc", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 3", q:"Trong biểu đồ hình quạt tròn, phần chiếm $25\\%$ ứng với góc ở tâm bằng:",
+        opts:["$25^\\circ$","$72^\\circ$","$90^\\circ$","$180^\\circ$"], c:2, explain:"Cả hình tròn là $360^\\circ$ ứng với $100\\%$. Phần $25\\%$ ứng với $360^\\circ\\times25\\%=90^\\circ$." },
+      { t:"mc", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 4", q:"Biểu đồ tranh có quy ước 1 hình $=$ 5 học sinh. Một loại có 7 hình thì ứng với:",
+        opts:["12 học sinh","35 học sinh","30 học sinh","75 học sinh"], c:1, explain:"7 hình ứng với $7\\times5=35$ học sinh." },
+      { t:"tf", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 5a", q:"Tổng các tỉ lệ phần trăm trong biểu đồ hình quạt tròn bằng $100\\%$.",
+        a:true, explain:"Đúng. Biểu đồ hình quạt tròn biểu diễn các phần của một tổng thể nên tổng các tỉ lệ phần trăm bằng $100\\%$." },
+      { t:"tf", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 5b", q:"Biểu đồ cột kép chỉ biểu diễn một bộ số liệu duy nhất.",
+        a:false, explain:"Sai. Biểu đồ cột kép dùng để so sánh hai (hoặc nhiều) bộ số liệu với nhau, mỗi nhóm có hai cột đặt cạnh nhau." },
+      { t:"short", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 6", q:"Khối 8 có 80 học sinh, $20\\%$ tham gia câu lạc bộ cờ vua. Số học sinh tham gia là: $\\ldots$",
+        accept:["16","16 học sinh","16 bạn"], label:"16 học sinh", explain:"Số học sinh tham gia là $80\\times20\\%=80\\times0{,}2=16$ học sinh." },
+      { t:"short", s:"Buổi 1 · Biểu diễn dữ liệu", no:"Câu 7", q:"Trong biểu đồ hình quạt tròn, một phần có góc ở tâm $72^\\circ$. Tỉ lệ phần trăm của phần đó là: $\\ldots$",
+        accept:["20","20%"], label:"20%", explain:"Tỉ lệ là $\\dfrac{72^\\circ}{360^\\circ}=0{,}2=20\\%$." },
+      { t:"mc", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 1", q:"Biểu đồ cột khiến chênh lệch nhỏ trông rất lớn thường do nguyên nhân nào?", wide:true,
+        opts:["Tiêu đề quá dài","Trục số không bắt đầu từ 0","Cột có màu khác nhau","Thiếu chú thích"], c:1, explain:"Khi trục số không bắt đầu từ 0, phần cột bị cắt ngắn nên chênh lệch nhỏ giữa các cột trông lớn hơn thực tế, dễ gây hiểu lầm." },
+      { t:"mc", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 2", q:"Gửi gốc $P$, lãi suất $r$ mỗi kì, lãi nhập gốc sau mỗi kì. Sau $n$ kì, số tiền cả gốc lẫn lãi là:", wide:true,
+        opts:["$A=P(1+r)^n$","$A=P(1+rn)$","$A=P+r^n$","$A=P(1-r)^n$"], c:0, explain:"Mỗi kì số tiền nhân với $(1+r)$ vì lãi được nhập vào gốc. Sau $n$ kì: $A=P(1+r)^n$." },
+      { t:"mc", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 3", q:"Gửi 5 triệu đồng với lãi suất $10\\%$ mỗi năm, lãi nhập gốc. Sau 1 năm, số tiền cả gốc lẫn lãi là:", wide:true,
+        opts:["5,05 triệu đồng","5,1 triệu đồng","5,5 triệu đồng","6 triệu đồng"], c:2, explain:"Sau 1 năm: $5\\times(1+10\\%)=5\\times1{,}1=5{,}5$ triệu đồng." },
+      { t:"mc", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 4", q:"Một trường có 250 học sinh, $20\\%$ tham gia câu lạc bộ thể thao. Số học sinh tham gia là:",
+        opts:["20 bạn","50 bạn","125 bạn","200 bạn"], c:1, explain:"Số học sinh tham gia là $250\\times20\\%=250\\times0{,}2=50$ bạn." },
+      { t:"tf", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 5a", q:"Trong biểu đồ tranh, phóng to hình gấp đôi cả chiều cao và chiều rộng thì diện tích tăng gấp 4 lần, dễ gây hiểu lầm.",
+        a:true, explain:"Đúng. Chiều cao và chiều rộng đều gấp đôi thì diện tích gấp $2\\times2=4$ lần, làm người xem tưởng số lượng gấp 4 trong khi chỉ gấp đôi." },
+      { t:"tf", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 5b", q:"Tỉ lệ phần trăm cao hơn luôn có nghĩa là số lượng nhiều hơn.",
+        a:false, explain:"Sai. Tỉ lệ phần trăm còn phụ thuộc vào tổng số. Ví dụ $50\\%$ của 20 là 10, ít hơn $20\\%$ của 100 là 20." },
+      { t:"short", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 6", q:"Gửi 8 triệu đồng với lãi suất $5\\%$ mỗi năm, lãi nhập gốc hằng năm. Sau 2 năm, số tiền cả gốc lẫn lãi là: $\\ldots$ triệu đồng.",
+        accept:["8.82","8,82"], label:"8,82", explain:"Áp dụng $A=P(1+r)^n$: $A=8\\times(1+5\\%)^2=8\\times1{,}05^2=8\\times1{,}1025=8{,}82$ triệu đồng." },
+      { t:"short", s:"Buổi 2 · Phân tích số liệu, lãi kép", no:"Câu 7", q:"Số học sinh tham gia câu lạc bộ tăng từ 30 bạn lên 45 bạn. Mức tăng theo phần trăm là: $\\ldots$",
+        accept:["50","50%"], label:"50%", explain:"Số tăng thêm là $45-30=15$ bạn. Mức tăng theo phần trăm là $\\dfrac{15}{30}=0{,}5=50\\%$." }
+    ];
+    var WEEK15_9 = [
+      { t:"mc", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 1", q:"$\\sqrt[3]{-216}$ bằng bao nhiêu?",
+        opts:["$-6$","$6$","$-36$","$36$"], c:0, explain:"Vì $(-6)^3=-216$ nên $\\sqrt[3]{-216}=-6$. Căn bậc ba của số âm là số âm." },
+      { t:"mc", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 2", q:"Rút gọn $\\sqrt[3]{54}$ ta được kết quả nào?",
+        opts:["$2\\sqrt[3]{3}$","$3\\sqrt[3]{2}$","$9\\sqrt[3]{2}$","$3\\sqrt[3]{3}$"], c:1, explain:"$54=27\\times2$ nên $\\sqrt[3]{54}=\\sqrt[3]{27}\\cdot\\sqrt[3]{2}=3\\sqrt[3]{2}$." },
+      { t:"mc", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 3", q:"Biểu thức $\\sqrt[3]{x-5}$ xác định khi nào?", wide:true,
+        opts:["$x\\ge 5$","$x\\le 5$","Mọi số thực $x$","$x\\ne 5$"], c:2, explain:"Căn bậc ba xác định với mọi số thực, kể cả số âm, nên $\\sqrt[3]{x-5}$ xác định với mọi số thực $x$ (khác căn bậc hai phải có biểu thức dưới căn không âm)." },
+      { t:"mc", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 4", q:"Khẳng định nào sau đây đúng?",
+        opts:["$\\sqrt[3]{28}<3$","$\\sqrt[3]{28}=3$","$\\sqrt[3]{28}>3$","Không so sánh được"], c:2, explain:"Vì $28>27=3^3$ nên $\\sqrt[3]{28}>\\sqrt[3]{27}=3$." },
+      { t:"tf", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 5a", q:"$\\sqrt[3]{-8}=-2$.",
+        a:true, explain:"Đúng, vì $(-2)^3=-8$." },
+      { t:"tf", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 5b", q:"$\\bigl(\\sqrt[3]{-5}\\bigr)^3=5$.",
+        a:false, explain:"Sai. $\\bigl(\\sqrt[3]{a}\\bigr)^3=a$ với mọi số thực $a$, nên $\\bigl(\\sqrt[3]{-5}\\bigr)^3=-5$, không phải $5$." },
+      { t:"short", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 6", q:"Tính: $\\sqrt[3]{1000}-\\sqrt[3]{-27}=\\ldots$",
+        accept:["13"], label:"13", explain:"$\\sqrt[3]{1000}=10$ vì $10^3=1000$; $\\sqrt[3]{-27}=-3$ vì $(-3)^3=-27$. Vậy $10-(-3)=13$." },
+      { t:"short", s:"Buổi 1 · Căn thức bậc ba", no:"Câu 7", q:"Giải phương trình $\\sqrt[3]{x-1}=2$, tìm $x$.",
+        accept:["9","x=9"], label:"x = 9", explain:"Lập phương hai vế: $x-1=2^3=8$, suy ra $x=9$." },
+      { t:"mc", s:"Buổi 2 · Hai đường tròn", no:"Câu 1", q:"Hai đường tròn $(O;7\\,\\text{cm})$ và $(O';2\\,\\text{cm})$ có $OO'=9\\,\\text{cm}$. Vị trí tương đối của hai đường tròn là gì?", wide:true,
+        opts:["Ngoài nhau","Tiếp xúc ngoài","Cắt nhau","Tiếp xúc trong"], c:1, explain:"$R+r=7+2=9$ cm $=OO'$ nên hai đường tròn tiếp xúc ngoài." },
+      { t:"mc", s:"Buổi 2 · Hai đường tròn", no:"Câu 2", q:"Hai đường tròn $(O;5\\,\\text{cm})$ và $(O';3\\,\\text{cm})$ có $OO'=1\\,\\text{cm}$. Vị trí tương đối của hai đường tròn là gì?", wide:true,
+        opts:["Cắt nhau","Tiếp xúc trong","Đựng nhau","Ngoài nhau"], c:2, explain:"$R-r=5-3=2$ cm. Vì $OO'=1$ cm $<2$ cm $=R-r$ nên đường tròn nhỏ nằm trong đường tròn lớn mà không tiếp xúc: hai đường tròn đựng nhau." },
+      { t:"mc", s:"Buổi 2 · Hai đường tròn", no:"Câu 3", q:"Hai đường tròn $(O;6\\,\\text{cm})$ và $(O';4\\,\\text{cm})$ cắt nhau khi $OO'$ bằng bao nhiêu?",
+        opts:["$10\\,\\text{cm}$","$2\\,\\text{cm}$","$7\\,\\text{cm}$","$11\\,\\text{cm}$"], c:2, explain:"Hai đường tròn cắt nhau khi $R-r<OO'<R+r$, tức $2<OO'<10$ (cm). Chỉ $OO'=7$ cm thỏa mãn; $10$ cm là tiếp xúc ngoài, $2$ cm là tiếp xúc trong." },
+      { t:"mc", s:"Buổi 2 · Hai đường tròn", no:"Câu 4", q:"Hai đường tròn ngoài nhau có bao nhiêu tiếp tuyến chung?",
+        opts:["$1$","$2$","$3$","$4$"], c:3, explain:"Hai đường tròn ngoài nhau có 4 tiếp tuyến chung: 2 tiếp tuyến chung ngoài và 2 tiếp tuyến chung trong." },
+      { t:"tf", s:"Buổi 2 · Hai đường tròn", no:"Câu 5a", q:"Hai đường tròn tiếp xúc trong thì $OO'=R+r$.",
+        a:false, explain:"Sai. Tiếp xúc trong thì $OO'=R-r$ (với $R>r$). Còn $OO'=R+r$ là tiếp xúc ngoài." },
+      { t:"tf", s:"Buổi 2 · Hai đường tròn", no:"Câu 5b", q:"Hai đường tròn cắt nhau có đúng hai điểm chung.",
+        a:true, explain:"Đúng. Hai đường tròn cắt nhau tại đúng hai điểm chung; đoạn nối hai điểm đó là dây chung." },
+      { t:"short", s:"Buổi 2 · Hai đường tròn", no:"Câu 6", q:"Hai đường tròn $(O;8\\,\\text{cm})$ và $(O';5\\,\\text{cm})$ tiếp xúc trong. Tính $OO'$ (đơn vị xăng-ti-mét).",
+        accept:["3"], label:"3", explain:"Tiếp xúc trong: $OO'=R-r=8-5=3$ cm." },
+      { t:"short", s:"Buổi 2 · Hai đường tròn", no:"Câu 7", q:"Hai đường tròn $(O;5\\,\\text{cm})$ và $(O';5\\,\\text{cm})$ cắt nhau tại $A$, $B$, biết $OO'=8\\,\\text{cm}$. Tính độ dài dây chung $AB$ (đơn vị xăng-ti-mét).",
+        accept:["6"], label:"6", explain:"Hai đường tròn bằng nhau nên $OO'$ đi qua trung điểm $I$ của dây chung $AB$ và $I$ là trung điểm của $OO'$, tức $OI=4$ cm. Tam giác $OIA$ vuông tại $I$: $IA=\\sqrt{OA^2-OI^2}=\\sqrt{5^2-4^2}=3$ cm. Vậy $AB=2\\times IA=6$ cm." }
+    ];
     /* ====== KHUNG KHỐI 6 — CHỜ TỜ BỒI DƯỠNG (07/12/2026, CHƯA CÓ CÂU HỎI, KHÔNG TỰ BỊA) ======
        Khối 6 hiện chỉ có tuần 13 (WEEK13_6: 16 câu, cả 2 buổi đều "Số nguyên" — CHƯA được
        thầy xác nhận khớp tờ bồi dưỡng thật) và đề EXAM_CK1_6 (12 câu). Muốn mở tuần mới
@@ -3194,7 +3302,8 @@
       "10": { "7": WEEK10_7, "8": WEEK10_8, "9": WEEK10_9 },
       "11": { "7": WEEK11_7, "8": WEEK11_8, "9": WEEK11_9 },
       "12": { "7": WEEK12_7, "8": WEEK12_8, "9": WEEK12_9 },
-      "13": { "6": WEEK13_6, "7": WEEK13_7, "8": WEEK13_8, "9": WEEK13_9 }
+      "13": { "6": WEEK13_6, "7": WEEK13_7, "8": WEEK13_8, "9": WEEK13_9 },
+      "15": { "7": WEEK15_7, "8": WEEK15_8, "9": WEEK15_9 }
     };
 
     /* Độ khó từng câu của bài ôn tuần: 1 = Nhận biết (45 giây), 2 = Thông hiểu (60 giây),
@@ -3226,6 +3335,11 @@
         "7": [1,1,1,2,1,1,1,1, 1,1,2,2,1,1,1,2],
         "8": [1,2,2,1,1,1,1,2, 1,1,2,2,1,1,2,1],
         "9": [1,2,2,3,1,1,1,1, 1,1,2,2,1,1,1,3]
+      },
+      "15": {
+        "7": [1,2,1,2,1,2,2,1, 1,2,2,1,2,2,2,2],
+        "8": [1,2,2,1,1,1,2,2, 2,1,2,1,2,2,3,2],
+        "9": [1,2,2,2,1,1,2,2, 2,2,2,1,1,1,2,3]
       }
     };
     function totalWeekTime(cls, week){
