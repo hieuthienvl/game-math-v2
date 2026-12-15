@@ -999,6 +999,320 @@
         .stats-period-btn{padding:8px 12px;font-size:.95rem}
       }
     </style>
+
+    <style id="khanh-an-theme">
+      /* ===== ĐỢT GÓP Ý KHÁNH AN (15/12/2026) — trang chủ gọn, xếp hạng nổi bật,
+         chuỗi bonus rõ, mời bạn chơi. Chỉ trình bày + tính năng phụ trợ;
+         không đổi luật điểm/thời gian/dữ liệu. Nền Clay sáng giữ nguyên ở
+         dark mode như phần còn lại của trang chủ (chữ tối trên nền kem). ===== */
+      #screen-start .start-card{padding:20px 18px 22px}
+      #screen-start .hero{display:flex;align-items:center;gap:14px;text-align:left;padding:4px 2px 0}
+      #screen-start .owl-wrap{width:78px;height:78px;flex:none;margin:0}
+      #screen-start .owl-wrap .mascot-hero{width:64px;max-width:64px}
+      #screen-start .hero-txt{min-width:0}
+      #screen-start .hero h1{font-size:20px;margin:0}
+      #screen-start .greet{font-size:13.5px;margin-top:5px;padding:0}
+      #screen-start .mascot-hint{font-size:11.5px;margin-top:4px}
+      #screen-start #player-form-card{margin-top:12px;padding:8px 10px;border-radius:22px}
+      #screen-start .label{margin:14px 2px 8px}
+      #screen-start .chips{gap:8px}
+      #screen-start .chip{padding:8px 0 7px;border-radius:16px}
+      #screen-start .modes{gap:10px}
+      #screen-start .mode{padding:12px 14px 12px 12px;border-radius:22px}
+      .score-info{text-align:center;font-size:13px;font-weight:600;color:var(--ink-soft);margin:12px 4px 0;line-height:1.55}
+      .score-info b{color:var(--green-dark)}
+      .continue-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;margin-top:14px;
+        background:linear-gradient(145deg,#66BB6A,#2E7D32);color:#fff;border:2px solid #fff;border-radius:24px;padding:15px 16px;
+        box-shadow:inset 2px 2px 5px rgba(255,255,255,.45),inset -3px -3px 6px rgba(0,0,0,.15),0 6px 0 #256B29,0 12px 20px rgba(46,125,50,.32);
+        font-family:inherit;transition:transform .12s ease}
+      .continue-card:active{transform:translateY(3px)}
+      .continue-card .cc-ico{font-size:30px;flex:none}
+      .continue-card .cc-txt{flex:1;min-width:0}
+      .continue-card .cc-title{display:block;font-size:19px;font-weight:900;line-height:1.2}
+      .continue-card .cc-sub{display:block;font-size:13px;font-weight:700;color:#DCF5DD;margin-top:3px;line-height:1.4}
+      .continue-card .cc-chev{font-size:28px;font-weight:900;flex:none}
+      .rank-preview{display:block;width:100%;text-align:left;cursor:pointer;margin-top:14px;font-family:inherit;color:var(--ink);
+        background:linear-gradient(145deg,#FFF3C4,#FFE082);border:2px solid #fff;border-radius:24px;padding:13px 15px 11px;
+        box-shadow:inset 2px 2px 5px rgba(255,255,255,.8),inset -3px -3px 7px rgba(180,120,0,.12),5px 6px 14px rgba(180,120,0,.22);transition:transform .12s ease}
+      .rank-preview:active{transform:translateY(2px)}
+      .rank-preview .rp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:900}
+      .rank-preview .rp-more{font-size:12.5px;font-weight:800;color:#8A5A00;white-space:nowrap}
+      .rank-preview .rp-scope{font-size:12.5px;font-weight:700;color:#7A5A00;margin-top:2px}
+      .rank-preview .rp-row{display:flex;align-items:center;gap:9px;padding:6px 2px;border-top:1px dashed rgba(180,120,0,.35);font-size:14.5px;font-weight:700}
+      .rank-preview .rp-row:first-of-type{margin-top:7px}
+      .rank-preview .rp-medal{font-size:19px;flex:none;width:26px;text-align:center}
+      .rank-preview .rp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .rank-preview .rp-score{font-weight:900;white-space:nowrap}
+      .rank-preview .rp-me{background:rgba(255,255,255,.65);border-radius:12px;padding-left:8px;padding-right:8px}
+      .rank-preview .rp-empty{font-size:14px;font-weight:700;line-height:1.55;margin:8px 0 3px;color:#6D4C00}
+      .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+      .quick-grid .btn-ghost{margin:0;width:100%;justify-content:center;font-size:1rem;padding:13px 8px;line-height:1.25;text-align:center}
+      .teacher-zone{margin-top:18px;text-align:left;border-top:1px dashed var(--line);padding-top:10px}
+      .teacher-zone summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--ink-soft);padding:6px 2px;list-style:none}
+      .teacher-zone summary::-webkit-details-marker{display:none}
+      .teacher-zone .tz-btns{display:grid;grid-template-columns:1fr;gap:9px;margin-top:8px}
+      .teacher-zone .btn-ghost{margin:0;width:100%;justify-content:center;font-size:.98rem;padding:11px 10px}
+      /* Bảng xếp hạng: tab + chip lọc + bục huy chương + dòng ghim của em */
+      .rank-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+      .rank-tab{font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;border:2px solid #fff;border-radius:999px;padding:8px 13px;
+        background:#FFFDF7;color:var(--ink);box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),3px 4px 9px rgba(146,110,46,.14)}
+      .rank-tab.active{background:linear-gradient(145deg,#FFC93C,#F0A500);color:#4A3200}
+      .rank-chips{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .rank-chips::-webkit-scrollbar{display:none}
+      .rank-chip{flex:none;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;border:2px solid var(--line);border-radius:999px;padding:6px 12px;background:#FFFDF7;color:var(--ink)}
+      .rank-chip.active{background:var(--green);border-color:var(--green);color:#fff}
+      .rank-more-filters{margin-top:8px}
+      .rank-more-filters summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--ink-soft);padding:4px 2px}
+      .rank-podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:12px 0 4px}
+      .podium-step{text-align:center;background:#FFFDF7;border:2px solid #fff;border-radius:18px;padding:10px 4px 8px;
+        box-shadow:inset 2px 2px 4px rgba(255,255,255,.95),4px 5px 11px rgba(146,110,46,.14);min-width:0}
+      .podium-step.p1{background:linear-gradient(180deg,#FFE082,#FFF3C4);padding-top:16px}
+      .podium-step .pd-medal{font-size:26px;line-height:1.1}
+      .podium-step.p1 .pd-medal{font-size:34px}
+      .podium-step .pd-name{font-size:13.5px;font-weight:800;line-height:1.3;overflow-wrap:break-word}
+      .podium-step .pd-score{font-size:15px;font-weight:900;color:var(--green-dark)}
+      .podium-step.pod-me{outline:3px solid var(--green);outline-offset:-3px}
+      .rank-pinned{position:sticky;top:6px;z-index:3;display:flex;align-items:center;gap:9px;margin:10px 0 8px;
+        background:#E4F4E5;border:2.5px solid var(--green);border-radius:16px;padding:9px 12px;font-size:14.5px;font-weight:800;color:var(--ink);
+        box-shadow:0 6px 14px rgba(46,125,50,.22)}
+      .rank-pinned .rp-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .challenge-banner{margin-top:14px;text-align:left;background:linear-gradient(145deg,#FCE4EC,#F8BBD0);border:2px solid #fff;border-radius:24px;
+        padding:14px 16px;box-shadow:inset 2px 2px 5px rgba(255,255,255,.8),5px 6px 14px rgba(190,24,93,.20);color:#5C1031}
+      .challenge-banner .cb-title{font-size:17px;font-weight:900;line-height:1.35}
+      .challenge-banner .cb-sub{font-size:13.5px;font-weight:700;line-height:1.55;margin-top:4px}
+      .challenge-banner .cb-btn{margin-top:10px;width:100%;border:2px solid #fff;border-radius:999px;padding:12px 0;cursor:pointer;
+        font-family:inherit;font-size:16.5px;font-weight:900;color:#fff;background:linear-gradient(145deg,#EC4899,#BE185D);
+        box-shadow:0 5px 0 #9D174D,0 10px 16px rgba(190,24,93,.3)}
+      .challenge-banner .cb-btn:active{transform:translateY(3px)}
+      /* Pop-up chuỗi bonus: nổi gần HUD, không che đề, không chặn chạm */
+      .streak-pop{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,0);
+        background:linear-gradient(145deg,#FF9F2E,#F97316);color:#fff;border:2.5px solid #fff;border-radius:999px;
+        padding:8px 16px;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:17px;white-space:nowrap;
+        box-shadow:0 8px 20px rgba(249,115,22,.45);animation:streakPop 1.45s ease forwards;text-align:center;line-height:1.25}
+      .streak-pop small{display:block;font-size:12px;font-weight:700;color:#FFE8D6}
+      .streak-pop.lvl3{font-size:19px;padding:9px 18px}
+      .streak-pop.lvl5{font-size:21px;padding:10px 20px;background:linear-gradient(145deg,#F97316,#EA580C)}
+      .streak-pop.lvl8{font-size:23px;padding:11px 22px;background:linear-gradient(145deg,#EA580C,#DC2626)}
+      .streak-pop.lvl12{font-size:25px;padding:12px 24px;background:linear-gradient(145deg,#DC2626,#991B1B)}
+      @keyframes streakPop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}14%{opacity:1;transform:translate(-50%,0) scale(1.08)}
+        26%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px) scale(1)}}
+      @media (prefers-reduced-motion:reduce){.streak-pop{animation-duration:.01s}}
+      /* Màn kết quả: tách bonus tốc độ / bonus chuỗi */
+      .bonus-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+      .bonus-split .bs-cell{background:#FFF7E6;border:3px solid #FDE68A;border-radius:18px;padding:11px 6px 9px;text-align:center}
+      .bonus-split .bs-v{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:23px;line-height:1.1;color:#92400E}
+      .bonus-split .bs-k{font-size:13px;font-weight:700;line-height:1.35;color:#78350F;margin-top:2px}
+      .share-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:70;max-width:92vw;
+        background:#3B3A36;color:#FFF6DC;font-weight:800;font-size:14.5px;line-height:1.45;text-align:center;
+        border-radius:16px;padding:12px 18px;box-shadow:0 12px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+      .share-toast.show{opacity:1;transform:translate(-50%,0)}
+      @media (max-width:480px){
+        #screen-start .hero h1{font-size:21px}
+        .quick-grid .btn-ghost{font-size:.95rem}
+        .podium-step .pd-name{font-size:12.5px}
+      }
+    </style>
+    <style id="shop-theme">
+      /* ===== CỬA HÀNG VẬT PHẨM BẰNG ĐIỂM BONUS (15/12/2026) =====
+         Clay đồng bộ game; sáng: kem + chữ tối; tối: nền chàm + chữ kem. */
+      .shop-home-btn{grid-column:1/-1;background:linear-gradient(145deg,#FFC93C,#F59E0B) !important;
+        border-color:#fff !important;color:#4A3200 !important;font-size:1.08rem !important;
+        box-shadow:inset 2px 2px 5px rgba(255,255,255,.7),inset -3px -3px 7px rgba(146,80,0,.18),0 5px 0 #B45309,0 10px 18px rgba(245,158,11,.35)}
+      .shop-home-btn:active{transform:translateY(3px)}
+      .shop-profile-strip{margin-top:12px;text-align:left;border:2.5px solid var(--line);border-radius:22px;
+        background:var(--bg-soft);padding:12px 14px;display:flex;align-items:center;gap:12px;min-width:0}
+      .shop-profile-strip .sps-txt{flex:1 1 120px;min-width:0}
+      .shop-profile-strip .sps-name{font-size:16px;font-weight:900;line-height:1.3;overflow-wrap:break-word}
+      .shop-profile-strip .sps-sub{font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.45;margin-top:2px}
+      .shop-balance-pill{flex:none;background:linear-gradient(145deg,#FFC93C,#F59E0B);color:#4A3200;font-weight:900;
+        border:2px solid #fff;border-radius:999px;padding:7px 11px;font-size:13.5px;white-space:nowrap;
+        box-shadow:inset 2px 2px 4px rgba(255,255,255,.7),0 4px 10px rgba(245,158,11,.35)}
+      .shop-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
+        width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#FFE9BE,#FFD98A);
+        color:#7A4A00;font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:16px;
+        border:3px solid #E8DCC3;vertical-align:middle}
+      .shop-avatar.big{width:58px;height:58px;font-size:26px;border-width:4px}
+      .shop-avatar .shop-owl-acc{position:absolute;right:-9px;top:-11px;font-size:17px;line-height:1;
+        filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+      .shop-avatar.big .shop-owl-acc{font-size:26px;right:-13px;top:-15px}
+      .shop-frame-frame-leaf{border-color:#2E9E4F;box-shadow:0 0 0 3px #C8F2D2,0 4px 10px rgba(46,158,79,.35)}
+      .shop-frame-frame-star{border-color:#F0A500;box-shadow:0 0 0 3px #FFE9A8,0 0 14px rgba(240,165,0,.65)}
+      .shop-frame-frame-rainbow{border-color:#EC4899;box-shadow:0 0 0 3px #FBCFE8,0 0 0 6px #BFDBFE,0 0 16px rgba(139,92,246,.55)}
+      .shop-badge-ico{font-size:1.05em;vertical-align:-2px}
+      /* Màu tên tông ĐẬM cho mọi nền sáng (thẻ mặc định kem, Bạc Hà, Hoàng
+         Hôn): tương phản ≥ 4,5:1 ở cả hai đầu gradient sáng nhất/sẫm nhất
+         (san hô 5,03 · tím 4,78 · vàng kim 4,77 ở đầu sẫm nhất). Tông nhạt
+         chỉ dùng trên nền tối thật (Ngân Hà, thẻ hồ sơ/kết quả ở dark mode,
+         xem khối cuối shop-theme) — không bao giờ đặt tông nhạt lên nền sáng. */
+      .shop-namecolor-name-coral{color:#A61C1C}
+      .shop-namecolor-name-violet{color:#6D28D9}
+      .shop-namecolor-name-gold{color:#92400E;text-shadow:0 1px 0 rgba(255,220,120,.8)}
+      .shop-cardbg-bg-mint{background:linear-gradient(145deg,#D9F7E3,#A7E8C5) !important;color:#14532D !important}
+      .shop-cardbg-bg-sunset{background:linear-gradient(145deg,#FFE3C2,#FFC4D6) !important;color:#6D213C !important}
+      .shop-cardbg-bg-galaxy{background:linear-gradient(145deg,#2B2D5C,#4C1D95) !important;color:#FFF6DC !important;border-color:#8B7CF6 !important}
+      .shop-cardbg-bg-mint .sps-sub,.shop-cardbg-bg-sunset .sps-sub{color:inherit;opacity:.82}
+      .shop-cardbg-bg-galaxy .sps-sub{color:#E8D9B0}
+      .board-row.shop-cardbg-bg-galaxy .board-score,.rank-pinned.shop-cardbg-bg-galaxy{color:#FFF6DC}
+      .shop-cardbg-bg-galaxy .shop-namecolor-name-coral{color:#FF9A9A}
+      .shop-cardbg-bg-galaxy .shop-namecolor-name-violet{color:#C4B5FD}
+      .shop-cardbg-bg-galaxy .shop-namecolor-name-gold{color:#FFD166;text-shadow:none}
+      .shop-wallet .sw-balance{margin-left:auto}
+      .shop-owl-wrap{position:relative;flex:none;width:58px;height:58px}
+      .shop-owl-wrap img{width:58px;height:58px;object-fit:contain}
+      .shop-owl-wrap .shop-owl-acc{position:absolute;right:-6px;top:-9px;font-size:25px;line-height:1;
+        filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+      .shop-end-box{margin-top:14px;text-align:left;border:3px solid #FDE68A;border-radius:22px;
+        background:#FFF7E6;color:#5C3D00;padding:14px 16px}
+      .shop-end-box .seb-head{display:flex;align-items:center;gap:12px;min-width:0}
+      .shop-end-box .seb-name{font-size:16px;font-weight:900;overflow-wrap:break-word}
+      .shop-end-box .seb-msg{font-size:14.5px;font-weight:700;line-height:1.6;margin-top:9px}
+      .shop-end-box .seb-btn{margin-top:11px;width:100%;border:2px solid #fff;border-radius:999px;padding:12px 10px;
+        cursor:pointer;font-family:inherit;font-size:16px;font-weight:900;color:#4A3200;
+        background:linear-gradient(145deg,#FFC93C,#F59E0B);box-shadow:0 5px 0 #B45309,0 10px 16px rgba(245,158,11,.32)}
+      .shop-end-box .seb-btn:active{transform:translateY(3px)}
+      .shop-end-box.shop-cardbg-bg-galaxy .seb-msg{color:#FFF6DC}
+      /* Màn cửa hàng */
+      #screen-shop .start-card{text-align:left}
+      .shop-wallet{display:flex;align-items:center;gap:14px;border:3px solid #FDE68A;border-radius:24px;
+        background:linear-gradient(145deg,#FFF7E6,#FFEFC2);color:#5C3D00;padding:15px 16px;min-width:0}
+      .shop-wallet .sw-txt{flex:1 1 120px;min-width:0}
+      .shop-wallet{flex-wrap:wrap}
+      .shop-wallet .shop-owl-wrap,.shop-wallet .shop-owl-wrap img{width:48px;height:48px}
+      .shop-profile-strip .shop-avatar.big,.shop-end-box .shop-avatar.big{width:48px;height:48px;font-size:22px}
+      .shop-end-box .seb-head{flex-wrap:wrap}
+      .shop-end-box .seb-name{flex:1 1 120px;min-width:0}
+      .shop-intro{color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
+      .shop-wallet .sw-name{font-size:18px;font-weight:900;line-height:1.3;overflow-wrap:break-word}
+      .shop-wallet .sw-sub{font-size:13.5px;font-weight:700;line-height:1.5;margin-top:3px;color:#7A5A00}
+      .shop-wallet .sw-balance{flex:none;text-align:center;background:#fff;border:2.5px solid #F0A500;
+        border-radius:18px;padding:9px 13px;color:#92400E}
+      .shop-wallet .sw-balance b{display:block;font-family:"Baloo 2",sans-serif;font-size:25px;line-height:1.05}
+      .shop-wallet .sw-balance span{font-size:12px;font-weight:800}
+      .shop-wallet.shop-cardbg-bg-galaxy .sw-sub{color:#E8D9B0}
+      .shop-rule{margin-top:13px;border:2.5px dashed #F0A500;border-radius:20px;background:var(--bg-soft);
+        padding:13px 15px;font-size:14.5px;font-weight:700;line-height:1.65;color:var(--ink)}
+      .shop-limit{margin-top:11px;border:2.5px solid var(--line);border-radius:20px;background:var(--card);
+        padding:12px 15px;font-size:13.5px;font-weight:700;line-height:1.6;color:var(--ink-soft)}
+      .shop-msg{margin-top:12px;border-radius:16px;padding:12px 15px;font-size:14.5px;font-weight:800;line-height:1.55;
+        background:#E4F4E5;color:#14532D;border:2.5px solid #7BC47F}
+      .shop-msg.warn{background:#FFF1D6;color:#7A4A00;border-color:#F0B429}
+      .shop-group{margin-top:20px}
+      .shop-group h3{margin:0 0 4px;font-size:19px}
+      .shop-group .sg-desc{margin:0 0 11px;font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+      .shop-items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+      .shop-item{border:3px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);
+        padding:13px 9px 12px;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;
+        box-shadow:inset 2px 2px 4px rgba(255,255,255,.9),inset -3px -3px 7px rgba(146,110,46,.07),4px 5px 11px rgba(146,110,46,.12)}
+      .shop-item.equipped{border-color:#2E9E4F;background:#EFFAF1}
+      .shop-item .si-preview{min-height:62px;display:flex;align-items:center;justify-content:center;max-width:100%}
+      .shop-item .si-name{font-size:14.5px;font-weight:900;line-height:1.35;margin-top:7px;overflow-wrap:break-word}
+      .shop-item .si-desc{font-size:12px;font-weight:600;color:var(--ink-soft);line-height:1.45;margin-top:3px;flex:1}
+      .shop-item .si-price{font-size:14px;font-weight:900;color:#92400E;margin-top:8px}
+      .shop-item .si-state{font-size:12px;font-weight:800;margin-top:3px;line-height:1.4}
+      .shop-item .si-state.owned{color:#1E7A38}
+      .shop-item .si-state.short{color:#C2410C}
+      .shop-item .si-btn{margin-top:9px;width:100%;border:2px solid #fff;border-radius:999px;padding:10px 6px;
+        cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:900;line-height:1.3;color:#4A3200;
+        background:linear-gradient(145deg,#FFC93C,#F59E0B);box-shadow:0 4px 0 #B45309}
+      .shop-item .si-btn:active{transform:translateY(2px)}
+      .shop-item .si-btn.equip{background:linear-gradient(145deg,#7BD88A,#2E9E4F);color:#fff;box-shadow:0 4px 0 #1E7A38}
+      .shop-item .si-btn.unequip{background:var(--bg-soft);color:var(--ink);border-color:var(--line);box-shadow:0 4px 0 rgba(146,110,46,.35)}
+      .shop-item .si-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;background:#E7E0CE;color:#6B6250}
+      .shop-mini-card{border-radius:14px;padding:11px 8px;font-size:12.5px;font-weight:900;border:2.5px solid var(--line);width:100%}
+      .shop-fx-pill{display:inline-block;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:900;color:#fff;
+        background:linear-gradient(145deg,#FF9F2E,#F97316);border:2px solid #fff;white-space:nowrap}
+      .streak-pop.shop-fx-fx-spark{background:linear-gradient(145deg,#FACC15,#F59E0B);color:#4A3200;
+        box-shadow:0 8px 22px rgba(245,158,11,.6)}
+      .streak-pop.shop-fx-fx-spark small{color:#7A4A00}
+      .streak-pop.shop-fx-fx-fire{background:linear-gradient(145deg,#F97316,#B91C1C);
+        box-shadow:0 8px 26px rgba(220,38,38,.65)}
+      .streak-pop.shop-fx-fx-comet{background:linear-gradient(145deg,#7C3AED,#2563EB);
+        box-shadow:0 8px 26px rgba(124,58,237,.65)}
+      .shop-fx-pill.shop-fx-fx-spark{background:linear-gradient(145deg,#FACC15,#F59E0B);color:#4A3200}
+      .shop-fx-pill.shop-fx-fx-fire{background:linear-gradient(145deg,#F97316,#B91C1C)}
+      .shop-fx-pill.shop-fx-fx-comet{background:linear-gradient(145deg,#7C3AED,#2563EB)}
+      .shop-ledger{margin-top:22px;border:3px solid var(--line);border-radius:22px;background:var(--card);
+        padding:15px 16px;color:var(--ink)}
+      .shop-ledger h3{margin:0 0 9px;font-size:18px}
+      .shop-ledger .sl-row{display:flex;gap:9px;align-items:flex-start;padding:8px 0;
+        border-top:1.5px dashed var(--line);font-size:13.5px;font-weight:700;line-height:1.5}
+      .shop-ledger .sl-row:first-of-type{border-top:none}
+      .shop-ledger .sl-main{flex:1;min-width:0}
+      .shop-ledger .sl-time{color:var(--ink-soft);font-size:12px}
+      .shop-ledger .sl-delta{flex:none;font-weight:900;white-space:nowrap;text-align:right}
+      .shop-ledger .sl-delta.plus{color:#1E7A38}
+      .shop-ledger .sl-delta.minus{color:#C2410C}
+      .shop-ledger .sl-after{display:block;color:var(--ink-soft);font-size:12px;font-weight:700}
+      @media (max-width:480px){
+        .shop-items{grid-template-columns:1fr 1fr 1fr;gap:8px}
+        .shop-item{padding:11px 6px 10px;border-radius:19px}
+        .shop-item .si-name{font-size:13px}
+        .shop-item .si-btn{font-size:12.5px;padding:9px 4px}
+        .shop-wallet{gap:10px;padding:13px 12px}
+        .shop-wallet .sw-balance b{font-size:21px}
+        .shop-profile-strip{flex-wrap:wrap}
+        .shop-balance-pill{margin-left:auto}
+      }
+      @media (prefers-color-scheme: dark){
+        #screen-shop .start-card{background:#232852;border-color:#4A5185;color:#FFF6DC}
+        #screen-shop .week-head h2{color:#FFF6DC}
+        #screen-shop .shop-intro{color:#E8D9B0}
+        #screen-shop .btn-back{background:#2C3266;border-color:#4A5185;color:#FFF6DC}
+        .shop-rule{background:#2C3266;border-color:#F0A500;color:#FFF6DC}
+        .shop-limit{background:#2C3266;border-color:#4A5185;color:#E8D9B0}
+        .shop-item{background:#2C3266;border-color:#4A5185;color:#FFF6DC;
+          box-shadow:inset 2px 2px 4px rgba(255,255,255,.08),4px 5px 11px rgba(0,0,0,.3)}
+        .shop-item.equipped{background:#173F26;border-color:#3ECF6E}
+        .shop-item .si-desc{color:#C9CFF2}
+        .shop-item .si-price{color:#FFD98A}
+        .shop-item .si-state.owned{color:#7BE495}
+        .shop-item .si-state.short{color:#FFB59A}
+        .shop-item .si-btn.unequip{background:#3A4070;color:#FFF6DC;border-color:#5A6196}
+        .shop-item .si-btn:disabled{background:#3A4070;color:#B9BEE0}
+        .shop-group .sg-desc{color:#C9CFF2}
+        .shop-ledger{background:#2C3266;border-color:#4A5185;color:#FFF6DC}
+        .shop-ledger .sl-time,.shop-ledger .sl-after{color:#C9CFF2}
+        .shop-ledger .sl-delta.plus{color:#7BE495}
+        .shop-ledger .sl-delta.minus{color:#FFB59A}
+        .shop-msg{background:#173F26;color:#D9F7E3;border-color:#3ECF6E}
+        .shop-msg.warn{background:#4A3410;color:#FFE9BE;border-color:#F0B429}
+        .shop-profile-strip{background:#2C3266;border-color:#4A5185;color:#FFF6DC}
+        .shop-profile-strip .sps-sub{color:#C9CFF2}
+        .shop-profile-strip.shop-cardbg-bg-mint .sps-sub{color:#14532D}
+        .shop-profile-strip.shop-cardbg-bg-sunset .sps-sub{color:#6D213C}
+        .shop-end-box{background:#2C3266;border-color:#F0A500;color:#FFF6DC}
+        /* Dark mode: màu tên tông NHẠT chỉ trên các bề mặt tối thật của dark
+           mode (thẻ hồ sơ, hộp kết quả, thẻ món trong cửa hàng, dòng của
+           mình #4A3410). Ví cửa hàng / dòng xếp hạng thường / bục huy chương
+           vẫn nền sáng ở dark mode nên giữ tông đậm ở khối nền. */
+        .shop-profile-strip .shop-namecolor-name-coral,
+        .shop-end-box .shop-namecolor-name-coral,
+        .shop-item .shop-namecolor-name-coral,
+        .board-me .shop-namecolor-name-coral{color:#FF9A9A}
+        .shop-profile-strip .shop-namecolor-name-violet,
+        .shop-end-box .shop-namecolor-name-violet,
+        .shop-item .shop-namecolor-name-violet,
+        .board-me .shop-namecolor-name-violet{color:#C4B5FD}
+        .shop-profile-strip .shop-namecolor-name-gold,
+        .shop-end-box .shop-namecolor-name-gold,
+        .shop-item .shop-namecolor-name-gold,
+        .board-me .shop-namecolor-name-gold{color:#FFD166;text-shadow:none}
+        .board-row.shop-cardbg-bg-mint,.rank-pinned.shop-cardbg-bg-mint{color:#14532D}
+        .board-row.shop-cardbg-bg-sunset,.rank-pinned.shop-cardbg-bg-sunset{color:#6D213C}
+      }
+      /* Nền thẻ quyết định tông màu tên, thắng mọi rule dark ở trên (khối này
+         đứng cuối shop-theme): Bạc Hà/Hoàng Hôn là nền SÁNG ở cả sáng lẫn tối
+         → luôn tông đậm đọc rõ (≥ 4,5:1); Ngân Hà là nền tối → tông nhạt. */
+      .shop-cardbg-bg-mint .shop-namecolor-name-coral,
+      .shop-cardbg-bg-sunset .shop-namecolor-name-coral{color:#A61C1C}
+      .shop-cardbg-bg-mint .shop-namecolor-name-violet,
+      .shop-cardbg-bg-sunset .shop-namecolor-name-violet{color:#6D28D9}
+      .shop-cardbg-bg-mint .shop-namecolor-name-gold,
+      .shop-cardbg-bg-sunset .shop-namecolor-name-gold{color:#92400E;text-shadow:none}
+      .shop-cardbg-bg-galaxy .shop-namecolor-name-coral{color:#FF9A9A}
+      .shop-cardbg-bg-galaxy .shop-namecolor-name-violet{color:#C4B5FD}
+      .shop-cardbg-bg-galaxy .shop-namecolor-name-gold{color:#FFD166;text-shadow:none}
+    </style>
   </head>
   <body>
     <div class="bg-emojis" aria-hidden="true">
@@ -1032,7 +1346,11 @@
           <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Chơi trên máy này — kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
         </div>
       </section>
-      <!-- START -->
+      <!-- START — trang chủ gọn (đợt góp ý Khánh An 15/12/2026):
+           đầu trang nhỏ (mascot + hồ sơ + hướng dẫn) → Tiếp tục → xem trước
+           xếp hạng lớp em → chọn khối → 2 thẻ bài ôn → lưới nhanh 2x2
+           (Xếp hạng / Kết quả / Mời bạn / Hướng dẫn) → bảng đầy đủ →
+           mục nhỏ Dành cho thầy ở cuối. Mọi id/nút cũ giữ nguyên. -->
       <section id="screen-start" class="hidden">
         <div class="start-card">
           <header class="topbar">
@@ -1044,36 +1362,13 @@
           </header>
           <div class="hero">
             <div class="owl-wrap"><img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" /></div>
-            <p class="mascot-hint">👆 Chạm vào cú nè — mỗi lần chạm là một trò mới!</p>
-            <h1>Ôn Toán vui,<br><span class="hl">điểm cao mỗi tuần!</span></h1>
-            <p class="greet">Chọn khối của em, rồi chọn bài ôn theo tuần hoặc vào <b>Tab Ôn thi</b> (4 kỳ thi, khối 6–9) nè!</p>
+            <div class="hero-txt">
+              <h1>Ôn Toán vui, <span class="hl">điểm cao mỗi tuần!</span></h1>
+              <p class="greet">Chọn khối của em, rồi ôn theo tuần hoặc vào <b>Ôn thi</b> nè!</p>
+              <p class="mascot-hint">👆 Chạm vào cú — mỗi lần chạm một trò mới!</p>
+            </div>
           </div>
-          <p class="label">🎓 Chọn khối của em</p>
-          <div class="chips" id="gradeChips">
-            <button class="chip" type="button" data-grade="6" id="grade-btn-6">Khối 6<small>Lớp 6</small></button>
-            <button class="chip" type="button" data-grade="7" id="grade-btn-7">Khối 7<small>Lớp 7</small></button>
-            <button class="chip" type="button" data-grade="8" id="grade-btn-8">Khối 8<small>Lớp 8</small></button>
-            <button class="chip" type="button" data-grade="9" id="grade-btn-9">Khối 9<small>Lớp 9</small></button>
-          </div>
-          <p class="label">🎮 Chọn bài ôn của em</p>
-          <div class="modes">
-            <button class="mode m-week" type="button" id="btn-week-mode">
-              <span class="ico">📅</span>
-              <span class="txt"><h3>Ôn theo tuần</h3><p>16 câu · khoảng 15 phút</p><span class="tag">2 buổi gộp 1 bài</span></span>
-              <span class="chev">›</span>
-            </button>
-            <button class="mode m-exam" type="button" id="btn-exam-tab">
-              <span class="ico">📝</span>
-              <span class="txt"><h3>Ôn thi</h3><p>4 kỳ · khối 6–9</p><span class="tag">GK1 · CK1 · GK2 · CK2</span></span>
-              <span class="chev">›</span>
-            </button>
-          </div>
-          <p id="mode-hint" class="player-note" style="text-align:center;font-weight:700;margin-top:12px"></p>
-          <div class="pills">
-            <span class="pill">🎯 Tổng thang điểm <b>10</b></span>
-            <span class="pill">🏆 Có điểm &amp; <b>sao</b></span>
-          </div>
-          <section class="form-card hidden collapsed" id="player-form-card">
+          <section class="form-card collapsed" id="player-form-card">
             <button class="player-toggle" id="btn-player-toggle" type="button" aria-expanded="false" aria-controls="player-form-body">
               <span class="pt-main" id="player-toggle-label">👤 Thông tin của em</span>
               <span class="pt-sub" id="player-toggle-sub">ghi tên + lớp để thầy tổng kết kết quả</span>
@@ -1107,28 +1402,78 @@
             <span id="player-saved-note"></span>
             </div></div>
           </section>
-          <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Bấm nút <b>?</b> góc trên để xem hướng dẫn chơi 📖</p>
-          <div class="home-actions">
+          <div class="shop-profile-strip" id="shop-profile-strip" aria-live="polite"></div>
+          <div id="challenge-banner" class="challenge-banner hidden" aria-live="polite"></div>
+          <button class="continue-card hidden" id="btn-continue" type="button">
+            <span class="cc-ico" aria-hidden="true">▶️</span>
+            <span class="cc-txt"><span class="cc-title" id="continue-title">Tiếp tục</span><span class="cc-sub" id="continue-sub"></span></span>
+            <span class="cc-chev" aria-hidden="true">›</span>
+          </button>
+          <button class="rank-preview" id="rank-preview" type="button" aria-label="Mở bảng xếp hạng đầy đủ"></button>
+          <p class="label">🎓 Chọn khối của em</p>
+          <div class="chips" id="gradeChips">
+            <button class="chip" type="button" data-grade="6" id="grade-btn-6">Khối 6<small>Lớp 6</small></button>
+            <button class="chip" type="button" data-grade="7" id="grade-btn-7">Khối 7<small>Lớp 7</small></button>
+            <button class="chip" type="button" data-grade="8" id="grade-btn-8">Khối 8<small>Lớp 8</small></button>
+            <button class="chip" type="button" data-grade="9" id="grade-btn-9">Khối 9<small>Lớp 9</small></button>
+          </div>
+          <p class="label">🎮 Chọn bài ôn của em</p>
+          <div class="modes">
+            <button class="mode m-week" type="button" id="btn-week-mode">
+              <span class="ico">📅</span>
+              <span class="txt"><h3>Ôn theo tuần</h3><p>16 câu · khoảng 15 phút</p><span class="tag">2 buổi gộp 1 bài</span></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="mode m-exam" type="button" id="btn-exam-tab">
+              <span class="ico">📝</span>
+              <span class="txt"><h3>Ôn thi</h3><p>4 kỳ · khối 6–9</p><span class="tag">GK1 · CK1 · GK2 · CK2</span></span>
+              <span class="chev">›</span>
+            </button>
+          </div>
+          <p id="mode-hint" class="player-note" style="text-align:center;font-weight:700;margin-top:12px"></p>
+          <p class="score-info">🎯 Mỗi bài tính thang điểm <b>10</b> · trả lời nhanh và đúng liên tiếp được cộng <b>điểm thưởng 🔥</b> và <b>sao ⭐</b></p>
+          <div class="quick-grid">
+            <button class="btn-ghost shop-home-btn" id="btn-shop-home" type="button">🛍️ Cửa hàng vật phẩm</button>
+            <button class="btn-ghost" id="btn-rank" type="button" aria-expanded="false" aria-controls="rank-panel">🏆 Xếp hạng lớp em ▾</button>
             <button class="btn-ghost" id="btn-mine" type="button">📊 Kết quả của em</button>
-            <button class="btn-ghost" id="btn-rank" type="button" aria-expanded="false" aria-controls="rank-panel">🏆 Bảng xếp hạng thi đua ▾</button>
-            <button class="btn-ghost" id="btn-teacher" type="button">👨‍🏫 Bảng tổng kết (dành cho thầy)</button>
-            <button class="btn-ghost btn-tv" id="btn-tv-start" type="button">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button>
+            <button class="btn-ghost" id="btn-invite-home" type="button">💌 Mời bạn chơi</button>
+            <button class="btn-ghost" id="btn-quick-guide" type="button">📖 Hướng dẫn chơi</button>
           </div>
-          <!-- BẢNG XẾP HẠNG (12/2026): mặc định ẩn, bấm nút "Bảng xếp hạng thi đua" mới hiện (bấm lại thu gọn).
-               Gồm bảng thi đua giữa các lớp + bảng xếp hạng học sinh (bộ lọc Khối/Lớp/Bài/Hiển thị giữ nguyên,
-               dùng đúng hàm tính điểm/lọc cũ gmv2RenderRankStudent / gmv2RenderClassRaceStart). -->
+          <!-- BẢNG XẾP HẠNG đầy đủ: tab Lớp em / Khối em / Toàn trường / Thi đua lớp,
+               chip lọc bài, bục huy chương top 3, dòng của em ghim rõ. Bộ lọc
+               select cũ giữ trong "Bộ lọc thêm" để không mất chức năng nào. -->
           <div id="rank-panel" class="rank-panel hidden" aria-live="polite">
-            <div id="class-race-start"></div>
-            <h3 style="margin:16px 0 4px">🏆 Bảng xếp hạng học sinh</h3>
-            <p class="rank-note">Bảng này chỉ tính kết quả đã lưu <b>trên máy này</b> — bạn nào chơi ở máy khác thì chưa có tên ở đây. Muốn lên bảng toàn trường thì chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối rồi gửi mã cho thầy nhé!</p>
-            <div class="rank-filters">
-              <div class="rank-field"><label for="rank-grade">Khối</label><select id="rank-grade" class="rank-select"></select></div>
-              <div class="rank-field"><label for="rank-cls">Lớp</label><select id="rank-cls" class="rank-select"></select></div>
-              <div class="rank-field"><label for="rank-kind">Bài</label><select id="rank-kind" class="rank-select"></select></div>
-              <div class="rank-field"><label for="rank-top">Hiển thị</label><select id="rank-top" class="rank-select"></select></div>
+            <h3 style="margin:2px 0 4px">🏆 Bảng xếp hạng thi đua</h3>
+            <p class="rank-note">Bảng này chỉ tính kết quả đã lưu <b>trên máy đang xem</b> — bạn nào chơi ở máy khác thì chưa có tên ở đây, chưa tự đồng bộ đâu nghen. Muốn lên bảng toàn trường thì chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối rồi gửi mã cho thầy nhé!</p>
+            <div class="rank-tabs" id="rank-tabs" role="tablist" aria-label="Phạm vi xếp hạng">
+              <button class="rank-tab" type="button" data-rank-tab="class">Lớp em</button>
+              <button class="rank-tab" type="button" data-rank-tab="grade">Khối em</button>
+              <button class="rank-tab" type="button" data-rank-tab="school">Toàn trường</button>
+              <button class="rank-tab" type="button" data-rank-tab="race">Thi đua lớp</button>
             </div>
+            <div class="rank-chips" id="rank-kind-chips" aria-label="Lọc theo bài"></div>
+            <div id="class-race-start"></div>
+            <div id="rank-podium"></div>
+            <div id="rank-pinned"></div>
             <div id="rank-list"></div>
+            <details class="rank-more-filters">
+              <summary>⚙️ Bộ lọc thêm (khối / lớp / bài / số bạn hiển thị)</summary>
+              <div class="rank-filters">
+                <div class="rank-field"><label for="rank-grade">Khối</label><select id="rank-grade" class="rank-select"></select></div>
+                <div class="rank-field"><label for="rank-cls">Lớp</label><select id="rank-cls" class="rank-select"></select></div>
+                <div class="rank-field"><label for="rank-kind">Bài</label><select id="rank-kind" class="rank-select"></select></div>
+                <div class="rank-field"><label for="rank-top">Hiển thị</label><select id="rank-top" class="rank-select"></select></div>
+              </div>
+            </details>
           </div>
+          <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Bấm nút <b>?</b> góc trên để xem hướng dẫn chơi 📖</p>
+          <details class="teacher-zone">
+            <summary>👨‍🏫 Dành cho thầy ▾</summary>
+            <div class="tz-btns">
+              <button class="btn-ghost" id="btn-teacher" type="button">👨‍🏫 Bảng tổng kết (dành cho thầy)</button>
+              <button class="btn-ghost btn-tv" id="btn-tv-start" type="button">🖥️ Trình chiếu lên TV: đang tắt — bấm để bật chữ to</button>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -1255,6 +1600,11 @@
               <div class="cr-stat-k">Điểm thưởng<br>Bonus</div>
             </div>
           </div>
+          <div class="bonus-split" id="bonus-split" aria-label="Chi tiết điểm thưởng">
+            <div class="bs-cell"><div class="bs-v" id="bonus-speed">+0</div><div class="bs-k">⚡ Bonus tốc độ<br>trả lời càng nhanh càng nhiều</div></div>
+            <div class="bs-cell"><div class="bs-v" id="bonus-streak">+0</div><div class="bs-k">🔥 Bonus chuỗi đúng<br>đúng liên tiếp càng dài càng nhiều</div></div>
+          </div>
+          <div class="shop-end-box hidden" id="shop-end-box" aria-live="polite"></div>
           <section class="cr-breakdown hidden" id="end-breakdown" aria-labelledby="cr-bd-title">
             <h2 id="cr-bd-title">Chi tiết từng dạng câu<span class="en">Breakdown by question type</span></h2>
             <div id="cr-bd-rows"></div>
@@ -1264,6 +1614,7 @@
             <button class="cr-btn cr-btn-primary hidden" id="btn-retry-wrong" type="button">🔁 Luyện lại câu sai</button>
             <button class="cr-btn cr-btn-secondary" id="btn-explain" type="button">📖 Xem giải thích</button>
             <button class="cr-btn cr-btn-secondary" id="btn-copy-result" type="button">📩 Chia sẻ kết quả cho thầy</button>
+            <button class="cr-btn cr-btn-secondary" id="btn-invite-end" type="button">💌 Mời bạn chơi — thách đấu</button>
             <button class="cr-btn cr-btn-secondary" id="btn-change" type="button">📅 Đổi tuần</button>
             <button class="cr-btn cr-btn-secondary" id="btn-board" type="button">🏆 Xem bảng xếp hạng</button>
             <button class="cr-btn cr-btn-secondary" id="btn-home" type="button">🏠 Đổi khối</button>
@@ -1274,6 +1625,23 @@
             <h2>📖 Xem lại bài làm</h2>
             <div id="review-list"></div>
           </div>
+        </div>
+      </section>
+      <!-- CỬA HÀNG VẬT PHẨM BẰNG ĐIỂM BONUS (15/12/2026) -->
+      <section id="screen-shop" class="hidden">
+        <div class="start-card">
+          <div class="week-head">
+            <button class="btn-back" id="btn-shop-back" type="button">⬅️ Trang chủ</button>
+            <h2>🛍️ Cửa hàng vật phẩm</h2>
+          </div>
+          <p class="shop-intro">Chơi bài kiếm <b>bonus tốc độ + bonus chuỗi</b>, bonus tự vào ví của em. Dùng bonus mua khung avatar, màu tên, huy hiệu, nền thẻ, phụ kiện cho cú và hiệu ứng chuỗi nè!</p>
+          <div class="shop-wallet" id="shop-wallet" aria-live="polite"></div>
+          <div class="shop-rule" id="shop-rule">⚖️ <b>Luật kiếm bonus: Mỗi bài mỗi ngày chỉ tính bonus của lượt tốt nhất trong ngày.</b> Chơi lại cùng một bài trong ngày, ví chỉ cộng thêm phần vượt qua lượt tốt nhất hôm nay của bài đó — chơi lại bài dễ nhiều lần cũng không giàu lên được đâu nghen! Muốn kiếm thêm, em hãy thử bài khác hoặc chờ sang ngày mới. Lượt luyện lại câu sai không cộng bonus vào ví.</div>
+          <div class="shop-limit">📌 <b>Ví và vật phẩm chỉ lưu trên máy đang chơi</b> (theo họ tên + lớp của em trên máy này). Đổi máy hoặc xóa dữ liệu trình duyệt là ví và đồ sẽ mất, bạn bè chơi ở máy khác cũng chưa thấy đồ của em đâu nghen.</div>
+          <div style="margin-top:12px"><button class="btn-ghost" id="btn-shop-goto-profile" type="button" style="margin:0">👤 Ghi / đổi họ tên + lớp</button></div>
+          <div class="shop-msg hidden" id="shop-msg" aria-live="polite"></div>
+          <div id="shop-groups"></div>
+          <div class="shop-ledger" id="shop-ledger"></div>
         </div>
       </section>
       <!-- KẾT QUẢ CỦA EM (V2) -->
@@ -1373,6 +1741,7 @@
         </div>
       </section>
     </main>
+    <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
     <!-- ============ MODAL HƯỚNG DẪN (kiểu Clay) ============ -->
     <div class="modal" id="guideModal" hidden>
       <div class="backdrop" data-close></div>
@@ -3736,14 +4105,17 @@
     var TOTAL_Q = 12, TOTAL_TIME = 900; /* 12 câu = 15 phút, chia theo độ khó: 45 giây / 60 giây / 90 giây */
     var curBank = null, curCls = "";
     var gameMode = "week", curWeek = 10, bonusScore = 0, curPeriod = "";
+    var bonusSpeedTotal = 0, bonusStreakTotal = 0; /* tách bonus tốc độ / chuỗi để hiện riêng (15/12/2026) */
     var order = [], idx = 0, score = 0, grade = 0, streak = 0, bestStreak = 0, correctCount = 0;
     var timerId = null, timeLeft = 75, curTime = 75, answered = false, results = [];
 
     var $ = function(id){ return document.getElementById(id); };
-    var screens = { welcome: $("screen-welcome"), start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam"), rank: $("screen-rank") };
+    var screens = { welcome: $("screen-welcome"), start: $("screen-start"), week: $("screen-week"), game: $("screen-game"), end: $("screen-end"), teacher: $("screen-teacher"), mine: $("screen-mine"), exam: $("screen-exam"), rank: $("screen-rank"), shop: $("screen-shop") };
     function show(name){
       Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("hidden", k !== name); });
       window.scrollTo({top:0});
+      if(name === "start" && typeof gmv2RefreshHomeKA === "function") gmv2RefreshHomeKA();
+      if(name === "shop" && typeof gmv2ShopRender === "function") gmv2ShopRender();
     }
 
     var ICON_SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
@@ -3967,7 +4339,7 @@
       } else {
         order = buildRound(curBank);
       }
-      idx = 0; score = 0; grade = 0; bonusScore = 0; streak = 0; bestStreak = 0; correctCount = 0; results = [];
+      idx = 0; score = 0; grade = 0; bonusScore = 0; bonusSpeedTotal = 0; bonusStreakTotal = 0; streak = 0; bestStreak = 0; correctCount = 0; results = [];
       $("hud-bank").textContent = curBank.icon + " " + curBank.short;
       var track = document.querySelector(".progress-track-v");
       if(track) track.style.setProperty("--nseg", order.length);
@@ -4403,6 +4775,38 @@
       setTimeout(function(){ s.remove(); }, 1150);
     }
 
+    /* Pop-up chuỗi đúng (15/12/2026): hiện riêng "🔥 Chuỗi n · +X bonus" với X
+       đúng công thức hiện có (streakPart = (n-1)*10 từ câu đúng thứ hai).
+       Ngọn lửa to dần theo mốc 3/5/8/12; nổi gần HUD, không che đề, không
+       chặn chạm (pointer-events:none), tự tắt sau ~1,45 giây. */
+    function streakPop(n, bonus){
+      try{
+        var old = document.querySelector(".streak-pop"); if(old) old.remove();
+        var s = document.createElement("div");
+        var lvl = n >= 12 ? " lvl12" : (n >= 8 ? " lvl8" : (n >= 5 ? " lvl5" : (n >= 3 ? " lvl3" : "")));
+        s.className = "streak-pop" + lvl + (typeof gmv2ShopStreakFxClass === "function" ? gmv2ShopStreakFxClass() : "");
+        s.innerHTML = "🔥 Chuỗi " + n + " · +" + bonus + " bonus" +
+          (n === 1 ? "<small>đúng tiếp câu sau là +10 bonus chuỗi nè!</small>" :
+           (n === 3 || n === 5 || n === 8 || n === 12) ? "<small>chuỗi mốc " + n + " — cháy quá em ơi! 🎉</small>" : "");
+        s.style.left = (window.innerWidth / 2) + "px";
+        s.style.top = "10px"; /* sát đỉnh màn hình, không che đề/đáp án */
+        document.body.appendChild(s);
+        var half = s.offsetWidth / 2 + 8;
+        var cx = Math.max(half, Math.min(window.innerWidth - half, window.innerWidth / 2));
+        s.style.left = cx + "px";
+        setTimeout(function(){ s.remove(); }, 1500);
+      }catch(e){}
+    }
+    /* Âm chuỗi: một nốt phụ cao dần theo độ dài chuỗi (chồng lên sndCorrect,
+       tôn trọng nút tắt tiếng qua tone()/muted như mọi âm khác). */
+    function sndStreakPitch(n){
+      if(n < 2) return;
+      var step = Math.min(n - 1, 12);
+      var freq = 880 * Math.pow(2, step / 12);
+      tone(freq, 0.06, 0.22, "triangle", 0.16);
+      tone(freq * 1.5, 0.14, 0.2, "sine", 0.1);
+    }
+
     /* Cộng điểm sau khi trả lời: điểm thang 10 cộng đúng điểm của câu;
        điểm tốc độ + điểm chuỗi chỉ cộng vào "điểm thưởng" hiển thị riêng,
        không cộng vào điểm thang 10. */
@@ -4416,8 +4820,9 @@
         var streakPart = streak >= 2 ? (streak - 1) * 10 : 0;
         var pts = 100 + speedPart + streakPart;
         bonusScore += speedPart + streakPart;
+        bonusSpeedTotal += speedPart; bonusStreakTotal += streakPart;
         score += pts;
-        sndCorrect(); confettiCelebration();
+        sndCorrect(); sndStreakPitch(streak); streakPop(streak, streakPart); confettiCelebration();
         setBubble(CHEERS[Math.floor(Math.random()*CHEERS.length)]);
         mascotReact("celebrate");
         if(popEl) scorePop(pts, popEl);
@@ -4506,6 +4911,7 @@
       $("stat-correct").textContent = correctCount + "/" + order.length;
       $("stat-streak").textContent = bestStreak;
       var sb = $("stat-bonus"); if(sb) sb.textContent = "+" + bonusScore;
+      gmv2RenderBonusSplitKA();
       /* Vong diem kieu Clay: to day theo diem thang 10 */
       var ring = $("cr-ring-fill");
       if(ring){
@@ -4646,6 +5052,7 @@
         if(s) s.textContent = "ghi tên + lớp để thầy tổng kết kết quả";
       }
       if(b) b.setAttribute("aria-expanded", fc.classList.contains("collapsed") ? "false" : "true");
+      if(typeof gmv2RefreshHomeKA === "function") gmv2RefreshHomeKA();
     }
     function gmv2SetPlayerCollapsed(collapsed){
       var fc = $("player-form-card"); if(!fc) return;
@@ -4733,9 +5140,9 @@
       arr.forEach(function(r, i){
         var me = p.name && r.name === p.name && r.cls === p.cls && (r.school || GMV2_SCHOOL_DEFAULT) === p.school;
         var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : (i+1)));
-        html += '<div class="board-row' + (me ? " board-me" : "") + '">' +
+        html += '<div class="board-row' + (me ? " board-me" : "") + gmv2ShopRowClass(r.name, r.cls) + '">' +
           '<span class="board-rank">' + medal + "</span>" +
-          '<span class="board-name">' + escHtml(r.name) + (r.cls ? " · " + escHtml(r.cls) : "") + (me ? " (em nè!)" : "") + "</span>" +
+          '<span class="board-name">' + gmv2ShopNameHTML(r.name, r.cls) + (r.cls ? " · " + escHtml(r.cls) : "") + (me ? " (em nè!)" : "") + "</span>" +
           '<span class="board-score">' + escHtml(fmtPts(gmv2ScoreNum(r))) + "/10 · " + r.correct + "/" + r.total + "</span></div>";
       });
       return html + "</div>";
@@ -4855,38 +5262,77 @@
       show.forEach(function(r, i){
         var isMe = me && me.name && r.name === me.name && r.cls === me.cls && (r.school || GMV2_SCHOOL_DEFAULT) === me.school;
         var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : (i + 1)));
-        h += '<div class="board-row' + (isMe ? " board-me" : "") + '">' +
+        h += '<div class="board-row' + (isMe ? " board-me" : "") + gmv2ShopRowClass(r.name, r.cls) + '">' +
           '<span class="board-rank">' + medal + "</span>" +
-          '<span class="board-name">' + escHtml(r.name) + (r.cls ? " · " + escHtml(r.cls) : "") + (isMe ? " (em nè!)" : "") + "</span>" +
+          '<span class="board-name">' + gmv2ShopNameHTML(r.name, r.cls) + (r.cls ? " · " + escHtml(r.cls) : "") + (isMe ? " (em nè!)" : "") + "</span>" +
           '<span class="board-score">' + escHtml(fmtPts(gmv2ScoreNum(r))) + "/10 · " + r.correct + "/" + r.total + "</span></div>";
       });
       return h + "</div>";
     }
-    /* ----- Màn HS: bảng xếp hạng thi đua ----- */
-    var gmv2RankStudent = { grade:"", cls:"", kind:"all", top:20 };
+    /* ----- Màn HS: bảng xếp hạng thi đua (bản Khánh An 15/12/2026) -----
+       Tab Lớp em / Khối em / Toàn trường / Thi đua lớp + chip lọc bài +
+       bục huy chương top 3 + dòng của em ghim rõ. Mặc định (khi chưa tự
+       đổi bộ lọc): đúng lớp của học sinh + tuần hiện tại. Dữ liệu vẫn chỉ
+       trên máy đang xem, xếp hạng vẫn điểm cao nhất mỗi em như cũ. */
+    var gmv2RankStudent = { grade:"", cls:"", kind:"all", top:20, tab:"school" };
+    var gmv2RankTouchedKA = false;
     function gmv2RenderRankStudent(){
       if(gmv2RankStudent.cls){
         var okCls = false;
         gmv2RankClasses(gmv2RankStudent.grade).forEach(function(c){ if(gmv2NormCls(c) === gmv2NormCls(gmv2RankStudent.cls)) okCls = true; });
+        var profCls = gmv2PlayerSummary().cls;
+        if(profCls && gmv2NormCls(profCls) === gmv2NormCls(gmv2RankStudent.cls)) okCls = true; /* lớp của em chưa có lượt nào vẫn giữ mặc định */
         if(!okCls) gmv2RankStudent.cls = "";
       }
-      var g = $("rank-grade"), c = $("rank-cls"), k = $("rank-kind"), t = $("rank-top");
+      var g = $("rank-grade"), c = $("rank-cls"), k = $("rank-kind"), t2 = $("rank-top");
       if(g) g.innerHTML = gmv2RankGradeOptions(gmv2RankStudent.grade);
       if(c) c.innerHTML = gmv2RankClassOptions(gmv2RankStudent.grade, gmv2RankStudent.cls);
       if(k) k.innerHTML = gmv2RankKindOptions(gmv2RankStudent.kind);
-      if(t){
+      if(t2){
         var topHtml = "";
         [10, 20, 50].forEach(function(n){
           topHtml += '<option value="' + n + '"' + (gmv2RankStudent.top === n ? " selected" : "") + '>Top ' + n + '</option>';
         });
-        t.innerHTML = topHtml;
+        t2.innerHTML = topHtml;
       }
+      /* Tab đang chọn */
+      var tabs = document.querySelectorAll("#rank-tabs .rank-tab");
+      tabs.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-rank-tab") === gmv2RankStudent.tab); });
+      /* Chip lọc bài: Tất cả + các tuần đã có bài + 4 kỳ ôn thi */
+      var chipsBox = $("rank-kind-chips");
+      if(chipsBox){
+        var chipDefs = [{ v:"all", label:"Tất cả bài" }];
+        WEEKS.slice().sort(function(a, b){ return b.n - a.n; }).forEach(function(w){
+          if(WEEK_BANKS[w.n]) chipDefs.push({ v:"w" + w.n, label:"Tuần " + w.n });
+        });
+        EXAM_PERIODS.forEach(function(p){ chipDefs.push({ v:"e-" + p.id, label:p.name.replace("Ôn thi ", "Ôn thi ") }); });
+        chipsBox.innerHTML = chipDefs.map(function(d){
+          return '<button class="rank-chip' + (gmv2RankStudent.kind === d.v ? " active" : "") + '" type="button" data-rank-kind="' + d.v + '">' + escHtml(d.label) + '</button>';
+        }).join("");
+      }
+      var raceBox = $("class-race-start"), podBox = $("rank-podium"), pinBox = $("rank-pinned"), box = $("rank-list");
+      if(gmv2RankStudent.tab === "race"){
+        if(chipsBox) chipsBox.style.display = "none";
+        if(podBox) podBox.innerHTML = "";
+        if(pinBox) pinBox.innerHTML = "";
+        if(box) box.innerHTML = '<p class="rank-note" style="margin-top:8px">Thi đua lớp tính theo điểm trung bình các lượt đã lưu <b>trên máy đang xem</b> — lớp chưa có lượt nào trên máy này thì chưa có tên ở đây.</p>';
+        if(raceBox){
+          raceBox.style.display = "";
+          if(!gmv2Load().length) raceBox.innerHTML = '<p class="board-empty">Chưa có lượt chơi nào trên máy này — chơi lượt đầu để lớp em lên bảng thi đua nè! 🏆</p>';
+          else gmv2RenderClassRaceStart();
+        }
+        return;
+      }
+      if(chipsBox) chipsBox.style.display = "";
+      if(raceBox) raceBox.style.display = "none";
       var f = gmv2RankFilterOf(gmv2RankStudent);
       var arr = gmv2RankList(f);
-      var box = $("rank-list");
+      var me = gmv2Player();
+      if(podBox) podBox.innerHTML = gmv2RankPodiumHTMLKA(arr, me);
+      if(pinBox) pinBox.innerHTML = gmv2RankPinnedHTMLKA(arr, me);
       if(box){
         box.innerHTML = '<p style="font-weight:700;margin:6px 0 2px">🏆 ' + escHtml(gmv2RankScopeText(f)) + ' — <span style="color:var(--ink-soft)">có ' + arr.length + ' bạn trên máy này</span></p>' +
-          gmv2RankRowsHTML(arr, gmv2RankStudent.top, gmv2Player());
+          gmv2RankRowsHTML(arr, gmv2RankStudent.top, me);
       }
     }
     /* ----- BẢNG XẾP HẠNG TRÊN TRANG CHỦ (12/2026): ẩn sau nút bấm, bấm lại thu gọn -----
@@ -4896,8 +5342,8 @@
       var open = panel.classList.contains("hidden");
       panel.classList.toggle("hidden", !open);
       var b = $("btn-rank");
-      if(b){ b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "🏆 Bảng xếp hạng thi đua ▴" : "🏆 Bảng xếp hạng thi đua ▾"; }
-      if(open){ gmv2RenderClassRaceStart(); gmv2RenderRankStudent(); panel.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
+      if(b){ b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "🏆 Xếp hạng lớp em ▴" : "🏆 Xếp hạng lớp em ▾"; }
+      if(open){ gmv2ApplyRankDefaultsKA(); gmv2RenderRankStudent(); panel.scrollIntoView({ behavior:"smooth", block:"nearest" }); }
     }
     function gmv2OpenRank(){ gmv2ToggleRankPanel(); }
     /* ----- Khu thầy: bảng xếp hạng thi đua + sao chép / xuất top ----- */
@@ -5451,6 +5897,7 @@
       };
       gmv2AttachCode(rec);
       var arr = gmv2Load(); arr.push(rec); gmv2SaveAll(arr);
+      if(typeof gmv2ShopCreditRun === "function") gmv2ShopCreditRun(rec, p);
       var note = $("save-note");
       if(note){ note.textContent = "✅ Đã lưu kết quả của " + rec.name + " (" + rec.cls + ") — " + fmtPts(gmv2ScoreNum(rec)) + "/10 vào máy này."; note.classList.remove("hidden"); }
       return rec;
@@ -6699,7 +7146,7 @@
       gameEpoch++; /* lượt mới: vô hiệu các setTimeout chờ của lượt cũ */
       gmv2StartEpoch = Date.now();
       order = shuffle(items.slice());
-      idx = 0; score = 0; grade = 0; bonusScore = 0; streak = 0; bestStreak = 0; correctCount = 0; results = [];
+      idx = 0; score = 0; grade = 0; bonusScore = 0; bonusSpeedTotal = 0; bonusStreakTotal = 0; streak = 0; bestStreak = 0; correctCount = 0; results = [];
       $("hud-bank").textContent = "🔁 Luyện lại câu sai";
       var track = document.querySelector(".progress-track-v");
       if(track) track.style.setProperty("--nseg", order.length);
@@ -6716,6 +7163,7 @@
       $("stat-correct").textContent = correctCount + "/" + order.length;
       $("stat-streak").textContent = bestStreak;
       var sb2 = $("stat-bonus"); if(sb2) sb2.textContent = "+" + bonusScore;
+      gmv2RenderBonusSplitKA();
       var ring2 = $("cr-ring-fill"); if(ring2) ring2.style.strokeDashoffset = 527.8;
       var rw2 = $("cr-ring-wrap"); if(rw2) rw2.setAttribute("aria-label", "Lượt luyện tập — không tính điểm");
       var stars = $("stars").children;
@@ -6734,6 +7182,7 @@
       var bb = $("btn-board"); if(bb) bb.classList.add("hidden");
       var eb = $("end-board"); if(eb){ eb.innerHTML = ""; eb.classList.add("hidden"); }
       var sn = $("save-note"); if(sn) sn.classList.add("hidden");
+      if(typeof gmv2ShopEndPractice === "function") gmv2ShopEndPractice();
       gmv2RenderReview();
       sndFanfare();
       confettiBurst(120);
@@ -6920,6 +7369,892 @@
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ gmv2CopyFallback(txt); done(); }); }
       else { gmv2CopyFallback(txt); done(); }
     });
+    /* ================= ĐỢT GÓP Ý KHÁNH AN (15/12/2026) =================
+       Trang chủ gọn + thẻ Tiếp tục, xem trước xếp hạng lớp em, mặc định
+       xếp hạng đúng lớp/tuần hiện tại, bục huy chương + dòng ghim, tách
+       bonus tốc độ/chuỗi ở màn kết quả, nút Mời bạn chơi (Web Share API,
+       dự phòng sao chép link) kèm link thách đấu ?g=&w=&target=.
+       Không backend, không đổi luật điểm/thời gian/dữ liệu câu hỏi;
+       bảng xếp hạng vẫn chỉ tính kết quả trên máy đang xem. */
+    var GMV2_GAME_URL = "https://hieuthienvl.github.io/game-math-v2/";
+    var gmv2ChallengeKA = null;
+
+    /* Tuần "hiện tại" cho một khối: tuần có khoảng ngày chứa hôm nay và đã
+       có bài; không có thì tuần mới nhất đã có bài của khối đó. */
+    function gmv2CurrentWeekKA(grade){
+      var today = new Date(); today.setHours(12, 0, 0, 0);
+      var playable = WEEKS.filter(function(w){ return WEEK_BANKS[w.n] && WEEK_BANKS[w.n][grade]; })
+                          .sort(function(a, b){ return b.n - a.n; });
+      for(var i = 0; i < playable.length; i++){
+        var m = String(playable[i].dates).match(/(\d{1,2})\/(\d{1,2})\s*[–-]\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if(!m) continue;
+        var from = new Date(+m[5], +m[2] - 1, +m[1], 0, 0, 0);
+        var to = new Date(+m[5], +m[4] - 1, +m[3], 23, 59, 59);
+        if(today >= from && today <= to) return playable[i].n;
+      }
+      return playable.length ? playable[0].n : null;
+    }
+    function gmv2KnownGradeKA(){
+      var sum = gmv2PlayerSummary();
+      var g = gmv2GradeOfCls(sum.cls);
+      if(g && GRADE_META[g]) return g;
+      if(selectedGrade && GRADE_META[selectedGrade]) return selectedGrade;
+      return "";
+    }
+    function gmv2IsMeKA(r, me){
+      return !!(me && me.name && r.name === me.name && r.cls === me.cls &&
+                (r.school || GMV2_SCHOOL_DEFAULT) === me.school);
+    }
+    /* Bục huy chương top 3 (thứ tự nhìn: 2 - 1 - 3) */
+    function gmv2RankPodiumHTMLKA(arr, me){
+      if(!arr.length) return "";
+      var medals = ["🥇", "🥈", "🥉"];
+      var orderIdx = [1, 0, 2].filter(function(i){ return arr[i]; });
+      var h = '<div class="rank-podium" aria-label="Ba bạn dẫn đầu">';
+      orderIdx.forEach(function(i){
+        var r = arr[i];
+        h += '<div class="podium-step p' + (i + 1) + (gmv2IsMeKA(r, me) ? " pod-me" : "") + gmv2ShopRowClass(r.name, r.cls) + '">' +
+          '<div class="pd-medal">' + medals[i] + '</div>' +
+          '<div class="pd-name">' + gmv2ShopNameHTML(r.name, r.cls) + (gmv2IsMeKA(r, me) ? " (em nè!)" : "") + '</div>' +
+          '<div class="pd-score">' + escHtml(fmtPts(gmv2ScoreNum(r))) + '/10</div>' +
+          '<div style="font-size:12px;font-weight:700;color:var(--ink-soft)">' + escHtml(r.cls || "") + ' · ' + r.correct + '/' + r.total + '</div></div>';
+      });
+      return h + '</div>';
+    }
+    /* Dòng của em ghim rõ trên đầu danh sách (kể cả khi ngoài top hiển thị) */
+    function gmv2RankPinnedHTMLKA(arr, me){
+      if(!me || !me.name){
+        return '<div class="rank-pinned">📌 Ghi tên + lớp ở đầu trang chủ là dòng của em sẽ được ghim ở đây nè!</div>';
+      }
+      for(var i = 0; i < arr.length; i++){
+        if(gmv2IsMeKA(arr[i], me)){
+          return '<div class="rank-pinned' + gmv2ShopRowClass(arr[i].name, arr[i].cls) + '">' +
+            '<span class="rp-name">📌 Hạng ' + (i + 1) + ' · ' + gmv2ShopNameHTML(arr[i].name, arr[i].cls) + ' (em nè!)</span>' +
+            '<span>' + escHtml(fmtPts(gmv2ScoreNum(arr[i]))) + '/10 · ' + arr[i].correct + '/' + arr[i].total + '</span></div>';
+        }
+      }
+      return '<div class="rank-pinned">📌 ' + escHtml(me.name) + ' chưa có lượt nào trong phạm vi này trên máy này — chơi một lượt là có hạng ngay nè! 🎮</div>';
+    }
+    /* Mặc định xếp hạng: đúng lớp của em + tuần hiện tại (chỉ khi em chưa
+       tự đổi tab/chip/bộ lọc — đã tự đổi thì giữ nguyên lựa chọn của em). */
+    function gmv2ApplyRankDefaultsKA(){
+      if(gmv2RankTouchedKA) return;
+      var sum = gmv2PlayerSummary();
+      var grade = gmv2KnownGradeKA();
+      if(sum.cls && grade){
+        gmv2RankStudent.tab = "class";
+        gmv2RankStudent.grade = grade;
+        gmv2RankStudent.cls = sum.cls;
+        var wk = gmv2CurrentWeekKA(grade);
+        gmv2RankStudent.kind = wk ? ("w" + wk) : "all";
+      } else if(grade){
+        gmv2RankStudent.tab = "grade";
+        gmv2RankStudent.grade = grade;
+        gmv2RankStudent.cls = "";
+        var wk2 = gmv2CurrentWeekKA(grade);
+        gmv2RankStudent.kind = wk2 ? ("w" + wk2) : "all";
+      } else {
+        gmv2RankStudent.tab = "school";
+        gmv2RankStudent.grade = ""; gmv2RankStudent.cls = ""; gmv2RankStudent.kind = "all";
+      }
+    }
+    /* Thẻ xem trước Top 3 lớp em + hạng của em ở gần đầu trang chủ */
+    function gmv2RenderRankPreviewKA(){
+      var box = $("rank-preview"); if(!box) return;
+      var sum = gmv2PlayerSummary();
+      var grade = gmv2KnownGradeKA();
+      var f, scopeLabel;
+      if(sum.cls && grade){
+        var wk = gmv2CurrentWeekKA(grade);
+        f = { grade: grade, cls: sum.cls, kind: wk ? "week" : "all", week: wk };
+        scopeLabel = "Lớp " + sum.cls + (wk ? " · Tuần " + wk : "");
+      } else if(grade){
+        var wk2 = gmv2CurrentWeekKA(grade);
+        f = { grade: grade, cls: "", kind: wk2 ? "week" : "all", week: wk2 };
+        scopeLabel = "Khối " + grade + (wk2 ? " · Tuần " + wk2 : "");
+      } else {
+        f = { grade: "", cls: "", kind: "all" };
+        scopeLabel = "Toàn trường · tất cả các bài";
+      }
+      var arr = gmv2RankList(f);
+      var me = gmv2Player();
+      var myRank = -1;
+      arr.forEach(function(r, i){ if(gmv2IsMeKA(r, me)) myRank = i; });
+      var h = '<span class="rp-head"><span>🏆 Xếp hạng lớp em</span><span class="rp-more">Xem bảng đầy đủ ›</span></span>' +
+              '<span class="rp-scope">' + escHtml(scopeLabel) + ' · trên máy đang xem</span>';
+      if(!arr.length){
+        h += '<span class="rp-empty" style="display:block">Chưa có bạn nào lên bảng trên máy này — chơi lượt đầu tiên để giành hạng 1 nè em! 🥇</span>';
+      } else {
+        var medals = ["🥇", "🥈", "🥉"];
+        arr.slice(0, 3).forEach(function(r, i){
+          h += '<span class="rp-row' + (gmv2IsMeKA(r, me) ? " rp-me" : "") + gmv2ShopRowClass(r.name, r.cls) + '" style="display:flex">' +
+            '<span class="rp-medal">' + medals[i] + '</span>' +
+            '<span class="rp-name">' + gmv2ShopNameHTML(r.name, r.cls) + (r.cls ? " · " + escHtml(r.cls) : "") + (gmv2IsMeKA(r, me) ? " (em nè!)" : "") + '</span>' +
+            '<span class="rp-score">' + escHtml(fmtPts(gmv2ScoreNum(r))) + '/10</span></span>';
+        });
+        if(me.name && myRank >= 3){
+          h += '<span class="rp-row rp-me' + gmv2ShopRowClass(me.name, me.cls) + '" style="display:flex"><span class="rp-medal">📌</span>' +
+            '<span class="rp-name">Hạng ' + (myRank + 1) + ' · ' + gmv2ShopNameHTML(me.name, me.cls) + ' (em nè!)</span>' +
+            '<span class="rp-score">' + escHtml(fmtPts(gmv2ScoreNum(arr[myRank]))) + '/10</span></span>';
+        } else if(me.name && myRank < 0){
+          h += '<span class="rp-row rp-me" style="display:flex"><span class="rp-medal">📌</span>' +
+            '<span class="rp-name">Em chưa có lượt trong bảng này — chơi một lượt là có hạng nè!</span></span>';
+        }
+      }
+      box.innerHTML = h;
+    }
+    /* Thẻ lớn Tiếp tục: Toán X · Tuần Y khi đã biết khối/lớp của em */
+    function gmv2RenderContinueKA(){
+      var btn = $("btn-continue"); if(!btn) return;
+      var grade = gmv2KnownGradeKA();
+      var wk = grade ? gmv2CurrentWeekKA(grade) : null;
+      if(!grade || !wk){ btn.classList.add("hidden"); btn.removeAttribute("data-grade"); btn.removeAttribute("data-week"); return; }
+      btn.classList.remove("hidden");
+      btn.setAttribute("data-grade", grade);
+      btn.setAttribute("data-week", wk);
+      $("continue-title").textContent = "Tiếp tục: Toán " + grade + " · Tuần " + wk;
+      var dates = "";
+      WEEKS.forEach(function(w){ if(w.n === wk) dates = w.dates; });
+      $("continue-sub").textContent = "16 câu · khoảng 15 phút" + (dates ? " · " + dates : "") + " — bấm là chơi ngay!";
+    }
+    function gmv2RefreshHomeKA(){
+      try{
+        if(typeof gmv2ShopRefreshHome === "function") gmv2ShopRefreshHome();
+        gmv2RenderContinueKA();
+        gmv2RenderRankPreviewKA();
+        gmv2ApplyRankDefaultsKA();
+        var panel = $("rank-panel");
+        if(panel && !panel.classList.contains("hidden")) gmv2RenderRankStudent();
+      }catch(e){}
+    }
+    /* Màn kết quả: tách rõ bonus tốc độ và bonus chuỗi (tổng vẫn ở ô Điểm thưởng) */
+    function gmv2RenderBonusSplitKA(){
+      var s = $("bonus-speed"), c = $("bonus-streak");
+      if(s) s.textContent = "+" + bonusSpeedTotal;
+      if(c) c.textContent = "+" + bonusStreakTotal;
+    }
+    /* ----- Mời bạn chơi + thách đấu ----- */
+    function gmv2ShareToastKA(msg){
+      var t = $("share-toast"); if(!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(gmv2ShareToastKA._timer);
+      gmv2ShareToastKA._timer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+    }
+    function gmv2InvitePayloadKA(fromEnd){
+      var grade = "", week = null, target = null;
+      if(fromEnd && curCls){
+        grade = curCls;
+        if(gameMode === "week") week = curWeek;
+        if(!practiceMode && grade) target = Math.round(gradeScoreKA() * 100) / 100;
+      } else {
+        grade = gmv2KnownGradeKA();
+        week = grade ? gmv2CurrentWeekKA(grade) : null;
+      }
+      var url = GMV2_GAME_URL;
+      var params = [];
+      if(grade && week){ params.push("g=" + encodeURIComponent(grade)); params.push("w=" + encodeURIComponent(week)); }
+      if(target != null && target > 0) params.push("target=" + encodeURIComponent(target));
+      if(params.length) url += "?" + params.join("&");
+      var text;
+      if(grade && week && target != null && target > 0){
+        text = "💌 Tớ thách cậu chơi Game Math — Toán " + grade + " · Tuần " + week + " nè! Tớ vừa được " +
+               fmtPts(target) + "/10, cậu vượt được không? Vào chơi ở đây nghen:";
+      } else if(grade && week){
+        text = "💌 Chơi Game Math với tớ nè — ôn Toán " + grade + " · Tuần " + week +
+               ", 16 câu vui lắm, còn có bảng xếp hạng lớp nữa! Vào chơi ở đây nghen:";
+      } else {
+        text = "💌 Chơi Game Math với tớ nè — ôn Toán 6–9 theo tuần, có bảng xếp hạng thi đua lớp luôn! Vào chơi ở đây nghen:";
+      }
+      return { title: "Game Math — Mời bạn chơi", text: text, url: url };
+    }
+    function gradeScoreKA(){ return (typeof grade === "number") ? grade : 0; }
+    function gmv2InviteFriendKA(fromEnd){
+      var payload = gmv2InvitePayloadKA(fromEnd);
+      function copied(){
+        gmv2ShareToastKA("✅ Đã sao chép lời mời + link game — dán vào Zalo/Messenger gửi bạn nghen!");
+      }
+      function copyFallback(){
+        var full = payload.text + " " + payload.url;
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(full).then(copied, function(){ gmv2CopyFallback(full); copied(); });
+        } else { gmv2CopyFallback(full); copied(); }
+      }
+      if(navigator.share){
+        navigator.share(payload).then(function(){}, function(err){
+          if(err && err.name === "AbortError") return; /* em tự hủy chia sẻ */
+          copyFallback();
+        });
+      } else {
+        copyFallback();
+      }
+    }
+    /* Link thách đấu mở ra: banner + nút dẫn thẳng vào đúng bài tuần đó */
+    function gmv2InitChallengeKA(){
+      try{
+        var q = new URLSearchParams(window.location.search);
+        var g = q.get("g"), w = parseInt(q.get("w"), 10);
+        var target = parseFloat(String(q.get("target") || "").replace(",", "."));
+        if(!g || !GRADE_META[g] || !w || !(WEEK_BANKS[w] && WEEK_BANKS[w][g])) return;
+        gmv2ChallengeKA = { grade: g, week: w, target: (target > 0 && target <= 10) ? target : null };
+        selectedGrade = g; curCls = g;
+        document.querySelectorAll("#gradeChips .chip").forEach(function(c){
+          c.classList.toggle("active", c.getAttribute("data-grade") === g);
+        });
+        var banner = $("challenge-banner");
+        if(banner){
+          banner.innerHTML =
+            '<div class="cb-title">💌 Bạn thách em chơi Toán ' + g + ' · Tuần ' + w + '!</div>' +
+            '<div class="cb-sub">' + (gmv2ChallengeKA.target != null
+              ? "Bạn ấy được <b>" + escHtml(fmtPts(gmv2ChallengeKA.target)) + "/10</b> — em chơi thử xem có vượt được không nè! 💪"
+              : "Cùng chơi bài này rồi so điểm với bạn nghen! 💪") + '</div>' +
+            '<button class="cb-btn" id="btn-challenge-play" type="button">▶️ Chơi bài thách đấu ngay</button>';
+          banner.classList.remove("hidden");
+          var play = $("btn-challenge-play");
+          if(play) play.addEventListener("click", function(){
+            ac(); sndClick();
+            selectedGrade = g; curCls = g; gameMode = "week"; curWeek = w;
+            startGame();
+          });
+        }
+        show("start"); /* mở link thách đấu là thấy banner ngay, khỏi qua màn chào */
+      }catch(e){}
+    }
+    /* ----- Gắn nút mới ----- */
+    (function gmv2BindKhanhAn(){
+      var bc = $("btn-continue");
+      if(bc) bc.addEventListener("click", function(){
+        var g = bc.getAttribute("data-grade"), w = parseInt(bc.getAttribute("data-week"), 10);
+        if(!g || !w || !(WEEK_BANKS[w] && WEEK_BANKS[w][g])) return;
+        ac(); sndClick();
+        selectedGrade = g; curCls = g; gameMode = "week"; curWeek = w;
+        startGame();
+      });
+      var rp = $("rank-preview");
+      if(rp) rp.addEventListener("click", function(){
+        ac(); sndClick();
+        var panel = $("rank-panel");
+        if(panel && panel.classList.contains("hidden")) gmv2ToggleRankPanel();
+        else if(panel) panel.scrollIntoView({ behavior:"smooth", block:"nearest" });
+      });
+      var ih = $("btn-invite-home");
+      if(ih) ih.addEventListener("click", function(){ ac(); sndClick(); gmv2InviteFriendKA(false); });
+      var ie = $("btn-invite-end");
+      if(ie) ie.addEventListener("click", function(){ ac(); sndClick(); gmv2InviteFriendKA(true); });
+      var qg = $("btn-quick-guide");
+      if(qg) qg.addEventListener("click", function(){ ac(); sndClick(); gmv2OpenGuide(); });
+      var tabs = $("rank-tabs");
+      if(tabs) tabs.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-rank-tab]") : null;
+        if(!b) return;
+        ac(); sndClick();
+        gmv2RankTouchedKA = true;
+        var tab = b.getAttribute("data-rank-tab");
+        gmv2RankStudent.tab = tab;
+        var sum = gmv2PlayerSummary();
+        var grade = gmv2KnownGradeKA();
+        if(tab === "class"){
+          if(grade) gmv2RankStudent.grade = grade;
+          gmv2RankStudent.cls = sum.cls || "";
+          if(!sum.cls) gmv2ShareToastKA("📌 Ghi lớp của em ở đầu trang chủ để xem đúng bảng lớp em nghen!");
+        } else if(tab === "grade"){
+          if(grade) gmv2RankStudent.grade = grade;
+          gmv2RankStudent.cls = "";
+        } else if(tab === "school"){
+          gmv2RankStudent.grade = ""; gmv2RankStudent.cls = "";
+        }
+        gmv2RenderRankStudent();
+      });
+      var chips = $("rank-kind-chips");
+      if(chips) chips.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-rank-kind]") : null;
+        if(!b) return;
+        ac(); sndClick();
+        gmv2RankTouchedKA = true;
+        gmv2RankStudent.kind = b.getAttribute("data-rank-kind");
+        gmv2RenderRankStudent();
+      });
+      ["rank-grade", "rank-cls", "rank-kind", "rank-top"].forEach(function(id){
+        var el = $(id);
+        if(el) el.addEventListener("change", function(){ gmv2RankTouchedKA = true; });
+      });
+      gmv2RefreshHomeKA();
+      gmv2InitChallengeKA();
+    })();
+    /* ================= CỬA HÀNG VẬT PHẨM BẰNG ĐIỂM BONUS (15/12/2026) =================
+       Ví bonus tích lũy theo học sinh, khóa theo HỌ TÊN + LỚP, lưu localStorage
+       trên máy đang chơi (cùng giới hạn với kết quả/xếp hạng: đổi máy hoặc xóa
+       dữ liệu trình duyệt là mất, bạn ở máy khác chưa thấy).
+       LUẬT CHỐNG CÀY: mỗi bài mỗi ngày chỉ tính bonus của lượt tốt nhất trong
+       ngày — chơi lại cùng bài, ví chỉ cộng phần vượt qua lượt tốt nhất hôm nay
+       của bài đó. Lượt luyện lại câu sai không cộng ví.
+       Sổ giao dịch: mỗi lần cộng/trừ ghi một dòng (thời gian, lý do, số điểm,
+       số dư sau); số dư luôn bằng tổng các dòng trong sổ. */
+    var GMV2_SHOP_KEY = "gameMathV2Shop";
+    var GMV2_SHOP_GROUPS = [
+      { id: "frame",     title: "🖼️ Khung avatar",        desc: "Khung viền quanh chữ cái đầu tên của em." },
+      { id: "nameColor", title: "🎨 Màu tên",             desc: "Tên của em đổi màu ở trang chủ, kết quả và xếp hạng." },
+      { id: "badge",     title: "🏅 Huy hiệu",            desc: "Huy hiệu nhỏ đứng cạnh tên của em." },
+      { id: "cardBg",    title: "🌈 Nền thẻ",             desc: "Nền cho thẻ hồ sơ, thẻ kết quả và dòng xếp hạng của em." },
+      { id: "owl",       title: "🦉 Phụ kiện cho cú",      desc: "Đồ xinh đeo cho cú mascot và avatar của em." },
+      { id: "streakFx",  title: "🔥 Hiệu ứng chuỗi",      desc: "Pop-up chuỗi đúng liên tiếp đổi màu theo phong cách của em." }
+    ];
+    var GMV2_SHOP_ITEMS = [
+      { id: "frame-leaf",    group: "frame",     icon: "🌿", name: "Khung Lá Xanh",    price: 60,  desc: "Viền xanh lá tươi mát" },
+      { id: "frame-star",    group: "frame",     icon: "⭐", name: "Khung Ngôi Sao",   price: 180, desc: "Viền vàng lấp lánh" },
+      { id: "frame-rainbow", group: "frame",     icon: "🌈", name: "Khung Cầu Vồng",   price: 350, desc: "Viền nhiều màu rực rỡ" },
+      { id: "name-coral",    group: "nameColor", icon: "🪸", name: "Tên San Hô",       price: 40,  desc: "Chữ đỏ san hô nổi bật" },
+      { id: "name-violet",   group: "nameColor", icon: "🔮", name: "Tên Tím Mộng",     price: 120, desc: "Chữ tím huyền ảo" },
+      { id: "name-gold",     group: "nameColor", icon: "👑", name: "Tên Vàng Kim",     price: 300, desc: "Chữ vàng sang chảnh" },
+      { id: "badge-sprout",  group: "badge",     icon: "🌱", name: "Huy hiệu Mầm Non", price: 50,  desc: "Mầm nhỏ chăm học" },
+      { id: "badge-rocket",  group: "badge",     icon: "🚀", name: "Huy hiệu Tên Lửa", price: 200, desc: "Bay nhanh như tên lửa" },
+      { id: "badge-trophy",  group: "badge",     icon: "🏆", name: "Huy hiệu Cúp Vàng", price: 400, desc: "Cúp của nhà vô địch" },
+      { id: "bg-mint",       group: "cardBg",    icon: "🍃", name: "Nền Bạc Hà",       price: 70,  desc: "Nền xanh bạc hà dịu mát" },
+      { id: "bg-sunset",     group: "cardBg",    icon: "🌅", name: "Nền Hoàng Hôn",    price: 220, desc: "Nền cam hồng ấm áp" },
+      { id: "bg-galaxy",     group: "cardBg",    icon: "🌌", name: "Nền Ngân Hà",      price: 380, desc: "Nền vũ trụ tím sâu" },
+      { id: "owl-bow",       group: "owl",       icon: "🎀", name: "Nơ Xinh Cho Cú",   price: 80,  desc: "Nơ hồng điệu đà" },
+      { id: "owl-glasses",   group: "owl",       icon: "🕶️", name: "Kính Ngầu Cho Cú",  price: 240, desc: "Kính đen siêu ngầu" },
+      { id: "owl-grad",      group: "owl",       icon: "🎓", name: "Mũ Cử Nhân Cho Cú", price: 360, desc: "Mũ tốt nghiệp danh giá" },
+      { id: "fx-spark",      group: "streakFx",  icon: "✨", name: "Chuỗi Lấp Lánh",   price: 90,  desc: "Pop-up chuỗi vàng sáng" },
+      { id: "fx-fire",       group: "streakFx",  icon: "🔥", name: "Chuỗi Lửa Bùng",   price: 260, desc: "Pop-up chuỗi đỏ lửa" },
+      { id: "fx-comet",      group: "streakFx",  icon: "☄️", name: "Chuỗi Sao Băng",   price: 420, desc: "Pop-up chuỗi tím xanh" }
+    ];
+    function gmv2ShopItemById(id){
+      if(!GMV2_SHOP_ITEMS) return null;
+      for(var i = 0; i < GMV2_SHOP_ITEMS.length; i++)
+        if(GMV2_SHOP_ITEMS[i].id === id) return GMV2_SHOP_ITEMS[i];
+      return null;
+    }
+    function gmv2ShopKeyOf(name, cls){
+      return gmv2NormName(name) + "|" + gmv2NormCls(cls);
+    }
+    function gmv2ShopLoad(){
+      var data = { version: 1, students: {} };
+      try{
+        var raw = localStorage.getItem(GMV2_SHOP_KEY);
+        if(raw){
+          var parsed = JSON.parse(raw);
+          if(parsed && typeof parsed === "object" && parsed.students &&
+             typeof parsed.students === "object") data = parsed;
+        }
+      }catch(e){}
+      /* Chuẩn hóa từng ví: chỉ giữ vật phẩm có thật, trang bị phải thuộc món
+         đã sở hữu, số dư khớp tổng sổ giao dịch. */
+      Object.keys(data.students).forEach(function(k){
+        var s = data.students[k] || {};
+        s.name = String(s.name || ""); s.cls = String(s.cls || "");
+        s.owned = (Array.isArray(s.owned) ? s.owned : []).filter(function(id){
+          return !!gmv2ShopItemById(id);
+        });
+        var eq = (s.equipped && typeof s.equipped === "object") ? s.equipped : {};
+        s.equipped = {};
+        GMV2_SHOP_GROUPS.forEach(function(g){
+          var it = gmv2ShopItemById(eq[g.id]);
+          s.equipped[g.id] = (it && it.group === g.id && s.owned.indexOf(it.id) >= 0) ? it.id : null;
+        });
+        s.ledger = (Array.isArray(s.ledger) ? s.ledger : []).filter(function(e){
+          return e && typeof e.delta === "number" && isFinite(e.delta);
+        }).map(function(e){
+          return { ts: (typeof e.ts === "number" ? e.ts : 0),
+                   reason: String(e.reason || ""), delta: Math.round(e.delta),
+                   balanceAfter: Math.round(e.balanceAfter || 0) };
+        });
+        var sum = 0;
+        s.ledger.forEach(function(e){ sum += e.delta; });
+        /* Khớp số dư với tổng sổ trong mọi trường hợp (kể cả dữ liệu sửa tay):
+           - Sổ rỗng mà còn số dư: ghi dòng mở sổ bằng đúng số dư đó, để sau
+             này mua/trừ gì số dư vẫn bằng tổng sổ (không mất tiền của em).
+           - Sổ có dòng: số dư lấy theo tổng sổ (số dư sửa tay lệch sổ bị bỏ).
+           - Tổng sổ âm: ghi dòng điều chỉnh đưa tổng về 0, số dư không âm.
+           Dòng điều chỉnh chỉ ghi vào bộ nhớ lúc nạp; lần lưu ví kế tiếp sẽ
+           lưu kèm vào localStorage, nạp lại không nhân đôi. */
+        var rawBalance = isFinite(Number(s.balance)) ? Math.round(Number(s.balance)) : 0;
+        if(!s.ledger.length && rawBalance > 0){
+          s.ledger.push({ ts: 0, reason: "Số dư mở sổ (điều chỉnh khớp sổ giao dịch)",
+                          delta: rawBalance, balanceAfter: rawBalance });
+          sum = rawBalance;
+        } else if(sum < 0){
+          s.ledger.push({ ts: 0, reason: "Điều chỉnh khớp sổ giao dịch",
+                          delta: -sum, balanceAfter: 0 });
+          sum = 0;
+        }
+        s.balance = Math.max(0, sum);
+        var running = 0;
+        s.ledger.forEach(function(e){ running += e.delta; e.balanceAfter = running; });
+        s.dailyBest = (s.dailyBest && typeof s.dailyBest === "object") ? s.dailyBest : {};
+        data.students[k] = s;
+      });
+      return data;
+    }
+    function gmv2ShopSave(data){
+      try{ localStorage.setItem(GMV2_SHOP_KEY, JSON.stringify(data)); }catch(e){}
+    }
+    function gmv2ShopBlankStudent(name, cls){
+      var eq = {};
+      GMV2_SHOP_GROUPS.forEach(function(g){ eq[g.id] = null; });
+      return { name: name, cls: cls, balance: 0, owned: [], equipped: eq,
+               ledger: [], dailyBest: {} };
+    }
+    /* Hồ sơ hiện tại đủ tên + lớp mới có ví; chưa đủ thì trả null (không ví vô danh). */
+    function gmv2ShopProfile(){
+      var sum = gmv2PlayerSummary();
+      var name = String(sum.name || "").trim(), cls = String(sum.cls || "").trim();
+      if(!name || !cls) return null;
+      return { name: name, cls: cls, key: gmv2ShopKeyOf(name, cls) };
+    }
+    function gmv2ShopStudentOf(name, cls, create){
+      if(!name || !cls || !GMV2_SHOP_ITEMS) return null;
+      var data = gmv2ShopLoad();
+      var k = gmv2ShopKeyOf(name, cls);
+      if(!data.students[k]){
+        if(!create) return null;
+        data.students[k] = gmv2ShopBlankStudent(String(name).trim(), String(cls).trim());
+        gmv2ShopSave(data);
+      }
+      return data.students[k];
+    }
+    function gmv2ShopEquippedItem(student, groupId){
+      if(!student || !student.equipped) return null;
+      return gmv2ShopItemById(student.equipped[groupId]);
+    }
+    function gmv2ShopInitial(name){
+      var t = String(name || "").trim();
+      return t ? t.charAt(0).toUpperCase() : "?";
+    }
+    function gmv2ShopAvatarHTML(name, cls, big){
+      var st = gmv2ShopStudentOf(name, cls, false);
+      var frame = gmv2ShopEquippedItem(st, "frame");
+      var owl = gmv2ShopEquippedItem(st, "owl");
+      return '<span class="shop-avatar' + (big ? " big" : "") +
+        (frame ? " shop-frame-" + frame.id : "") + '" aria-hidden="true">' +
+        escHtml(gmv2ShopInitial(name)) +
+        (owl ? '<span class="shop-owl-acc">' + owl.icon + "</span>" : "") + "</span>";
+    }
+    /* Tên đã trang trí (avatar + huy hiệu + màu tên) cho xếp hạng/trang chủ/kết quả.
+       Chưa nạp xong danh mục (lượt vẽ đầu tiên) thì hiện tên thường. */
+    function gmv2ShopNameHTML(name, cls){
+      if(!GMV2_SHOP_ITEMS) return escHtml(name);
+      var st = gmv2ShopStudentOf(name, cls, false);
+      var badge = gmv2ShopEquippedItem(st, "badge");
+      var color = gmv2ShopEquippedItem(st, "nameColor");
+      return gmv2ShopAvatarHTML(name, cls, false) + " " +
+        (badge ? '<span class="shop-badge-ico" aria-hidden="true">' + badge.icon + "</span> " : "") +
+        '<span' + (color ? ' class="shop-namecolor-' + color.id + '"' : "") + ">" +
+        escHtml(name) + "</span>";
+    }
+    function gmv2ShopNameOnlyHTML(name, cls){
+      if(!GMV2_SHOP_ITEMS) return escHtml(name);
+      var st = gmv2ShopStudentOf(name, cls, false);
+      var badge = gmv2ShopEquippedItem(st, "badge");
+      var color = gmv2ShopEquippedItem(st, "nameColor");
+      return (badge ? '<span class="shop-badge-ico" aria-hidden="true">' + badge.icon + "</span> " : "") +
+        '<span' + (color ? ' class="shop-namecolor-' + color.id + '"' : "") + ">" +
+        escHtml(name) + "</span>";
+    }
+    function gmv2ShopRowClass(name, cls){
+      if(!GMV2_SHOP_ITEMS) return "";
+      var st = gmv2ShopStudentOf(name, cls, false);
+      var bg = gmv2ShopEquippedItem(st, "cardBg");
+      return bg ? " shop-cardbg-" + bg.id : "";
+    }
+    function gmv2ShopStreakFxClass(){
+      if(!GMV2_SHOP_ITEMS) return "";
+      var prof = gmv2ShopProfile();
+      if(!prof) return "";
+      var fx = gmv2ShopEquippedItem(gmv2ShopStudentOf(prof.name, prof.cls, false), "streakFx");
+      return fx ? " shop-fx-" + fx.id : "";
+    }
+    function gmv2ShopOwlHTML(name, cls){
+      var st = gmv2ShopStudentOf(name, cls, false);
+      var owl = gmv2ShopEquippedItem(st, "owl");
+      return '<span class="shop-owl-wrap" aria-hidden="true">' +
+        '<img src="assets/mascot.webp" alt="" />' +
+        (owl ? '<span class="shop-owl-acc">' + owl.icon + "</span>" : "") + "</span>";
+    }
+    function gmv2ShopEquippedSummary(student){
+      var names = [];
+      GMV2_SHOP_GROUPS.forEach(function(g){
+        var it = gmv2ShopEquippedItem(student, g.id);
+        if(it) names.push(it.icon + " " + it.name);
+      });
+      return names;
+    }
+    /* ----- Trang chủ: nút Cửa hàng kèm số dư + thẻ hồ sơ đã trang trí ----- */
+    function gmv2ShopRefreshHome(){
+      if(!GMV2_SHOP_ITEMS) return;
+      var btn = $("btn-shop-home"), strip = $("shop-profile-strip");
+      var prof = gmv2ShopProfile();
+      var st = prof ? gmv2ShopStudentOf(prof.name, prof.cls, false) : null;
+      var balance = st ? st.balance : 0;
+      if(btn){
+        btn.textContent = prof
+          ? "🛍️ Cửa hàng vật phẩm · Ví của em: " + balance + " bonus"
+          : "🛍️ Cửa hàng vật phẩm · ghi tên + lớp để mở ví bonus";
+      }
+      if(strip){
+        if(!prof){
+          strip.className = "shop-profile-strip";
+          strip.innerHTML = gmv2ShopOwlHTML("", "") +
+            '<span class="sps-txt"><span class="sps-name">🛍️ Ví bonus của em</span>' +
+            '<span class="sps-sub" style="display:block">Ghi họ tên + lớp ở khung Thông tin của em ' +
+            "để mở ví, kiếm bonus và mua vật phẩm trang trí nghen!</span></span>";
+        } else {
+          var eqNames = gmv2ShopEquippedSummary(st);
+          strip.className = "shop-profile-strip" + gmv2ShopRowClass(prof.name, prof.cls);
+          strip.innerHTML = gmv2ShopAvatarHTML(prof.name, prof.cls, true) +
+            '<span class="sps-txt"><span class="sps-name">' +
+            gmv2ShopNameOnlyHTML(prof.name, prof.cls) + " · " + escHtml(prof.cls) + "</span>" +
+            '<span class="sps-sub" style="display:block">' +
+            (eqNames.length ? "Đang trang bị: " + escHtml(eqNames.join(" · "))
+                            : "Chưa trang bị món nào — vào Cửa hàng sắm đồ cho cú nè!") +
+            '</span></span><span class="shop-balance-pill">👛 ' + balance + " bonus</span>";
+        }
+      }
+    }
+    /* ----- Cộng bonus sau một lượt chơi thật (gọi từ gmv2SaveResult) ----- */
+    function gmv2ShopDateKey(ts){
+      var d = new Date(ts);
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
+             ("0" + d.getDate()).slice(-2);
+    }
+    function gmv2ShopCreditRun(rec, player){
+      var box = $("shop-end-box");
+      var name = String((player && player.name) || "").trim();
+      var cls = String((player && player.cls) || "").trim();
+      var bonus = Math.max(0, Math.round(rec.bonus || 0));
+      if(!box) return;
+      box.classList.remove("hidden");
+      if(!name || !cls){
+        box.className = "shop-end-box";
+        box.innerHTML =
+          '<div class="seb-head">' + gmv2ShopOwlHTML("", "") +
+          '<span class="seb-name">👛 Ví bonus chưa mở</span></div>' +
+          '<p class="seb-msg">Lượt này em kiếm được <b>+' + bonus + " bonus</b>, nhưng em chưa ghi " +
+          "<b>họ tên + lớp</b> nên bonus chưa vào ví nào được (ví không nhận điểm vô danh). " +
+          "Về trang chủ ghi tên + lớp trước lượt chơi sau để bắt đầu tích bonus nghen!</p>" +
+          '<button class="seb-btn" id="btn-shop-end" type="button">🛍️ Xem Cửa hàng vật phẩm</button>';
+        gmv2ShopBindEndBtn();
+        return;
+      }
+      var data = gmv2ShopLoad();
+      var k = gmv2ShopKeyOf(name, cls);
+      if(!data.students[k]) data.students[k] = gmv2ShopBlankStudent(name, cls);
+      var st = data.students[k];
+      st.name = name; st.cls = cls;
+      var lessonKey = [rec.mode || "", rec.grade || "",
+                       rec.week != null ? "w" + rec.week : "",
+                       rec.period || "", rec.label || ""].join("|");
+      var dayKey = gmv2ShopDateKey(rec.ts || Date.now()) + "|" + lessonKey;
+      var bestToday = Math.max(0, Math.round(st.dailyBest[dayKey] || 0));
+      var credit = Math.max(0, bonus - bestToday);
+      var msg;
+      if(credit > 0){
+        st.balance += credit;
+        st.ledger.push({
+          ts: rec.ts || Date.now(),
+          reason: (bestToday > 0
+            ? "Bonus vượt lượt tốt nhất hôm nay · "
+            : "Bonus lượt tốt nhất hôm nay · ") + (rec.label || "Bài ôn"),
+          delta: credit, balanceAfter: st.balance
+        });
+        msg = bestToday > 0
+          ? "🔥 Lượt này tốt hơn lượt tốt nhất hôm nay của bài này nè! Ví được cộng thêm <b>+" +
+            credit + " bonus</b> (phần vượt qua mức +" + bestToday + " của lượt tốt nhất trước đó)."
+          : "🎉 Ví bonus của em được cộng <b>+" + credit + " bonus</b> của lượt này!";
+      } else if(bonus > 0){
+        msg = "📌 Bài này hôm nay em đã có lượt tốt nhất <b>+" + bestToday +
+          " bonus</b> rồi, lượt này được +" + bonus +
+          " bonus chưa vượt qua nên ví không cộng thêm — mỗi bài mỗi ngày chỉ tính bonus của lượt tốt nhất trong ngày. " +
+          "Muốn kiếm thêm, em thử bài khác hoặc chờ sang ngày mới nghen!";
+      } else {
+        msg = "🌱 Lượt này em chưa kiếm được bonus. Trả lời nhanh và đúng liên tiếp là có bonus tốc độ + bonus chuỗi nè!";
+      }
+      if(bonus > bestToday) st.dailyBest[dayKey] = bonus;
+      /* Dọn mốc lượt tốt nhất cũ hơn 60 ngày cho nhẹ máy. */
+      var cutoff = gmv2ShopDateKey(Date.now() - 60 * 86400000);
+      Object.keys(st.dailyBest).forEach(function(dk){
+        if(dk.slice(0, 10) < cutoff) delete st.dailyBest[dk];
+      });
+      gmv2ShopSave(data);
+      var eqNames = gmv2ShopEquippedSummary(st);
+      box.className = "shop-end-box" + gmv2ShopRowClass(name, cls);
+      box.innerHTML =
+        '<div class="seb-head">' + gmv2ShopAvatarHTML(name, cls, true) +
+        '<span class="seb-name">' + gmv2ShopNameOnlyHTML(name, cls) + " · " + escHtml(cls) +
+        (eqNames.length ? '<span style="display:block;font-size:12.5px;font-weight:700;opacity:.85">' +
+          escHtml(eqNames.join(" · ")) + "</span>" : "") + "</span>" +
+        '<span class="shop-balance-pill" style="margin-left:auto">👛 ' + st.balance + " bonus</span></div>" +
+        '<p class="seb-msg">' + msg + "<br>Số dư ví của em: <b>" + st.balance + " bonus</b>.</p>" +
+        '<button class="seb-btn" id="btn-shop-end" type="button">🛍️ Vào Cửa hàng sắm vật phẩm</button>';
+      gmv2ShopBindEndBtn();
+      gmv2ShopRefreshHome();
+    }
+    function gmv2ShopBindEndBtn(){
+      var b = $("btn-shop-end");
+      if(b) b.addEventListener("click", function(){
+        ac(); sndClick(); gmv2ShopRender(); show("shop");
+      });
+    }
+    /* Lượt luyện lại câu sai: hiện đồ đang trang bị, không cộng ví. */
+    function gmv2ShopEndPractice(){
+      var box = $("shop-end-box");
+      if(!box) return;
+      var prof = gmv2ShopProfile();
+      if(!prof){ box.classList.add("hidden"); box.innerHTML = ""; return; }
+      var st = gmv2ShopStudentOf(prof.name, prof.cls, false);
+      box.classList.remove("hidden");
+      box.className = "shop-end-box" + gmv2ShopRowClass(prof.name, prof.cls);
+      box.innerHTML =
+        '<div class="seb-head">' + gmv2ShopAvatarHTML(prof.name, prof.cls, true) +
+        '<span class="seb-name">' + gmv2ShopNameOnlyHTML(prof.name, prof.cls) + " · " +
+        escHtml(prof.cls) + "</span>" +
+        '<span class="shop-balance-pill" style="margin-left:auto">👛 ' +
+        (st ? st.balance : 0) + " bonus</span></div>" +
+        '<p class="seb-msg">🔁 Lượt luyện lại câu sai chỉ để học, không cộng bonus vào ví nghen.</p>' +
+        '<button class="seb-btn" id="btn-shop-end" type="button">🛍️ Vào Cửa hàng sắm vật phẩm</button>';
+      gmv2ShopBindEndBtn();
+    }
+    /* ----- Màn cửa hàng ----- */
+    var gmv2ShopMsg = "";
+    var gmv2ShopMsgWarn = false;
+    function gmv2ShopItemPreview(item, prof){
+      var name = prof ? prof.name : "Em";
+      if(item.group === "frame"){
+        return '<span class="shop-avatar big shop-frame-' + item.id + '" aria-hidden="true">' +
+          escHtml(gmv2ShopInitial(name)) + "</span>";
+      }
+      if(item.group === "nameColor"){
+        return '<span class="shop-namecolor-' + item.id + '" style="font-size:16px;font-weight:900">' +
+          escHtml(name) + "</span>";
+      }
+      if(item.group === "badge"){
+        return '<span style="font-size:40px;line-height:1" aria-hidden="true">' + item.icon + "</span>";
+      }
+      if(item.group === "cardBg"){
+        return '<span class="shop-mini-card shop-cardbg-' + item.id + '">' + item.icon +
+          " Thẻ của em</span>";
+      }
+      if(item.group === "owl"){
+        return '<span class="shop-owl-wrap" aria-hidden="true"><img src="assets/mascot.webp" alt="" />' +
+          '<span class="shop-owl-acc">' + item.icon + "</span></span>";
+      }
+      return '<span class="shop-fx-pill shop-fx-' + item.id + '">🔥 Chuỗi 5 · +40 bonus</span>';
+    }
+    function gmv2ShopRender(){
+      if(!GMV2_SHOP_ITEMS) return;
+      var prof = gmv2ShopProfile();
+      var st = prof ? gmv2ShopStudentOf(prof.name, prof.cls, true) : null;
+      var wallet = $("shop-wallet");
+      if(wallet){
+        if(!prof){
+          wallet.className = "shop-wallet";
+          wallet.innerHTML = gmv2ShopOwlHTML("", "") +
+            '<span class="sw-txt"><span class="sw-name">👛 Ví bonus chưa mở</span>' +
+            '<span class="sw-sub" style="display:block">Em ghi <b>họ tên + lớp</b> ở trang chủ ' +
+            "trước nghen — ví và đồ trang trí gắn theo tên + lớp của em, không mua vô danh được.</span></span>" +
+            '<span class="sw-balance"><b>—</b><span>bonus</span></span>';
+        } else {
+          var eqNames = gmv2ShopEquippedSummary(st);
+          wallet.className = "shop-wallet" + gmv2ShopRowClass(prof.name, prof.cls);
+          wallet.innerHTML = gmv2ShopOwlHTML(prof.name, prof.cls) +
+            '<span class="sw-txt"><span class="sw-name">' +
+            gmv2ShopNameOnlyHTML(prof.name, prof.cls) + " · " + escHtml(prof.cls) + "</span>" +
+            '<span class="sw-sub" style="display:block">' +
+            (eqNames.length ? "Đang trang bị: " + escHtml(eqNames.join(" · "))
+                            : "Chưa trang bị món nào — sắm món đầu tiên cho cú nè!") +
+            '</span></span><span class="sw-balance"><b>' + st.balance +
+            "</b><span>bonus trong ví</span></span>";
+        }
+      }
+      var msgBox = $("shop-msg");
+      if(msgBox){
+        if(gmv2ShopMsg){
+          msgBox.className = "shop-msg" + (gmv2ShopMsgWarn ? " warn" : "");
+          msgBox.textContent = gmv2ShopMsg;
+          msgBox.classList.remove("hidden");
+        } else {
+          msgBox.classList.add("hidden");
+          msgBox.textContent = "";
+        }
+      }
+      var groupsBox = $("shop-groups");
+      if(groupsBox){
+        var h = "";
+        GMV2_SHOP_GROUPS.forEach(function(g){
+          h += '<section class="shop-group" aria-label="' + escHtml(g.title) + '"><h3>' +
+            escHtml(g.title) + '</h3><p class="sg-desc">' + escHtml(g.desc) +
+            " Mỗi lúc trang bị một món trong nhóm, đổi qua lại hoặc gỡ ra về mặc định đều miễn phí.</p>" +
+            '<div class="shop-items">';
+          GMV2_SHOP_ITEMS.filter(function(it){ return it.group === g.id; }).forEach(function(it){
+            var owned = !!(st && st.owned.indexOf(it.id) >= 0);
+            var equipped = !!(st && st.equipped[g.id] === it.id);
+            var afford = !!(st && st.balance >= it.price);
+            var short = st ? Math.max(0, it.price - st.balance) : it.price;
+            var state, btn;
+            if(equipped){
+              state = '<span class="si-state owned">✅ Đang trang bị</span>';
+              btn = '<button class="si-btn unequip" type="button" data-shop-act="unequip" data-shop-id="' +
+                it.id + '">Gỡ ra về mặc định</button>';
+            } else if(owned){
+              state = '<span class="si-state owned">✅ Đã sở hữu</span>';
+              btn = '<button class="si-btn equip" type="button" data-shop-act="equip" data-shop-id="' +
+                it.id + '">Trang bị ngay</button>';
+            } else if(!prof){
+              state = '<span class="si-state short">Ghi tên + lớp để mua</span>';
+              btn = '<button class="si-btn" type="button" disabled data-shop-act="buy" data-shop-id="' +
+                it.id + '">Mua · ' + it.price + " bonus</button>";
+            } else if(!afford){
+              state = '<span class="si-state short">Còn thiếu ' + short + " bonus nữa</span>";
+              btn = '<button class="si-btn" type="button" disabled data-shop-act="buy" data-shop-id="' +
+                it.id + '">Thiếu ' + short + " bonus</button>";
+            } else {
+              state = '<span class="si-state">Chưa sở hữu</span>';
+              btn = '<button class="si-btn" type="button" data-shop-act="buy" data-shop-id="' +
+                it.id + '">Mua · ' + it.price + " bonus</button>";
+            }
+            h += '<article class="shop-item' + (equipped ? " equipped" : "") + '">' +
+              '<span class="si-preview">' + gmv2ShopItemPreview(it, prof) + "</span>" +
+              '<span class="si-name">' + it.icon + " " + escHtml(it.name) + "</span>" +
+              '<span class="si-desc">' + escHtml(it.desc) + "</span>" +
+              '<span class="si-price">👛 ' + it.price + " bonus</span>" + state + btn + "</article>";
+          });
+          h += "</div></section>";
+        });
+        groupsBox.innerHTML = h;
+      }
+      var ledgerBox = $("shop-ledger");
+      if(ledgerBox){
+        var lh = "<h3>🧾 Sổ giao dịch của ví</h3>";
+        if(!prof){
+          lh += '<p style="margin:0;font-weight:700;line-height:1.6">Ghi họ tên + lớp ở trang chủ là sổ của em hiện ở đây nè.</p>';
+        } else if(!st.ledger.length){
+          lh += '<p style="margin:0;font-weight:700;line-height:1.6">Ví của em chưa có giao dịch nào. Chơi xong một bài là bonus vào ví và ghi vào sổ này nghen! 🎮</p>';
+        } else {
+          lh += '<p style="margin:0 0 6px;font-weight:700;line-height:1.6">Số dư hiện tại: <b>' +
+            st.balance + " bonus</b> — khớp tổng các dòng cộng/trừ trong sổ.</p>";
+          st.ledger.slice(-20).reverse().forEach(function(e){
+            var d = new Date(e.ts);
+            var when = e.ts
+              ? (d.getDate() + "/" + (d.getMonth() + 1) + "/" + d.getFullYear() + " " +
+                 ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2))
+              : "";
+            lh += '<div class="sl-row"><span class="sl-main">' + escHtml(e.reason) +
+              (when ? '<span class="sl-time" style="display:block">' + when + "</span>" : "") +
+              '</span><span class="sl-delta ' + (e.delta >= 0 ? "plus" : "minus") + '">' +
+              (e.delta >= 0 ? "+" : "") + e.delta + " bonus" +
+              '<span class="sl-after">số dư sau: ' + e.balanceAfter + "</span></span></div>";
+          });
+          if(st.ledger.length > 20)
+            lh += '<p style="margin:8px 0 0;font-weight:700;color:var(--ink-soft)">Đang hiện 20 giao dịch gần nhất trong tổng số ' +
+              st.ledger.length + " giao dịch.</p>";
+        }
+        ledgerBox.innerHTML = lh;
+      }
+      gmv2ShopRefreshHome();
+    }
+    /* Khóa chống bấm đúp theo từng món (500ms sau mỗi hành động): mua xong
+       nút tại cùng vị trí biến thành "Gỡ ra", cú chạm thứ hai của double-tap
+       không được gỡ ngược món vừa mua (tương tự trang bị ↔ gỡ). Khóa theo
+       món nên bấm nhanh sang món KHÁC vẫn ăn ngay. */
+    var gmv2ShopActLockAt = {};
+    function gmv2ShopActLocked(itemId){
+      var at = gmv2ShopActLockAt[itemId] || 0;
+      return Date.now() - at < 500;
+    }
+    function gmv2ShopAct(act, itemId){
+      var prof = gmv2ShopProfile();
+      var item = gmv2ShopItemById(itemId);
+      if(!item) return;
+      if(gmv2ShopActLocked(item.id)) return;
+      gmv2ShopActLockAt[item.id] = Date.now();
+      if(!prof){
+        gmv2ShopMsg = "⚠️ Em ghi họ tên + lớp ở trang chủ trước nghen — ví không mua vô danh được.";
+        gmv2ShopMsgWarn = true;
+        gmv2ShopRender();
+        return;
+      }
+      var data = gmv2ShopLoad();
+      if(!data.students[prof.key])
+        data.students[prof.key] = gmv2ShopBlankStudent(prof.name, prof.cls);
+      var st = data.students[prof.key];
+      var owned = st.owned.indexOf(item.id) >= 0;
+      if(act === "buy"){
+        if(owned){
+          /* Đã sở hữu: không trừ tiền lần hai, chỉ trang bị. */
+          st.equipped[item.group] = item.id;
+          gmv2ShopMsg = "✅ Em đã sở hữu " + item.icon + " " + item.name +
+            " rồi nên không trừ bonus nữa — đã trang bị cho em luôn nè!";
+          gmv2ShopMsgWarn = false;
+        } else if(st.balance < item.price){
+          gmv2ShopMsg = "⚠️ Ví của em còn thiếu " + (item.price - st.balance) +
+            " bonus nữa mới mua được " + item.icon + " " + item.name +
+            " (giá " + item.price + " bonus, ví đang có " + st.balance + " bonus).";
+          gmv2ShopMsgWarn = true;
+          gmv2ShopRender();
+          return;
+        } else {
+          st.balance -= item.price;
+          st.owned.push(item.id);
+          st.equipped[item.group] = item.id;
+          st.ledger.push({
+            ts: Date.now(),
+            reason: "Mua vật phẩm: " + item.name,
+            delta: -item.price, balanceAfter: st.balance
+          });
+          gmv2ShopMsg = "🎉 Đã mua " + item.icon + " " + item.name + " với " + item.price +
+            " bonus và trang bị ngay! Ví còn " + st.balance + " bonus.";
+          gmv2ShopMsgWarn = false;
+        }
+      } else if(act === "equip"){
+        if(!owned){
+          gmv2ShopMsg = "⚠️ Em chưa sở hữu " + item.icon + " " + item.name + " — mua trước rồi trang bị nghen!";
+          gmv2ShopMsgWarn = true;
+          gmv2ShopRender();
+          return;
+        }
+        st.equipped[item.group] = item.id;
+        gmv2ShopMsg = "✅ Đã trang bị " + item.icon + " " + item.name + " cho em!";
+        gmv2ShopMsgWarn = false;
+      } else if(act === "unequip"){
+        if(st.equipped[item.group] === item.id) st.equipped[item.group] = null;
+        gmv2ShopMsg = "↩️ Đã gỡ " + item.icon + " " + item.name +
+          " về mặc định. Món này vẫn là của em, trang bị lại lúc nào cũng miễn phí.";
+        gmv2ShopMsgWarn = false;
+      }
+      gmv2ShopSave(data);
+      gmv2ShopRender();
+    }
+    (function gmv2BindShop(){
+      var bh = $("btn-shop-home");
+      if(bh) bh.addEventListener("click", function(){
+        ac(); sndClick(); gmv2ShopMsg = ""; gmv2ShopRender(); show("shop");
+      });
+      var bb = $("btn-shop-back");
+      if(bb) bb.addEventListener("click", function(){ ac(); sndClick(); show("start"); });
+      var bp = $("btn-shop-goto-profile");
+      if(bp) bp.addEventListener("click", function(){
+        ac(); sndClick(); show("start");
+        gmv2SetPlayerCollapsed(false);
+        var fc = $("player-form-card");
+        if(fc) fc.scrollIntoView({ behavior: "smooth", block: "center" });
+        var nm = $("player-name");
+        if(nm) setTimeout(function(){ nm.focus(); }, 350);
+      });
+      var groups = $("shop-groups");
+      if(groups) groups.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-shop-act]") : null;
+        if(!b || b.disabled) return;
+        if(gmv2ShopActLocked(b.getAttribute("data-shop-id"))) return;
+        ac(); sndClick();
+        gmv2ShopAct(b.getAttribute("data-shop-act"), b.getAttribute("data-shop-id"));
+      });
+      ["player-name", "player-class"].forEach(function(id){
+        var el = $(id);
+        if(el) el.addEventListener("input", function(){ gmv2ShopRefreshHome(); });
+      });
+      gmv2ShopRefreshHome();
+      if(typeof gmv2RefreshHomeKA === "function") gmv2RefreshHomeKA();
+    })();
     </script>
   </body>
 </html>
