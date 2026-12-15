@@ -924,6 +924,81 @@
         .katex *{background:transparent !important}
       }
     </style>
+    <style id="stats-theme">
+      /* ===== MỤC THỐNG KÊ CHO GIÁO VIÊN (15/12/2026) =====
+         Khung riêng trong khu thầy (sau PIN), phong cách Clay.
+         Sáng: nền kem, chữ tối. Tối: nền chàm đậm, chữ kem #FFF6DC
+         (tương phản cao) — mọi phần tử con (nút, ô chọn, ô tìm, bảng,
+         thẻ số liệu) đều dùng biến --st-* nên không có chữ tối chìm
+         trên nền tối. Bảng cuộn ngang trong khung ở màn hẹp. */
+      .stats-box{
+        --st-bg:#FFF6D8; --st-card:#FFFDF7; --st-ink:#3B3A36; --st-soft:#6E675C;
+        --st-line:#EAD9AE; --st-th:#FFEFD2; --st-even:#FFF6D8;
+        --st-active-bg:#0B8578; --st-active-ink:#FFFFFF;
+        background:var(--st-bg); color:var(--st-ink);
+        border:2.5px solid var(--st-line); border-radius:16px;
+        padding:14px 16px; margin-bottom:14px; text-align:left;
+        max-width:100%; overflow:hidden;
+      }
+      @media (prefers-color-scheme: dark){
+        .stats-box{
+          --st-bg:#232852; --st-card:#2C3266; --st-ink:#FFF6DC; --st-soft:#E8D9B0;
+          --st-line:#4A5185; --st-th:#343B78; --st-even:#272E63;
+          --st-active-bg:#FFC93C; --st-active-ink:#3B3A36;
+        }
+      }
+      .stats-box .stats-title{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.2rem;margin:0 0 6px;color:var(--st-ink)}
+      .stats-box h3{margin:18px 0 8px;font-size:1.08rem;color:var(--st-ink)}
+      .stats-note{color:var(--st-soft);font-size:.93rem;line-height:1.55;margin:6px 0 12px}
+      .stats-note b{color:var(--st-ink)}
+      .stats-periods{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+      .stats-period-btn{
+        font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1rem;
+        background:var(--st-card); color:var(--st-ink);
+        border:2.5px solid var(--st-line); border-radius:999px; padding:9px 16px; cursor:pointer;
+      }
+      .stats-period-btn.active{background:var(--st-active-bg); color:var(--st-active-ink); border-color:var(--st-active-bg)}
+      .stats-range{font-weight:700;margin:8px 0 2px;color:var(--st-ink)}
+      .stats-range span{color:var(--st-soft);font-weight:600}
+      .stats-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 4px}
+      .stats-field label{font-weight:800;font-size:.92rem;display:block;margin-bottom:5px;color:var(--st-ink)}
+      .stats-select,.stats-search-input{
+        font-family:inherit;font-weight:600;font-size:1rem;
+        color:var(--st-ink); background:var(--st-card);
+        border:2.5px solid var(--st-line); border-radius:12px; padding:9px 10px; max-width:100%;
+      }
+      .stats-select:focus,.stats-search-input:focus{border-color:var(--blue);outline:none}
+      .stats-search-input{width:100%}
+      .stats-dir-btn{
+        font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:.98rem;
+        background:var(--st-card); color:var(--st-ink);
+        border:2.5px solid var(--st-line); border-radius:999px; padding:9px 16px; cursor:pointer;
+      }
+      .stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0 4px}
+      .stats-card{background:var(--st-card);border:2.5px solid var(--st-line);border-radius:16px;padding:12px 10px;text-align:center}
+      .stats-card .stats-card-v{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.55rem;line-height:1.15;color:var(--st-ink)}
+      .stats-card .stats-card-k{font-size:.88rem;font-weight:700;color:var(--st-soft);margin-top:3px;line-height:1.35}
+      .stats-card .stats-card-sub{font-size:.88rem;font-weight:700;color:var(--st-ink);margin-top:3px;line-height:1.35;overflow-wrap:break-word}
+      .stats-box .t-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+      .stats-box .teacher-table{color:var(--st-ink);background:var(--st-card);min-width:540px;margin:8px 0}
+      .stats-box .teacher-table th,.stats-box .teacher-table td{border-color:var(--st-line);color:var(--st-ink)}
+      .stats-box .teacher-table th{background:var(--st-th)}
+      .stats-box .teacher-table tr:nth-child(even) td{background:var(--st-even)}
+      .stats-box .teacher-table tr.stats-leader td{background:#FFC93C;color:#3B3A36;font-weight:700}
+      .stats-th-btn{font:inherit;font-weight:800;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-align:left}
+      .stats-name-btn{font:inherit;font-weight:700;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-align:left;text-decoration:underline dotted}
+      .stats-empty{color:var(--st-soft);font-weight:600;line-height:1.55;margin:8px 0}
+      .stats-box .name-pick-btn{background:var(--st-card);color:var(--st-ink);border-color:var(--st-line)}
+      .stats-box .name-pick-btn:hover{border-color:var(--blue);background:var(--st-card)}
+      .stats-history{margin-top:12px}
+      .stats-history .stats-history-title{font-weight:800;margin:0 0 6px;color:var(--st-ink);line-height:1.5}
+      @media (max-width:600px){
+        .stats-box{padding:12px 10px}
+        .stats-box .teacher-table{font-size:.88rem}
+        .stats-box .teacher-table th,.stats-box .teacher-table td{padding:6px 6px}
+        .stats-period-btn{padding:8px 12px;font-size:.95rem}
+      }
+    </style>
   </head>
   <body>
     <div class="bg-emojis" aria-hidden="true">
@@ -1237,6 +1312,7 @@
             <input id="teacher-search" class="t-search-input" type="text" placeholder="Gõ tên học sinh hoặc mã định danh (10 chữ số)…" autocomplete="off" />
             <div id="teacher-search-result" style="margin-top:10px"></div>
           </div>
+          <div id="teacher-stats"></div>
           <div id="teacher-summary"></div>
           <div id="teacher-rank"></div>
           <div class="import-box">
@@ -4909,6 +4985,414 @@
       var bc = $("btn-rank-copy"); if(bc) bc.addEventListener("click", function(){ sndClick(); gmv2RankCopyTop(); });
       var be = $("btn-rank-csv"); if(be) be.addEventListener("click", function(){ sndClick(); gmv2RankExportCsv(); });
     }
+    /* ================= MỤC THỐNG KÊ CHO GIÁO VIÊN (15/12/2026) =================
+       Đặt TRONG khu thầy (màn teacher, chỉ mở sau PIN), dùng chung nguồn dữ liệu
+       gmv2Load() = kết quả trên máy này + mã GM2 đã nhập. Không backend.
+       Mỗi bản ghi đã có sẵn ts = Date.now() lúc chơi xong (gmv2SaveResult) và mã
+       GM2 mang nguyên bản ghi nên ngày giờ đi theo mã. Bản ghi cũ thiếu ts (nếu
+       có) được coi là "không rõ ngày": chỉ hiện ở kỳ Tất cả, không tính vào các
+       kỳ có ngày, và ghi rõ số lượt như vậy trên giao diện.
+       Kỳ: Hôm nay / Tuần này (Thứ Hai–Chủ nhật) / Tháng này / Năm nay / Tất cả.
+       Lọc lớp: 5 lớp chính từng lớp; khối 6, khối 9 và khách/chưa ghi lớp gom
+       thành nhóm riêng (chỉ hiện khi có dữ liệu); lớp 7/8 khác hiện từng lớp.
+       Tra cứu tên: bỏ dấu khi so khớp, lịch sử là TOÀN BỘ từ đầu tới giờ,
+       không bị giới hạn bởi kỳ/lớp đang chọn. */
+    var gmv2StatsState = { period: "today", cls: "", sortKey: "best", sortDir: -1,
+                           classSortKey: "avg", classSortDir: -1, query: "", selected: null };
+    var gmv2StatsRowCache = [];    /* học sinh ở bảng trong kỳ (để bấm tên xem lịch sử) */
+    var gmv2StatsSearchCache = []; /* học sinh khớp ô tra cứu */
+    var GMV2_STATS_MAIN_CLASSES = ["7/11", "7/20", "8/13", "8/15", "8/18"];
+    function gmv2StatsTs(r){
+      var t = (typeof r.ts === "number") ? r.ts : parseFloat(r.ts);
+      return (isFinite(t) && t > 0) ? t : null;
+    }
+    function gmv2StatsPad(n){ return ("0" + n).slice(-2); }
+    function gmv2StatsFmtDate(ts){
+      var d = new Date(ts);
+      return gmv2StatsPad(d.getDate()) + "/" + gmv2StatsPad(d.getMonth() + 1) + "/" + d.getFullYear();
+    }
+    function gmv2StatsFmtDateTime(ts){
+      var d = new Date(ts);
+      return gmv2StatsFmtDate(ts) + " " + gmv2StatsPad(d.getHours()) + ":" + gmv2StatsPad(d.getMinutes());
+    }
+    /* Nhóm lớp của một bản ghi: {key, label, order} */
+    function gmv2StatsGroup(r){
+      var raw = String(r.cls == null ? "" : r.cls).trim();
+      var norm = gmv2NormCls(raw);
+      var grade = gmv2GradeOfCls(norm);
+      if(GMV2_STATS_MAIN_CLASSES.indexOf(norm) >= 0)
+        return { key: norm, label: norm, order: 10 + GMV2_STATS_MAIN_CLASSES.indexOf(norm) };
+      if(grade === "6") return { key: "g6", label: "Khối 6 (gộp các lớp)", order: 5 };
+      if(grade === "9") return { key: "g9", label: "Khối 9 (gộp các lớp)", order: 30 };
+      if(grade === "7" || grade === "8")
+        return { key: norm, label: raw || norm, order: 20 };
+      return { key: "guest", label: "Khách / chưa ghi lớp", order: 40 };
+    }
+    function gmv2StatsPeriodRange(period){
+      var now = new Date();
+      var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if(period === "today"){
+        return { start: start.getTime(), end: start.getTime() + 86400000,
+                 label: "Hôm nay · " + gmv2StatsFmtDate(start.getTime()) };
+      }
+      if(period === "week"){
+        var offset = (start.getDay() + 6) % 7; /* Thứ Hai = 0 */
+        var mon = new Date(start.getFullYear(), start.getMonth(), start.getDate() - offset);
+        var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        var end = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 7);
+        return { start: mon.getTime(), end: end.getTime(),
+                 label: "Tuần này · Thứ Hai " + gmv2StatsFmtDate(mon.getTime()) +
+                        " – Chủ nhật " + gmv2StatsFmtDate(sun.getTime()) };
+      }
+      if(period === "month"){
+        var mStart = new Date(now.getFullYear(), now.getMonth(), 1);
+        var mEnd = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        return { start: mStart.getTime(), end: mEnd.getTime(),
+                 label: "Tháng này · Tháng " + (now.getMonth() + 1) + "/" + now.getFullYear() };
+      }
+      if(period === "year"){
+        var yStart = new Date(now.getFullYear(), 0, 1);
+        var yEnd = new Date(now.getFullYear() + 1, 0, 1);
+        return { start: yStart.getTime(), end: yEnd.getTime(),
+                 label: "Năm nay · Năm " + now.getFullYear() };
+      }
+      return { start: null, end: null, label: "Tất cả · từ đầu tới giờ" };
+    }
+    function gmv2StatsInRange(r, range){
+      if(range.start == null) return true; /* Tất cả: gồm cả lượt không rõ ngày */
+      var t = gmv2StatsTs(r);
+      return t != null && t >= range.start && t < range.end;
+    }
+    function gmv2StatsStuKey(r){ return gmv2NormName(r.name) + "|" + gmv2NormCls(r.cls); }
+    function gmv2StatsStudents(recs){
+      var map = {};
+      recs.forEach(function(r){
+        var k = gmv2StatsStuKey(r);
+        var s = map[k] || (map[k] = { name: r.name, cls: r.cls, n: 0, best: 0, sum: 0, last: null });
+        s.n++;
+        var sc = gmv2ScoreNum(r);
+        s.sum += sc;
+        if(sc > s.best) s.best = sc;
+        var t = gmv2StatsTs(r);
+        if(t != null && (s.last == null || t >= s.last)){ s.last = t; s.name = r.name; s.cls = r.cls; }
+      });
+      return Object.keys(map).map(function(k){
+        var s = map[k]; s.avg = s.n ? s.sum / s.n : 0; return s;
+      });
+    }
+    function gmv2StatsClasses(recs){
+      var map = {};
+      recs.forEach(function(r){
+        var g = gmv2StatsGroup(r);
+        var c = map[g.key] || (map[g.key] = { key: g.key, label: g.label, order: g.order,
+                                              students: {}, plays: 0, sum: 0, best: 0 });
+        c.students[gmv2StatsStuKey(r)] = true;
+        c.plays++;
+        var sc = gmv2ScoreNum(r);
+        c.sum += sc;
+        if(sc > c.best) c.best = sc;
+      });
+      return Object.keys(map).map(function(k){
+        var c = map[k];
+        c.studentCount = Object.keys(c.students).length;
+        c.avg = c.plays ? c.sum / c.plays : 0;
+        return c;
+      });
+    }
+    function gmv2StatsSortStudents(arr){
+      var key = gmv2StatsState.sortKey, dir = gmv2StatsState.sortDir;
+      return arr.slice().sort(function(a, b){
+        var d = 0;
+        if(key === "name"){
+          var na = gmv2NormName(a.name), nb = gmv2NormName(b.name);
+          d = na < nb ? -1 : (na > nb ? 1 : 0);
+        } else d = a[key] - b[key];
+        if(d !== 0) return d * dir;
+        if(b.best !== a.best) return b.best - a.best;
+        var x = gmv2NormName(a.name), y = gmv2NormName(b.name);
+        return x < y ? -1 : (x > y ? 1 : 0);
+      });
+    }
+    function gmv2StatsSortClasses(arr){
+      var key = gmv2StatsState.classSortKey, dir = gmv2StatsState.classSortDir;
+      return arr.slice().sort(function(a, b){
+        var d = 0;
+        if(key === "name"){
+          d = a.order !== b.order ? a.order - b.order
+              : (a.label < b.label ? -1 : (a.label > b.label ? 1 : 0));
+        } else if(key === "students") d = a.studentCount - b.studentCount;
+        else if(key === "plays") d = a.plays - b.plays;
+        else d = a[key] - b[key];
+        if(d !== 0) return d * dir;
+        return b.avg - a.avg;
+      });
+    }
+    function gmv2StatsLessonLabel(r){
+      if(r.label) return r.label;
+      if(r.mode === "week") return "Toán " + (r.grade || "") + " · Tuần " + r.week;
+      if(r.mode === "exam") return "Toán " + (r.grade || "") + " · Ôn thi";
+      return "Bài chơi";
+    }
+    function gmv2StatsArrow(key, curKey, dir){
+      if(key !== curKey) return "";
+      return dir === 1 ? " ↑" : " ↓";
+    }
+    /* Lịch sử TOÀN BỘ của một học sinh (không theo kỳ/lớp đang chọn). */
+    function gmv2StatsHistoryHTML(sel){
+      var recs = gmv2Load().filter(function(r){
+        return gmv2NormName(r.name) === gmv2NormName(sel.name) &&
+               gmv2NormCls(r.cls) === gmv2NormCls(sel.cls);
+      });
+      recs.sort(function(a, b){
+        var ta = gmv2StatsTs(a), tb = gmv2StatsTs(b);
+        if(ta == null && tb == null) return 0;
+        if(ta == null) return 1;  /* không rõ ngày xuống cuối */
+        if(tb == null) return -1;
+        return tb - ta;
+      });
+      var sum = 0, best = 0;
+      recs.forEach(function(r){ var sc = gmv2ScoreNum(r); sum += sc; if(sc > best) best = sc; });
+      var h = '<div class="stats-history">' +
+        '<p class="stats-history-title">📜 Toàn bộ lịch sử của ' + escHtml(sel.name) +
+        (sel.cls ? " · Lớp " + escHtml(sel.cls) : "") + " — <b>" + recs.length + " lần chơi</b>" +
+        (recs.length ? " · Điểm trung bình <b>" + fmtPts(sum / recs.length) + "/10</b> · Cao nhất <b>" + fmtPts(best) + "/10</b>" : "") +
+        " (từ đầu tới giờ, không bị giới hạn bởi kỳ đang chọn)</p>";
+      if(!recs.length){
+        h += '<p class="stats-empty">Em chưa có lượt chơi nào trên máy này.</p></div>';
+        return h;
+      }
+      h += '<div class="t-table-wrap"><table class="teacher-table"><tr><th>Ngày giờ</th><th>Bài</th><th>Điểm /10</th><th>Đúng</th></tr>' +
+        recs.map(function(r){
+          var t = gmv2StatsTs(r);
+          return "<tr><td>" + (t == null ? "Không rõ ngày" : gmv2StatsFmtDateTime(t)) + "</td><td>" +
+            escHtml(gmv2StatsLessonLabel(r)) + "</td><td><b>" + fmtPts(gmv2ScoreNum(r)) + "</b></td><td>" +
+            r.correct + "/" + r.total + " câu</td></tr>";
+        }).join("") + "</table></div></div>";
+      return h;
+    }
+    /* Vẽ riêng vùng tra cứu + lịch sử (không vẽ lại cả mục, để ô tìm không mất focus khi gõ). */
+    function gmv2StatsRenderSearch(){
+      var box = $("stats-search-results");
+      if(!box) return;
+      var q = gmv2NormName(gmv2StatsState.query);
+      var h = "";
+      gmv2StatsSearchCache = [];
+      if(q){
+        var all = gmv2StatsStudents(gmv2Load());
+        var matches = all.filter(function(s){
+          return gmv2NormName(s.name).indexOf(q) >= 0;
+        }).sort(function(a, b){
+          var na = gmv2NormName(a.name), nb = gmv2NormName(b.name);
+          return na < nb ? -1 : (na > nb ? 1 : 0);
+        });
+        gmv2StatsSearchCache = matches.slice(0, 20);
+        if(!matches.length){
+          h += '<p class="stats-empty">🔍 Không thấy học sinh nào khớp “' + escHtml(gmv2StatsState.query) + '” trong dữ liệu trên máy này.</p>';
+        } else {
+          h += '<p style="font-weight:700;margin:8px 0 4px">🔍 Tìm thấy ' + matches.length +
+               ' em — bấm vào tên để xem toàn bộ lịch sử:</p>' +
+            gmv2StatsSearchCache.map(function(s, i){
+              return '<button type="button" class="name-pick-btn" data-stats-search-idx="' + i + '">' +
+                escHtml(s.name) + (s.cls ? " · Lớp " + escHtml(s.cls) : "") +
+                " · " + s.n + " lượt · cao nhất " + fmtPts(s.best) + "/10</button>";
+            }).join("") +
+            (matches.length > 20 ? '<p class="stats-note">…và ' + (matches.length - 20) + ' em khác — thầy gõ thêm chữ để thu hẹp nhé.</p>' : "");
+        }
+      } else {
+        h += '<p class="stats-note">Thầy gõ tên học sinh vào ô trên (không dấu cũng tìm được), rồi bấm vào tên em để xem từng lần chơi.</p>';
+      }
+      if(gmv2StatsState.selected) h += gmv2StatsHistoryHTML(gmv2StatsState.selected);
+      box.innerHTML = h;
+      var btns = box.querySelectorAll("[data-stats-search-idx]");
+      for(var i = 0; i < btns.length; i++){
+        btns[i].addEventListener("click", function(){
+          var s = gmv2StatsSearchCache[parseInt(this.getAttribute("data-stats-search-idx"), 10)];
+          if(s) gmv2StatsSelectStudent(s.name, s.cls, true);
+        });
+      }
+    }
+    function gmv2StatsSelectStudent(name, cls, scroll){
+      gmv2StatsState.selected = { name: name, cls: cls };
+      gmv2StatsRenderSearch();
+      if(scroll){
+        var box = $("stats-search-results");
+        if(box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+    function gmv2RenderStats(){
+      var box = $("teacher-stats");
+      if(!box) return;
+      var st = gmv2StatsState;
+      var all = gmv2Load();
+      var range = gmv2StatsPeriodRange(st.period);
+      var inPeriod = all.filter(function(r){ return gmv2StatsInRange(r, range); });
+      var undated = all.filter(function(r){ return gmv2StatsTs(r) == null; }).length;
+      /* Bộ lọc lớp: 5 lớp chính luôn có; nhóm khác chỉ khi có dữ liệu. */
+      var groups = {};
+      GMV2_STATS_MAIN_CLASSES.forEach(function(c, i){ groups[c] = { key: c, label: c, order: 10 + i }; });
+      all.forEach(function(r){ var g = gmv2StatsGroup(r); if(!groups[g.key]) groups[g.key] = g; });
+      var groupList = Object.keys(groups).map(function(k){ return groups[k]; })
+        .sort(function(a, b){ return a.order !== b.order ? a.order - b.order
+                               : (a.label < b.label ? -1 : (a.label > b.label ? 1 : 0)); });
+      if(st.cls && !groups[st.cls]) st.cls = "";
+      var filtered = st.cls ? inPeriod.filter(function(r){ return gmv2StatsGroup(r).key === st.cls; }) : inPeriod;
+      var students = gmv2StatsStudents(filtered);
+      var sortedStudents = gmv2StatsSortStudents(students);
+      gmv2StatsRowCache = sortedStudents;
+      var classes = gmv2StatsClasses(inPeriod); /* so sánh: mọi lớp trong kỳ, không theo lọc lớp */
+      var sortedClasses = gmv2StatsSortClasses(classes);
+      var leaderKey = null, leader = null;
+      classes.forEach(function(c){
+        if(!leader || c.avg > leader.avg ||
+           (c.avg === leader.avg && (c.best > leader.best ||
+            (c.best === leader.best && c.plays > leader.plays)))) leader = c;
+      });
+      if(leader) leaderKey = leader.key;
+      var bestRec = null, sum = 0;
+      filtered.forEach(function(r){
+        var sc = gmv2ScoreNum(r); sum += sc;
+        if(!bestRec || gmv2Better(r, bestRec) > 0) bestRec = r;
+      });
+      var periods = [["today", "Hôm nay"], ["week", "Tuần này"], ["month", "Tháng này"],
+                     ["year", "Năm nay"], ["all", "Tất cả"]];
+      var h = '<div class="import-box stats-box" id="stats-box">' +
+        '<p class="stats-title">📈 Thống kê cho giáo viên</p>' +
+        '<p class="stats-note">Thống kê chỉ gồm kết quả <b>trên máy đang xem</b> + mã GM2 thầy đã nhập vào máy này — game không có máy chủ nên lượt chơi ở máy khác chưa tự đồng bộ lên đây.</p>' +
+        '<div class="stats-periods" role="group" aria-label="Chọn kỳ thống kê">' +
+        periods.map(function(p){
+          return '<button type="button" class="stats-period-btn' + (st.period === p[0] ? " active" : "") +
+                 '" data-stats-period="' + p[0] + '" aria-pressed="' + (st.period === p[0]) + '">' + p[1] + "</button>";
+        }).join("") + "</div>" +
+        '<p class="stats-range">Kỳ đang xem: ' + escHtml(range.label) +
+        (st.cls ? ' <span>· Lớp: ' + escHtml(groups[st.cls].label) + "</span>" : "") + "</p>" +
+        '<div class="stats-filters">' +
+          '<div class="stats-field"><label for="stats-cls">Lọc theo lớp</label>' +
+            '<select id="stats-cls" class="stats-select"><option value="">Tất cả các lớp</option>' +
+            groupList.map(function(g){
+              return '<option value="' + escHtml(g.key) + '"' + (st.cls === g.key ? " selected" : "") + ">" +
+                     escHtml(g.label) + "</option>";
+            }).join("") + "</select></div>" +
+          '<div class="stats-field"><label for="stats-sort">Sắp xếp học sinh theo</label>' +
+            '<select id="stats-sort" class="stats-select">' +
+            [["best", "Điểm cao nhất"], ["avg", "Điểm trung bình"], ["n", "Số lượt chơi"], ["name", "Tên học sinh"]]
+              .map(function(o){
+                return '<option value="' + o[0] + '"' + (st.sortKey === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+              }).join("") + "</select></div>" +
+          '<div class="stats-field"><label>Thứ tự</label>' +
+            '<button type="button" class="stats-dir-btn" id="stats-dir">' +
+            (st.sortDir === 1 ? "⬆ Tăng dần" : "⬇ Giảm dần") + "</button></div>" +
+        "</div>" +
+        '<div class="stats-cards">' +
+          '<div class="stats-card"><div class="stats-card-v">' + students.length + '</div><div class="stats-card-k">👩‍🎓 Bạn chơi</div></div>' +
+          '<div class="stats-card"><div class="stats-card-v">' + filtered.length + '</div><div class="stats-card-k">🎮 Lượt chơi</div></div>' +
+          '<div class="stats-card"><div class="stats-card-v">' + (bestRec ? fmtPts(gmv2ScoreNum(bestRec)) + "/10" : "—") + '</div>' +
+            '<div class="stats-card-k">🏆 Điểm cao nhất</div>' +
+            (bestRec ? '<div class="stats-card-sub">' + escHtml(bestRec.name) + (bestRec.cls ? " · " + escHtml(bestRec.cls) : "") + "</div>" : "") + "</div>" +
+          '<div class="stats-card"><div class="stats-card-v">' + (filtered.length ? fmtPts(sum / filtered.length) + "/10" : "—") + '</div><div class="stats-card-k">📊 Điểm trung bình</div></div>' +
+        "</div>";
+      if(undated && st.period !== "all"){
+        h += '<p class="stats-note">ℹ️ Có ' + undated + ' lượt chơi cũ không rõ ngày nên không tính vào kỳ này — thầy chọn kỳ <b>Tất cả</b> để xem các lượt đó.</p>';
+      } else if(undated && st.period === "all"){
+        h += '<p class="stats-note">ℹ️ Trong kỳ Tất cả có ' + undated + ' lượt chơi cũ không rõ ngày (vẫn tính vào số liệu ở trên).</p>';
+      }
+      /* Bảng học sinh trong kỳ */
+      h += "<h3>👩‍🎓 Học sinh trong kỳ</h3>";
+      if(!sortedStudents.length){
+        h += '<p class="stats-empty">Chưa có lượt chơi nào trong kỳ này' + (st.cls ? " ở lớp đã lọc" : "") + " trên máy này.</p>";
+      } else {
+        var cols = [["name", "Họ tên"], [null, "Lớp"], ["n", "Số lượt"], ["best", "Cao nhất"],
+                    ["avg", "Trung bình"], [null, "Lần chơi gần nhất"]];
+        h += '<div class="t-table-wrap"><table class="teacher-table"><tr>' +
+          cols.map(function(c){
+            if(!c[0]) return "<th>" + c[1] + "</th>";
+            return '<th><button type="button" class="stats-th-btn" data-stats-sort="' + c[0] + '">' +
+                   c[1] + gmv2StatsArrow(c[0], st.sortKey, st.sortDir) + "</button></th>";
+          }).join("") + "</tr>" +
+          sortedStudents.map(function(s, i){
+            return '<tr><td><button type="button" class="stats-name-btn" data-stats-row="' + i + '">' +
+              escHtml(s.name) + "</button></td><td>" + escHtml(s.cls || "—") + "</td><td>" + s.n +
+              "</td><td><b>" + fmtPts(s.best) + "</b></td><td>" + fmtPts(s.avg) + "</td><td>" +
+              (s.last == null ? "Không rõ ngày" : gmv2StatsFmtDateTime(s.last)) + "</td></tr>";
+          }).join("") + "</table></div>" +
+          '<p class="stats-note">Bấm vào tên một em để xem toàn bộ lịch sử chơi của em đó.</p>';
+      }
+      /* So sánh giữa các lớp trong kỳ */
+      h += "<h3>🏫 So sánh giữa các lớp trong kỳ</h3>" +
+        '<p class="stats-note">Bảng này gồm mọi lớp trong kỳ (không theo bộ lọc lớp ở trên). Lớp dẫn đầu — điểm trung bình cao nhất — được tô vàng 👑.</p>' +
+        '<div class="stats-filters">' +
+          '<div class="stats-field"><label for="stats-class-sort">Sắp xếp lớp theo</label>' +
+            '<select id="stats-class-sort" class="stats-select">' +
+            [["avg", "Điểm trung bình"], ["best", "Điểm cao nhất"], ["students", "Số bạn chơi"],
+             ["plays", "Số lượt chơi"], ["name", "Tên lớp"]]
+              .map(function(o){
+                return '<option value="' + o[0] + '"' + (st.classSortKey === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+              }).join("") + "</select></div>" +
+          '<div class="stats-field"><label>Thứ tự</label>' +
+            '<button type="button" class="stats-dir-btn" id="stats-class-dir">' +
+            (st.classSortDir === 1 ? "⬆ Tăng dần" : "⬇ Giảm dần") + "</button></div>" +
+        "</div>";
+      if(!sortedClasses.length){
+        h += '<p class="stats-empty">Chưa có lớp nào có lượt chơi trong kỳ này trên máy này.</p>';
+      } else {
+        h += '<div class="t-table-wrap"><table class="teacher-table"><tr><th>Lớp</th><th>Bạn chơi</th><th>Lượt chơi</th><th>Trung bình</th><th>Cao nhất</th></tr>' +
+          sortedClasses.map(function(c){
+            var isLeader = c.key === leaderKey;
+            return '<tr' + (isLeader ? ' class="stats-leader"' : "") + "><td>" +
+              (isLeader ? "👑 " : "") + escHtml(c.label) + (isLeader ? " — dẫn đầu" : "") +
+              "</td><td>" + c.studentCount + "</td><td>" + c.plays + "</td><td><b>" + fmtPts(c.avg) +
+              "</b></td><td>" + fmtPts(c.best) + "</td></tr>";
+          }).join("") + "</table></div>";
+      }
+      /* Tra cứu theo tên — toàn bộ lịch sử */
+      h += "<h3>🔍 Tra cứu theo tên học sinh</h3>" +
+        '<p class="stats-note">Gõ tên (không dấu cũng tìm được) để xem <b>toàn bộ lịch sử</b> của một em từ đầu tới giờ: chơi mấy lần, từng lần ngày giờ nào, bài gì, điểm bao nhiêu. Phần này <b>không bị giới hạn bởi kỳ đang chọn</b> ở trên.</p>' +
+        '<input id="stats-search" class="stats-search-input" type="text" placeholder="Gõ tên học sinh, ví dụ: nguyen van an…" autocomplete="off" value="' +
+        escHtml(st.query) + '" />' +
+        '<div id="stats-search-results"></div>' +
+        "</div>";
+      box.innerHTML = h;
+      /* Gắn sự kiện */
+      var pbtns = box.querySelectorAll("[data-stats-period]");
+      for(var i = 0; i < pbtns.length; i++){
+        pbtns[i].addEventListener("click", function(){
+          sndClick();
+          st.period = this.getAttribute("data-stats-period");
+          gmv2RenderStats();
+        });
+      }
+      var clsSel = $("stats-cls");
+      if(clsSel) clsSel.addEventListener("change", function(){ st.cls = clsSel.value; gmv2RenderStats(); });
+      var sortSel = $("stats-sort");
+      if(sortSel) sortSel.addEventListener("change", function(){ st.sortKey = sortSel.value; gmv2RenderStats(); });
+      var dirBtn = $("stats-dir");
+      if(dirBtn) dirBtn.addEventListener("click", function(){ sndClick(); st.sortDir = -st.sortDir; gmv2RenderStats(); });
+      var csSel = $("stats-class-sort");
+      if(csSel) csSel.addEventListener("change", function(){ st.classSortKey = csSel.value; gmv2RenderStats(); });
+      var cdBtn = $("stats-class-dir");
+      if(cdBtn) cdBtn.addEventListener("click", function(){ sndClick(); st.classSortDir = -st.classSortDir; gmv2RenderStats(); });
+      var thBtns = box.querySelectorAll("[data-stats-sort]");
+      for(var j = 0; j < thBtns.length; j++){
+        thBtns[j].addEventListener("click", function(){
+          var k = this.getAttribute("data-stats-sort");
+          if(st.sortKey === k) st.sortDir = -st.sortDir;
+          else { st.sortKey = k; st.sortDir = (k === "name" ? 1 : -1); }
+          gmv2RenderStats();
+        });
+      }
+      var nameBtns = box.querySelectorAll("[data-stats-row]");
+      for(var m = 0; m < nameBtns.length; m++){
+        nameBtns[m].addEventListener("click", function(){
+          var s = gmv2StatsRowCache[parseInt(this.getAttribute("data-stats-row"), 10)];
+          if(s) gmv2StatsSelectStudent(s.name, s.cls, true);
+        });
+      }
+      var searchInp = $("stats-search");
+      if(searchInp) searchInp.addEventListener("input", function(){
+        st.query = searchInp.value;
+        gmv2StatsRenderSearch();
+      });
+      gmv2StatsRenderSearch();
+    }
     function gmv2TypeLabel(t){ return t === "mc" ? "Trắc nghiệm" : (t === "tf" ? "Đúng/Sai" : "Trả lời ngắn"); }
     function fmtDur(s){
       s = s || 0;
@@ -5015,6 +5499,7 @@
       setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
     }
     function gmv2RenderTeacher(){
+      gmv2RenderStats(); /* mục Thống kê luôn vẽ, kể cả khi chưa có lượt chơi nào */
       var box = $("teacher-summary"); if(!box) return;
       var arr = gmv2Load();
       if(!arr.length){ box.innerHTML = "<p><b>Chưa có lượt chơi nào được lưu trên máy này.</b><br />Học sinh chơi xong một bài, kết quả sẽ tự lưu vào đây.</p>"; return; }
