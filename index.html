@@ -623,14 +623,13 @@
       .slip h2{margin:0 0 4px;font-size:1.25rem}
       .slip .slip-sub{color:var(--ink-soft);margin:0 0 10px}
       .roster-note{font-size:.92rem;color:var(--ink-soft);line-height:1.6;margin:6px 0}
-      /* ====== KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy, sau khóa PIN) ====== */
+      /* ====== KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy, sau đăng nhập Google) ====== */
       .admin-box{border-color:#B3261E !important;background:#FFF5F4}
       @media (prefers-color-scheme: dark){.admin-box{background:#3A1F1E}}
       .btn-danger{display:inline-flex;align-items:center;gap:8px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem;color:#fff;background:#B3261E;padding:12px 22px;border-radius:999px;border:3px solid #8F1D16;box-shadow:0 4px 0 #8F1D16;cursor:pointer}
       .btn-danger:active{transform:translateY(3px);box-shadow:0 1px 0 #8F1D16}
       .btn-danger:disabled{opacity:.45;cursor:not-allowed}
-      .pin-input{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.45em;text-align:center;width:11em;max-width:100%;padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);outline:none}
-      .pin-input:focus{border-color:var(--blue)}
+      .teacher-auth-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:0 0 10px;font-weight:700}
       .admin-del-btn{font-size:.9rem;padding:6px 12px;margin-left:0}
       .admin-warn{background:#FDECEA;border:2px solid #E57373;border-radius:12px;padding:10px 12px;line-height:1.6;margin:10px 0}
       .admin-preview{background:#FFF8E1;border:2px solid #F0B429;border-radius:12px;padding:10px 12px;line-height:1.6;margin:10px 0}
@@ -926,7 +925,7 @@
     </style>
     <style id="stats-theme">
       /* ===== MỤC THỐNG KÊ CHO GIÁO VIÊN (15/12/2026) =====
-         Khung riêng trong khu thầy (sau PIN), phong cách Clay.
+         Khung riêng trong khu thầy (sau đăng nhập Google), phong cách Clay.
          Sáng: nền kem, chữ tối. Tối: nền chàm đậm, chữ kem #FFF6DC
          (tương phản cao) — mọi phần tử con (nút, ô chọn, ô tìm, bảng,
          thẻ số liệu) đều dùng biến --st-* nên không có chữ tối chìm
@@ -1313,6 +1312,93 @@
       .shop-cardbg-bg-galaxy .shop-namecolor-name-violet{color:#C4B5FD}
       .shop-cardbg-bg-galaxy .shop-namecolor-name-gold{color:#FFD166;text-shadow:none}
     </style>
+
+    <style id="don-chu-bo-cuc">
+      /* ===== DỌN CHỮ + BỐ CỤC CANH GIỮA (16/12/2026) =====
+         Màn người chơi: chỉ tiêu đề + nút + số liệu; hướng dẫn gom vào nút "?".
+         Nút/hình canh giữa; hàng 4 nút chia đều; hàng 3 nút: 2 trên + 1 giữa dưới. */
+      .label{justify-content:center;text-align:center}
+      #btn-enter{display:block;margin:0 auto}
+      #screen-start .hero{flex-direction:column;align-items:center;text-align:center;gap:8px}
+      #screen-start .owl-wrap{margin:0 auto}
+      #screen-start .hero-txt{text-align:center}
+      #screen-start .hero h1{text-align:center}
+      .player-toggle .pt-main{flex:1;max-width:none;text-align:center}
+      .player-toggle .pt-sub{display:none}
+      .form-card h2{text-align:center}
+      .field label{text-align:center}
+      .player-note{text-align:center}
+      .name-pick-btn{display:block;width:100%;text-align:center}
+      .shop-profile-strip,.shop-wallet{flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-wrap:nowrap}
+      .shop-profile-strip .sps-txt,.shop-wallet .sw-txt{flex:none;text-align:center}
+      .shop-profile-strip .shop-balance-pill{margin:0 auto}
+      .shop-wallet .sw-balance{margin:0 auto}
+      .continue-card{text-align:center}
+      .continue-card .cc-txt{text-align:center}
+      .rank-preview{text-align:center}
+      .rank-preview .rp-head{justify-content:center}
+      .rank-preview .rp-scope{display:block;text-align:center}
+      .rank-preview .rp-empty{text-align:center}
+      #screen-start .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      #screen-start .mode{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 10px}
+      #screen-start .mode .txt{flex:none;text-align:center}
+      #screen-start .mode .chev{display:none}
+      .quick-grid{grid-template-columns:1fr 1fr}
+      .shop-home-btn{grid-column:auto}
+      .teacher-zone summary{text-align:center}
+      .teacher-zone .tz-btns{grid-template-columns:1fr 1fr}
+      .rank-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+      .rank-tab{padding:8px 2px;font-size:12.5px;text-align:center}
+      .rank-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .rank-filters .rank-field label{text-align:center}
+      .rank-filters .rank-select{width:100%}
+      .rank-pinned{justify-content:center;text-align:center}
+      .rank-more-filters summary{text-align:center}
+      .week-head{display:flex;flex-direction:column;align-items:center;gap:8px}
+      .week-head h2{text-align:center}
+      .week-card{flex-direction:column;align-items:center;text-align:center;gap:6px}
+      .week-card .wt{text-align:center}
+      .week-card .week-tag{margin-top:2px}
+      #screen-mine .teacher-table{font-size:13px}
+      #screen-mine .teacher-table th,#screen-mine .teacher-table td{padding:7px 5px;text-align:center}
+      .week-note,.exam-note{text-align:center}
+      .exam-head{flex-direction:column;align-items:center;text-align:center;gap:4px}
+      .exam-grades{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+      .exam-grade-btn{min-width:0;width:100%}
+      .theory-card .exam-grades .exam-grade-btn:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 4.5px)}
+      .theory-chapter{text-align:center}
+      .hud{justify-content:center}
+      .hud-spacer{display:none}
+      .q-num-badge{display:block;width:fit-content;margin:16px auto 8px;text-align:center}
+      .next-row{justify-content:center}
+      .btn-next{min-width:220px;text-align:center}
+      .sym-kb{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+      .sym-key{padding:7px 0;text-align:center}
+      .short-box{justify-content:center}
+      #screen-end .cr-hero{justify-content:center}
+      #screen-end .cr-hero-side{text-align:center}
+      #screen-end .cr-stars{justify-content:center}
+      #screen-end .cr-breakdown h2{text-align:center}
+      #screen-end .cr-actions{grid-template-columns:1fr 1fr;gap:10px}
+      #screen-end .cr-btn{font-size:15.5px;padding:12px 8px}
+      #screen-end .cr-btn-primary{grid-column:1/-1}
+      .review h2{text-align:center}
+      .board h3{text-align:center}
+      .board-empty{text-align:center}
+      .stat-chips{justify-content:center}
+      .shop-group h3{text-align:center}
+      .shop-ledger h3{text-align:center}
+      .shop-rule,.shop-limit{text-align:center}
+      .shop-end-box{text-align:center}
+      .shop-end-box .seb-head{flex-direction:column;justify-content:center;text-align:center}
+      .shop-end-box .seb-msg{text-align:center}
+      .challenge-banner{text-align:center}
+      .challenge-banner .cb-btn{display:block;width:fit-content;margin:10px auto 0;padding:12px 22px}
+      .modal-actions{justify-content:center}
+      .modal-actions>*{flex:1}
+      .sheet-head h2{flex:1;text-align:center}
+      .guide-sec{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;margin:16px 0 8px;text-align:center;color:var(--ink)}
+    </style>
   </head>
   <body>
     <div class="bg-emojis" aria-hidden="true">
@@ -1333,17 +1419,9 @@
         <div class="start-card">
           <div class="hero">
             <div class="owl-wrap"><img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" /></div>
-            <p class="mascot-hint">👆 Chạm vào cú nè — mỗi lần chạm là một trò mới!</p>
             <h1>Game Math<br><span class="hl">Toán 6–9 · THCS Hồ Văn Long</span></h1>
-            <p class="greet">Ôn theo tuần, ôn thi 4 kỳ — chơi vui, nhớ lâu, điểm cao mỗi tuần! 🧮✨</p>
-          </div>
-          <div class="pills">
-            <span class="pill">📅 Ôn theo tuần</span>
-            <span class="pill">📝 Ôn thi 4 kỳ</span>
-            <span class="pill">🏆 Thi đua liên lớp</span>
           </div>
           <div style="margin-top:22px"><button class="btn-big btn-enter" id="btn-enter" type="button">▶️ Vào chơi</button></div>
-          <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Chơi trên máy này — kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
         </div>
       </section>
       <!-- START — trang chủ gọn (đợt góp ý Khánh An 15/12/2026):
@@ -1356,7 +1434,7 @@
           <header class="topbar">
             <div class="brand">
               <span class="brand-badge">∑</span>
-              <div><b>GAME MATH</b><small>Ôn Toán vui · Khối 6 – 9</small></div>
+              <div><b>GAME MATH</b></div>
             </div>
             <button class="guide-btn" id="btn-guide" type="button" aria-label="Mở hướng dẫn">?</button>
           </header>
@@ -1364,24 +1442,21 @@
             <div class="owl-wrap"><img class="mascot-hero" src="assets/mascot.webp" alt="Cú mèo Cú Vọ — linh vật của trò chơi, đeo kính cầm bút chì" /></div>
             <div class="hero-txt">
               <h1>Ôn Toán vui, <span class="hl">điểm cao mỗi tuần!</span></h1>
-              <p class="greet">Chọn khối của em, rồi ôn theo tuần hoặc vào <b>Ôn thi</b> nè!</p>
-              <p class="mascot-hint">👆 Chạm vào cú — mỗi lần chạm một trò mới!</p>
             </div>
           </div>
           <section class="form-card collapsed" id="player-form-card">
             <button class="player-toggle" id="btn-player-toggle" type="button" aria-expanded="false" aria-controls="player-form-body">
               <span class="pt-main" id="player-toggle-label">👤 Thông tin của em</span>
-              <span class="pt-sub" id="player-toggle-sub">ghi tên + lớp để thầy tổng kết kết quả</span>
+              <span class="pt-sub" id="player-toggle-sub"></span>
               <span class="pt-chev">▾</span>
             </button>
             <div class="player-form-body" id="player-form-body"><div class="player-form-inner">
             <h2>👤 Thông tin của em</h2>
-            <p class="sub">Ghi tên + lớp để thầy tổng kết kết quả làm bài. Kết quả chỉ lưu trên máy này, không gửi đi đâu hết.</p>
             <div class="field">
               <label for="player-name">👤 Họ tên của em</label>
               <input id="player-name" type="text" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="off" maxlength="60" />
               <div id="name-picker-list" class="name-pick-list" style="display:none"></div>
-              <p id="name-picker-note" class="player-note">Gõ tên để tìm trong khối đã chọn nhé.</p>
+              <p id="name-picker-note" class="player-note"></p>
             </div>
             <div class="field">
               <label for="player-class">🏫 Lớp của em</label>
@@ -1392,11 +1467,6 @@
             <div class="field">
               <label for="player-school">🏫 Trường của em</label>
               <input id="player-school" type="text" value="THCS Hồ Văn Long" autocomplete="off" maxlength="80" />
-            </div>
-            <div class="field">
-              <label for="player-code">🔑 Mã định danh của em <span class="opt">(không bắt buộc — gõ 10 số để tự điền tên + lớp)</span></label>
-              <input id="player-code" type="text" inputmode="numeric" placeholder="10 chữ số" autocomplete="off" maxlength="10" />
-              <p id="player-code-note" class="player-note"></p>
             </div>
             <button class="save-btn" id="btn-save-player" type="button">💾 Lưu tên</button>
             <span id="player-saved-note"></span>
@@ -1412,39 +1482,36 @@
           <button class="rank-preview" id="rank-preview" type="button" aria-label="Mở bảng xếp hạng đầy đủ"></button>
           <p class="label">🎓 Chọn khối của em</p>
           <div class="chips" id="gradeChips">
-            <button class="chip" type="button" data-grade="6" id="grade-btn-6">Khối 6<small>Lớp 6</small></button>
-            <button class="chip" type="button" data-grade="7" id="grade-btn-7">Khối 7<small>Lớp 7</small></button>
-            <button class="chip" type="button" data-grade="8" id="grade-btn-8">Khối 8<small>Lớp 8</small></button>
-            <button class="chip" type="button" data-grade="9" id="grade-btn-9">Khối 9<small>Lớp 9</small></button>
+            <button class="chip" type="button" data-grade="6" id="grade-btn-6">Khối 6</button>
+            <button class="chip" type="button" data-grade="7" id="grade-btn-7">Khối 7</button>
+            <button class="chip" type="button" data-grade="8" id="grade-btn-8">Khối 8</button>
+            <button class="chip" type="button" data-grade="9" id="grade-btn-9">Khối 9</button>
           </div>
           <p class="label">🎮 Chọn bài ôn của em</p>
           <div class="modes">
             <button class="mode m-week" type="button" id="btn-week-mode">
               <span class="ico">📅</span>
-              <span class="txt"><h3>Ôn theo tuần</h3><p>16 câu · khoảng 15 phút</p><span class="tag">2 buổi gộp 1 bài</span></span>
+              <span class="txt"><h3>Ôn theo tuần</h3></span>
               <span class="chev">›</span>
             </button>
             <button class="mode m-exam" type="button" id="btn-exam-tab">
               <span class="ico">📝</span>
-              <span class="txt"><h3>Ôn thi</h3><p>4 kỳ · khối 6–9</p><span class="tag">GK1 · CK1 · GK2 · CK2</span></span>
+              <span class="txt"><h3>Ôn thi</h3></span>
               <span class="chev">›</span>
             </button>
           </div>
           <p id="mode-hint" class="player-note" style="text-align:center;font-weight:700;margin-top:12px"></p>
-          <p class="score-info">🎯 Mỗi bài tính thang điểm <b>10</b> · trả lời nhanh và đúng liên tiếp được cộng <b>điểm thưởng 🔥</b> và <b>sao ⭐</b></p>
           <div class="quick-grid">
             <button class="btn-ghost shop-home-btn" id="btn-shop-home" type="button">🛍️ Cửa hàng vật phẩm</button>
             <button class="btn-ghost" id="btn-rank" type="button" aria-expanded="false" aria-controls="rank-panel">🏆 Xếp hạng lớp em ▾</button>
             <button class="btn-ghost" id="btn-mine" type="button">📊 Kết quả của em</button>
             <button class="btn-ghost" id="btn-invite-home" type="button">💌 Mời bạn chơi</button>
-            <button class="btn-ghost" id="btn-quick-guide" type="button">📖 Hướng dẫn chơi</button>
           </div>
           <!-- BẢNG XẾP HẠNG đầy đủ: tab Lớp em / Khối em / Toàn trường / Thi đua lớp,
                chip lọc bài, bục huy chương top 3, dòng của em ghim rõ. Bộ lọc
                select cũ giữ trong "Bộ lọc thêm" để không mất chức năng nào. -->
           <div id="rank-panel" class="rank-panel hidden" aria-live="polite">
             <h3 style="margin:2px 0 4px">🏆 Bảng xếp hạng thi đua</h3>
-            <p class="rank-note">Bảng này chỉ tính kết quả đã lưu <b>trên máy đang xem</b> — bạn nào chơi ở máy khác thì chưa có tên ở đây, chưa tự đồng bộ đâu nghen. Muốn lên bảng toàn trường thì chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối rồi gửi mã cho thầy nhé!</p>
             <div class="rank-tabs" id="rank-tabs" role="tablist" aria-label="Phạm vi xếp hạng">
               <button class="rank-tab" type="button" data-rank-tab="class">Lớp em</button>
               <button class="rank-tab" type="button" data-rank-tab="grade">Khối em</button>
@@ -1457,7 +1524,7 @@
             <div id="rank-pinned"></div>
             <div id="rank-list"></div>
             <details class="rank-more-filters">
-              <summary>⚙️ Bộ lọc thêm (khối / lớp / bài / số bạn hiển thị)</summary>
+              <summary>⚙️ Bộ lọc thêm</summary>
               <div class="rank-filters">
                 <div class="rank-field"><label for="rank-grade">Khối</label><select id="rank-grade" class="rank-select"></select></div>
                 <div class="rank-field"><label for="rank-cls">Lớp</label><select id="rank-cls" class="rank-select"></select></div>
@@ -1466,7 +1533,6 @@
               </div>
             </details>
           </div>
-          <p class="footer">Game Math · Toán 6 – 9 · THCS Hồ Văn Long<br>Bấm nút <b>?</b> góc trên để xem hướng dẫn chơi 📖</p>
           <details class="teacher-zone">
             <summary>👨‍🏫 Dành cho thầy ▾</summary>
             <div class="tz-btns">
@@ -1485,7 +1551,6 @@
               <button class="btn-back" id="btn-back-home" type="button">⬅️ Đổi khối</button>
               <h2 id="week-title">📗 Toán 7</h2>
             </div>
-            <p style="color:var(--ink-soft);margin:0 0 16px;line-height:1.5">Mỗi tuần có <b>một bài ôn 16 câu</b> gộp cả 2 buổi bồi dưỡng (khoảng 15 phút, thời gian từng câu theo độ khó). Bấm vào tuần để chơi ngay, tuần nào ghi <b>“Sắp có”</b> là thầy chưa đưa câu hỏi lên nghen.</p>
             <div class="week-note hidden" id="week-note"></div>
             <div id="week-list"></div>
             <div id="week-board"></div>
@@ -1501,7 +1566,6 @@
               <button class="btn-back" id="btn-back-home-exam" type="button">⬅️ Trang chủ</button>
               <h2>📝 Tab Ôn thi</h2>
             </div>
-            <p style="color:var(--ink-soft);margin:0 0 16px;line-height:1.5">Tab ôn thi riêng, khác với bài ôn theo tuần: 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b>. Mỗi kỳ có khối <b>6, 7, 8, 9</b>; mỗi lượt rút <b>12 câu trong 15 phút</b>, thang điểm 10. Bấm vào khối để chơi ngay; mục nào ghi <b>“Sắp có”</b> là thầy chưa đưa đề lên nghen. Có thêm mục 📖 <b>Lý thuyết CK1</b> (khối 7, 8, 9) để đọc nhanh lý thuyết trước khi làm đề.</p>
             <div class="week-note hidden" id="exam-note"></div>
             <div id="exam-list"></div>
           </div>
@@ -1557,9 +1621,7 @@
       <!-- END -->
       <section id="screen-end" class="hidden">
         <div class="end-card">
-          <p class="cr-eyebrow">Trường THCS Hồ Văn Long · Tổ Toán</p>
           <h2 class="cr-title" id="end-title">Hoàn thành!</h2>
-          <p class="cr-en-sub">Round complete — great job!</p>
           <div class="cr-hero">
             <div class="cr-ring-wrap" id="cr-ring-wrap" role="img" aria-label="Điểm 0 trên 10">
               <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -1587,26 +1649,26 @@
             <div class="cr-stat">
               <div class="cr-stat-icon cr-stat-icon--blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
               <div class="cr-stat-v" id="stat-correct">0/16</div>
-              <div class="cr-stat-k">Câu đúng<br>Correct</div>
+              <div class="cr-stat-k">Câu đúng</div>
             </div>
             <div class="cr-stat">
               <div class="cr-stat-icon cr-stat-icon--amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
               <div class="cr-stat-v" id="stat-streak">0</div>
-              <div class="cr-stat-k">Chuỗi dài nhất<br>Best streak</div>
+              <div class="cr-stat-k">Chuỗi dài nhất</div>
             </div>
             <div class="cr-stat">
               <div class="cr-stat-icon cr-stat-icon--pink" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
               <div class="cr-stat-v" id="stat-bonus">+0</div>
-              <div class="cr-stat-k">Điểm thưởng<br>Bonus</div>
+              <div class="cr-stat-k">Điểm thưởng</div>
             </div>
           </div>
           <div class="bonus-split" id="bonus-split" aria-label="Chi tiết điểm thưởng">
-            <div class="bs-cell"><div class="bs-v" id="bonus-speed">+0</div><div class="bs-k">⚡ Bonus tốc độ<br>trả lời càng nhanh càng nhiều</div></div>
-            <div class="bs-cell"><div class="bs-v" id="bonus-streak">+0</div><div class="bs-k">🔥 Bonus chuỗi đúng<br>đúng liên tiếp càng dài càng nhiều</div></div>
+            <div class="bs-cell"><div class="bs-v" id="bonus-speed">+0</div><div class="bs-k">⚡ Bonus tốc độ</div></div>
+            <div class="bs-cell"><div class="bs-v" id="bonus-streak">+0</div><div class="bs-k">🔥 Bonus chuỗi</div></div>
           </div>
           <div class="shop-end-box hidden" id="shop-end-box" aria-live="polite"></div>
           <section class="cr-breakdown hidden" id="end-breakdown" aria-labelledby="cr-bd-title">
-            <h2 id="cr-bd-title">Chi tiết từng dạng câu<span class="en">Breakdown by question type</span></h2>
+            <h2 id="cr-bd-title">Chi tiết từng dạng câu</h2>
             <div id="cr-bd-rows"></div>
           </section>
           <div class="cr-actions">
@@ -1634,11 +1696,9 @@
             <button class="btn-back" id="btn-shop-back" type="button">⬅️ Trang chủ</button>
             <h2>🛍️ Cửa hàng vật phẩm</h2>
           </div>
-          <p class="shop-intro">Chơi bài kiếm <b>bonus tốc độ + bonus chuỗi</b>, bonus tự vào ví của em. Dùng bonus mua khung avatar, màu tên, huy hiệu, nền thẻ, phụ kiện cho cú và hiệu ứng chuỗi nè!</p>
           <div class="shop-wallet" id="shop-wallet" aria-live="polite"></div>
-          <div class="shop-rule" id="shop-rule">⚖️ <b>Luật kiếm bonus: Mỗi bài mỗi ngày chỉ tính bonus của lượt tốt nhất trong ngày.</b> Chơi lại cùng một bài trong ngày, ví chỉ cộng thêm phần vượt qua lượt tốt nhất hôm nay của bài đó — chơi lại bài dễ nhiều lần cũng không giàu lên được đâu nghen! Muốn kiếm thêm, em hãy thử bài khác hoặc chờ sang ngày mới. Lượt luyện lại câu sai không cộng bonus vào ví.</div>
-          <div class="shop-limit">📌 <b>Ví và vật phẩm chỉ lưu trên máy đang chơi</b> (theo họ tên + lớp của em trên máy này). Đổi máy hoặc xóa dữ liệu trình duyệt là ví và đồ sẽ mất, bạn bè chơi ở máy khác cũng chưa thấy đồ của em đâu nghen.</div>
-          <div style="margin-top:12px"><button class="btn-ghost" id="btn-shop-goto-profile" type="button" style="margin:0">👤 Ghi / đổi họ tên + lớp</button></div>
+          <div class="shop-rule" id="shop-rule">⚖️ Mỗi bài mỗi ngày chỉ tính bonus lượt tốt nhất · ví + đồ chỉ lưu trên máy này.</div>
+          <div style="margin-top:12px;text-align:center"><button class="btn-ghost" id="btn-shop-goto-profile" type="button" style="margin:0">👤 Ghi / đổi họ tên + lớp</button></div>
           <div class="shop-msg hidden" id="shop-msg" aria-live="polite"></div>
           <div id="shop-groups"></div>
           <div class="shop-ledger" id="shop-ledger"></div>
@@ -1651,7 +1711,6 @@
             <button class="btn-back" id="btn-mine-back" type="button">⬅️ Trang chủ</button>
             <h2>📊 Kết quả của em</h2>
           </div>
-          <p style="color:var(--ink-soft);margin:0 0 14px;line-height:1.5">Lịch sử các lượt em đã chơi trên máy này. Muốn lưu điểm theo tên thì nhập họ tên ở trang chính trước khi chơi nghen!</p>
           <div id="mine-list"></div>
         </div>
       </section>
@@ -1664,7 +1723,6 @@
             <button class="btn-back" id="btn-rank-back" type="button">⬅️ Trang chủ</button>
             <h2>🏆 Bảng xếp hạng thi đua</h2>
           </div>
-          <p class="rank-note">Bảng xếp hạng giờ nằm ngay ở trang chủ — bấm nút “🏆 Bảng xếp hạng thi đua” để xem nhé!</p>
         </div>
       </section>
       <!-- TEACHER SUMMARY (V2) -->
@@ -1674,10 +1732,11 @@
             <button class="btn-back" id="btn-teacher-back" type="button">⬅️ Trang chủ</button>
             <h2>📊 Bảng tổng kết cho thầy</h2>
           </div>
-          <p style="color:var(--ink-soft);margin:0 0 6px;line-height:1.5">Kết quả các lượt chơi <b>đã lưu trên máy này</b> (máy khác không thấy). Thầy bấm <b>Xuất file CSV</b> để lấy bảng về máy, hoặc nhờ học sinh bấm <b>Sao chép kết quả</b> ở màn hình cuối rồi gửi vào nhóm Zalo lớp.</p>
+          <div id="teacher-auth-bar" class="teacher-auth-bar"></div>
+          <p style="color:var(--ink-soft);margin:0 0 6px;line-height:1.5">Mục <b>Thống kê</b> đọc số liệu <b>máy chủ Firebase theo thời gian thực</b> — mọi lượt chơi của học sinh/khách tự gửi lên, thầy không cần gom tay. Các bảng phía dưới (tổng kết, xếp hạng thầy, quản trị) vẫn là dữ liệu <b>trên máy này</b> + mã GM2 thầy đã nhập, dùng làm dự phòng.</p>
           <div class="import-box" style="margin-bottom:14px">
             <label for="teacher-search">🔍 Tìm học sinh</label>
-            <input id="teacher-search" class="t-search-input" type="text" placeholder="Gõ tên học sinh hoặc mã định danh (10 chữ số)…" autocomplete="off" />
+            <input id="teacher-search" class="t-search-input" type="text" placeholder="Gõ tên học sinh…" autocomplete="off" />
             <div id="teacher-search-result" style="margin-top:10px"></div>
           </div>
           <div id="teacher-stats"></div>
@@ -1693,7 +1752,7 @@
           </div>
           <div class="import-box" style="margin-top:14px">
             <label>📥 Nhập danh sách lớp (Excel / CSV)</label>
-            <p class="roster-note">App đã có sẵn danh sách mặc định <b>244 học sinh 5 lớp</b> (7/11, 7/20, 8/13, 8/15, 8/18) kèm mã định danh. Thầy chọn file Excel (.xlsx) hoặc CSV có các cột <b>Mã số HS</b>, <b>Họ tên</b>, <b>Lớp</b> để <b>thay</b> danh sách này (mã định danh trong file sẽ tự gắn vào kết quả khi thầy nhập mã GM2 của học sinh).</p>
+            <p class="roster-note">App đã có sẵn danh sách mặc định <b>244 học sinh 5 lớp</b> (7/11, 7/20, 8/13, 8/15, 8/18) gồm họ tên + lớp. Thầy chọn file Excel (.xlsx) hoặc CSV có các cột <b>Họ tên</b>, <b>Lớp</b> để <b>thay</b> danh sách này.</p>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">
               <input type="file" id="roster-file" accept=".xlsx,.csv" />
               <span id="roster-msg" style="font-weight:600"></span>
@@ -1704,7 +1763,7 @@
               <button class="btn-ghost" id="btn-roster-clear" type="button">🗑️ Xóa danh sách lớp</button>
             </div>
           </div>
-          <!-- KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy — màn này chỉ mở được sau khi nhập đúng mã PIN) -->
+          <!-- KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy — màn này chỉ mở sau đăng nhập Google của thầy) -->
           <div class="import-box admin-box" id="admin-box">
             <label>🔐 Quản trị dữ liệu (chỉ thầy)</label>
             <p class="roster-note">Các thao tác dưới đây <b>xóa / thay dữ liệu thật trên máy này</b>. Mỗi lần bấm xóa đều hiện rõ sẽ xóa cái gì — thầy kiểm tra kỹ rồi mới bấm xác nhận. Học sinh mở link chơi <b>không thấy</b> khu vực này.</p>
@@ -1713,11 +1772,11 @@
             <div id="admin-student-results"></div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
               <button class="btn-danger" id="btn-admin-clear-all" type="button">🗑️ Xóa TOÀN BỘ kết quả</button>
-              <button class="btn-ghost" id="btn-admin-change-pin" type="button">🔑 Đổi mã PIN</button>
+              <button class="btn-ghost js-teacher-signout" type="button">🚪 Đăng xuất tài khoản thầy</button>
             </div>
             <h3 style="margin:16px 0 6px">📥 Dán danh sách lớp mới</h3>
-            <p class="roster-note">Dán danh sách mới để <b>thay</b> danh sách đang dùng. Dòng đầu là tiêu đề (<b>Mã số HS, Họ tên, Lớp</b>), mỗi em một dòng, các cột cách nhau bằng dấu phẩy hoặc Tab. Thầy xem trước số lượng rồi mới bấm xác nhận thay.</p>
-            <textarea id="admin-roster-paste" rows="4" placeholder="Mã số HS, Họ tên, Lớp&#10;8751425269, Nguyễn Hữu Đức, 8/18&#10;7942093197, Nguyễn Minh Khang, 8/18"></textarea>
+            <p class="roster-note">Dán danh sách mới để <b>thay</b> danh sách đang dùng. Dòng đầu là tiêu đề (<b>Họ tên, Lớp</b>), mỗi em một dòng, các cột cách nhau bằng dấu phẩy hoặc Tab. Thầy xem trước số lượng rồi mới bấm xác nhận thay.</p>
+            <textarea id="admin-roster-paste" rows="4" placeholder="Họ tên, Lớp&#10;Nguyễn Văn A, 8/18&#10;Trần Thị B, 8/18"></textarea>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
               <button class="btn-check" id="btn-admin-roster-paste" type="button">👀 Xem trước rồi thay danh sách</button>
               <span id="admin-roster-paste-msg" style="font-weight:600"></span>
@@ -1751,17 +1810,26 @@
           <h2>📖 Hướng dẫn chơi</h2>
           <button class="close" data-close aria-label="Đóng">✕</button>
         </div>
-        <p class="intro">Đọc nhanh 1 phút là chơi được ngay. Chúc em ôn bài vui! 🎮</p>
-        <div class="tip"><span class="t-ico">👆</span><p><b>Đọc câu hỏi rồi chạm vào một đáp án</b> em cho là đúng.</p></div>
-        <div class="tip"><span class="t-ico">⚡</span><p><b>Trả lời càng nhanh điểm càng cao</b> — đúng được 100 điểm, cộng thêm điểm tốc độ!</p></div>
-        <div class="tip"><span class="t-ico">📅</span><p><b>Bài ôn theo tuần có 16 câu</b> gộp cả 2 buổi của tuần, gồm 3 dạng: trắc nghiệm 4 đáp án, đúng/sai và trả lời ngắn (gõ đáp án vào ô trống). Thời gian tính theo độ khó của từng câu (hiện rõ trên mỗi câu): <b>Nhận biết 45 giây, Thông hiểu 1 phút, Vận dụng 1 phút 30 giây</b> — cả bài khoảng 15 phút. Hết giờ câu nào thì câu đó 0 điểm và game tự chuyển sang câu tiếp theo.</p></div>
-        <div class="tip"><span class="t-ico">⏰</span><p><b>Thanh thời gian</b> chạy dọc ở bên trái màn hình, <b>thanh tiến trình</b> chạy dọc ở bên phải (trên điện thoại dọc, hai thanh tự chuyển thành thanh ngang gọn ở phía trên), còn 15 giây cuối của mỗi câu sẽ có <b>tiếng bíp đếm ngược</b>.</p></div>
-        <div class="tip"><span class="t-ico">🔲</span><p><b>Đáp án A B C D xếp thành 2 cột</b> cho gọn trong một màn hình, khỏi phải cuộn xuống mới thấy hết.</p></div>
-        <div class="tip"><span class="t-ico">🔥</span><p><b>Đúng liên tiếp để giữ chuỗi lửa</b>, mỗi câu đúng tiếp theo cộng thêm điểm chuỗi.</p></div>
-        <div class="tip"><span class="t-ico">🎯</span><p><b>Điểm tính theo thang 10</b> — làm đúng hết là tròn 10 điểm!</p></div>
-        <div class="tip"><span class="t-ico">🔀</span><p><b>Bài ôn tuần</b> mỗi lượt <b>trộn thứ tự câu hỏi và vị trí đáp án</b> — chơi lại nhiều lần không sợ thuộc thứ tự hay vị trí! <b>Tab Ôn thi</b> mỗi lượt cũng rút câu hỏi mới từ ngân hàng của kỳ đó.</p></div>
-        <div class="tip"><span class="t-ico">📝</span><p><b>Tab Ôn thi</b> là mục riêng, khác với bài ôn theo tuần: có 4 kỳ thi — <b>giữa kì 1, cuối kì 1, giữa kì 2, cuối kì 2</b> — mỗi kỳ có khối <b>6, 7, 8, 9</b>, mỗi lượt rút <b>12 câu trong 15 phút</b> từ ngân hàng câu hỏi của kỳ đó.</p></div>
-        <div class="tip"><span class="t-ico">💡</span><p><b>Sai cũng không sao</b> — game sẽ hiện đáp án đúng kèm giải thích để em nhớ bài.</p></div>
+        <div class="guide-sec">🎮 Cách chơi</div>
+        <div class="tip"><span class="t-ico">👤</span><p><b>Ghi họ tên + lớp</b> ở trang chủ trước khi chơi để lưu kết quả, lên bảng xếp hạng và mở ví bonus. Kết quả mỗi lượt tự gửi về máy thầy.</p></div>
+        <div class="tip"><span class="t-ico">👆</span><p><b>Đọc câu hỏi rồi chạm vào một đáp án</b> em cho là đúng. Câu trả lời ngắn thì gõ đáp án vào ô trống: dấu phẩy hay dấu chấm thập phân đều được (7,8 hay 7.8), cần ký hiệu toán thì bấm nút √, ², ³, π, /, ±, °.</p></div>
+        <div class="tip"><span class="t-ico">⏰</span><p><b>Mỗi câu có thời gian riêng</b> theo độ khó: Nhận biết 45 giây, Thông hiểu 1 phút, Vận dụng 1 phút 30 giây. Hết giờ thì câu đó 0 điểm — em đọc giải thích rồi tự bấm <b>Câu tiếp theo</b>, game không tự nhảy câu.</p></div>
+        <div class="tip"><span class="t-ico">💡</span><p><b>Sai cũng không sao</b> — game hiện đáp án đúng kèm giải thích ngay bên dưới để em nhớ bài.</p></div>
+        <div class="guide-sec">📅 Ôn theo tuần · 📝 Ôn thi</div>
+        <div class="tip"><span class="t-ico">📅</span><p><b>Ôn theo tuần:</b> mỗi tuần một bài <b>16 câu</b> gộp cả 2 buổi, khoảng 15 phút, gồm trắc nghiệm, đúng/sai và trả lời ngắn. Mỗi lượt trộn thứ tự câu và vị trí đáp án. Tuần ghi <b>“Sắp có”</b> là thầy chưa đưa câu hỏi lên.</p></div>
+        <div class="tip"><span class="t-ico">📝</span><p><b>Ôn thi:</b> 4 kỳ — giữa kỳ 1, cuối kỳ 1, giữa kỳ 2, cuối kỳ 2 — mỗi kỳ có Toán 6, 7, 8, 9. Mỗi lượt rút <b>12 câu trong 15 phút</b>, thang điểm 10. Riêng cuối kỳ 1: cả 4 khối đều có đề, mỗi khối 4 đề tham khảo trong đề cương của tổ Toán, mỗi lượt rút ngẫu nhiên 12 câu.</p></div>
+        <div class="tip"><span class="t-ico">📖</span><p><b>Lý thuyết CK1</b> (Toán 7, 8, 9) ở đầu tab Ôn thi: đọc nhanh lý thuyết trước khi làm đề.</p></div>
+        <div class="guide-sec">🎯 Điểm · 🔥 Chuỗi · ⭐ Sao</div>
+        <div class="tip"><span class="t-ico">🎯</span><p><b>Điểm thang 10</b> — đúng hết là tròn 10. Trả lời nhanh được <b>bonus tốc độ</b>, đúng liên tiếp giữ <b>chuỗi lửa 🔥</b> được <b>bonus chuỗi</b> và <b>sao ⭐</b>. Bonus vào ví để mua đồ trong cửa hàng.</p></div>
+        <div class="guide-sec">🏆 Xếp hạng · 💌 Mời bạn · 📩 Mã gửi thầy</div>
+        <div class="tip"><span class="t-ico">🏆</span><p><b>Bảng xếp hạng</b> chỉ tính kết quả đã lưu <b>trên máy đang xem</b> — bạn chơi ở máy khác chưa có tên ở đây, chưa tự đồng bộ. Thi đua lớp tính theo điểm trung bình các lượt trên máy này.</p></div>
+        <div class="tip"><span class="t-ico">📩</span><p>Chơi xong bấm <b>Chia sẻ kết quả cho thầy</b> ở màn hình cuối, gửi mã <b>GM2</b> cho thầy để thầy gom điểm của cả lớp.</p></div>
+        <div class="tip"><span class="t-ico">💌</span><p><b>Mời bạn chơi:</b> bấm nút mời bạn để gửi link thách đấu — bạn mở link là chơi đúng bài đó và so điểm với em.</p></div>
+        <div class="guide-sec">🛍️ Cửa hàng vật phẩm</div>
+        <div class="tip"><span class="t-ico">🛍️</span><p>Bonus tự vào ví của em (theo họ tên + lớp). Dùng bonus mua khung avatar, màu tên, huy hiệu, nền thẻ, phụ kiện cho cú và hiệu ứng chuỗi. Mỗi nhóm trang bị một món, đổi qua lại hoặc gỡ ra đều miễn phí.</p></div>
+        <div class="tip"><span class="t-ico">⚖️</span><p><b>Luật kiếm bonus:</b> mỗi bài mỗi ngày chỉ tính bonus của lượt tốt nhất trong ngày — chơi lại cùng bài, ví chỉ cộng phần vượt qua lượt tốt nhất hôm nay. Muốn kiếm thêm, thử bài khác hoặc chờ sang ngày mới. Lượt luyện lại câu sai không cộng bonus vào ví.</p></div>
+        <div class="tip"><span class="t-ico">📌</span><p><b>Ví và vật phẩm chỉ lưu trên máy đang chơi.</b> Đổi máy hoặc xóa dữ liệu trình duyệt là ví và đồ sẽ mất, bạn ở máy khác cũng chưa thấy đồ của em.</p></div>
+        <div class="tip"><span class="t-ico">🦉</span><p>Chạm vào cú ở trang chủ — mỗi lần chạm là một trò mới!</p></div>
         <button class="save-btn" data-close>Đã hiểu, chơi thôi! 🎮</button>
       </div>
     </div>
@@ -1781,253 +1849,252 @@
     /* Danh sách lớp mặc định (Khối 6 — đặt sớm để gmv2Init dùng được):
        244 học sinh 5 lớp (7/11: 48, 7/20: 49, 8/13: 49, 8/15: 48, 8/18: 50),
        lấy từ 5 file điểm GK1, ĐÃ BỎ 1 em 7/20 nghỉ luôn.
-       Mỗi em: [mã định danh Bộ GD&ĐT (10 chữ số), họ tên, lớp, ngày sinh].
-       Mã định danh + ngày sinh CHỈ hiện ở bảng tổng kết phía thầy, KHÔNG hiện ở mặt học sinh. */
+       Mỗi em: [họ tên, lớp] — chỉ để gợi ý chọn tên khi chơi. */
     var GMV2_ROSTER_DEFAULT = [
-["4624418026", "Lê Nguyễn Hoàng Anh", "7/11", "25/01/2014"],
-["7951935079", "Nguyễn Duy Anh", "7/11", "04/09/2014"],
-["7925838390", "Nguyễn Phan Quỳnh Anh", "7/11", "20/03/2014"],
-["7951849891", "Trần Nguyễn Minh Anh", "7/11", "23/06/2014"],
-["7941069907", "Lê Gia Bảo", "7/11", "21/05/2014"],
-["7951008723", "Huỳnh Tuyết Cầm", "7/11", "22/02/2014"],
-["5150486344", "Lê Thanh Chí", "7/11", "03/10/2014"],
-["7525680891", "Nguyễn Thành Danh", "7/11", "19/09/2014"],
-["8226887140", "Nguyễn Tiến Dũng", "7/11", "03/06/2014"],
-["7939476776", "Trần Thạch Văn Tài Em", "7/11", "09/10/2013"],
-["8471222623", "Ngô Nguyễn Ngọc Hân", "7/11", "05/04/2014"],
-["7951850372", "Trịnh Ngọc Hiếu", "7/11", "07/03/2014"],
-["8753165938", "Nguyễn Ngọc Chiến Huy", "7/11", "17/03/2014"],
-["4094639941", "Hồ Sỹ Duy Hưng", "7/11", "20/08/2014"],
-["7951756987", "Huỳnh Phạm Bảo Khanh", "7/11", "26/06/2014"],
-["7953169086", "Phạm Bảo Khánh", "7/11", "10/10/2014"],
-["9251877311", "Nguyễn Văn Đăng Khôi", "7/11", "03/08/2014"],
-["7937845639", "Nguyễn Cao Mỹ Kim", "7/11", "20/08/2014"],
-["2459525517", "Vũ Trí Tùng Lâm", "7/11", "14/07/2013"],
-["7953165946", "Phạm Hoàng Minh", "7/11", "21/10/2014"],
-["9453165264", "Thái Thị Mỹ", "7/11", "10/08/2014"],
-["7951850480", "Nguyễn Ngọc Khả Ngân", "7/11", "16/04/2014"],
-["7951850089", "Trần Hoàng Phương Nghi", "7/11", "01/03/2014"],
-["7951850224", "Nguyễn Thiện Nhân", "7/11", "15/11/2014"],
-["7951850167", "Nguyễn Nhật", "7/11", "02/06/2014"],
-["7944331692", "Nguyễn Ngọc An Nhiên", "7/11", "27/11/2014"],
-["7951849572", "Phan Lê Thảo Như", "7/11", "17/10/2014"],
-["7951849846", "Huỳnh Nhất Phi", "7/11", "02/04/2014"],
-["7950313979", "Dương Minh Vĩnh Phúc", "7/11", "20/09/2014"],
-["7951849989", "Hoàng Thị Mai Phương", "7/11", "17/08/2014"],
-["7951850348", "Phạm Như Quỳnh", "7/11", "28/01/2014"],
-["7926570367", "Nguyễn Phú Hoàng Sơn", "7/11", "28/05/2014"],
-["7952885375", "Trương Tấn Tài", "7/11", "15/10/2014"],
-["4444418346", "Trần Đức Thành", "7/11", "23/11/2014"],
-["7950643718", "Huỳnh Thanh Thảo", "7/11", "09/06/2014"],
-["7933484586", "Mạch Quốc Thắng", "7/11", "27/01/2014"],
-["7951849920", "Đoàn Lê Quốc Thiên", "7/11", "01/12/2014"],
-["7952889205", "Mạch Quốc Thịnh", "7/11", "27/01/2014"],
-["7951850100", "Nguyễn Thái Thuận", "7/11", "16/10/2014"],
-["4526722377", "Nguyễn Thị Anh Thư", "7/11", "01/04/2014"],
-["7941843657", "Phạm Minh Tiến", "7/11", "16/08/2014"],
-["7951849783", "Thái Ngọc Trân", "7/11", "05/07/2014"],
-["5283454201", "Bùi Lê Ngọc Trinh", "7/11", "12/05/2014"],
-["4953171420", "Nguyễn Thành Tú", "7/11", "05/10/2014"],
-["9353250120", "Nguyễn Minh Bích Tuyền", "7/11", "26/11/2014"],
-["9353165277", "Bùi Thị Thảo Vy", "7/11", "15/08/2014"],
-["7924996112", "Triệu Yến Vy", "7/11", "25/04/2014"],
-["7951850180", "Nguyễn Ngọc Như Ý", "7/11", "30/06/2014"],
-["7951850024", "Lê Thị Phương Anh", "7/20", "27/05/2014"],
-["7951850018", "Nguyễn Ngọc Minh Anh", "7/20", "27/12/2014"],
-["7952885367", "Nguyễn Thiên Bảo", "7/20", "06/09/2014"],
-["7951850194", "Phạm Ngọc Bảo Châu", "7/20", "02/09/2014"],
-["7951850277", "Phạm Nguyễn Linh Chi", "7/20", "22/10/2014"],
-["5655488515", "Huỳnh Đoàn Chí", "7/20", "25/04/2014"],
-["7955488686", "Đào Trí Dĩnh", "7/20", "30/04/2014"],
-["8942351064", "Trần Chí Dũng", "7/20", "07/11/2014"],
-["8025838504", "Lê Phương Duy", "7/20", "07/05/2014"],
-["8942353594", "Nguyễn Lập Đức", "7/20", "22/12/2014"],
-["7953252784", "Phan Thanh Hiền", "7/20", "15/04/2014"],
-["7951850033", "Trần Thị Ngọc Hiền", "7/20", "09/09/2014"],
-["7941844359", "Mạc Phạm Gia Huy", "7/20", "21/08/2014"],
-["8290776974", "Nguyễn Thị Kim Hương", "7/20", "18/09/2014"],
-["7954518212", "Nguyễn Trần Tuấn Khải", "7/20", "18/02/2014"],
-["8626722523", "Dương Hoàng Khang", "7/20", "02/09/2014"],
-["7951850475", "Lê Hoàng Duy Khang", "7/20", "29/06/2014"],
-["7941012334", "Võ Trần Đăng Khoa", "7/20", "25/03/2014"],
-["7951850331", "Hà Đăng Khôi", "7/20", "08/11/2014"],
-["7951850289", "Nguyễn Anh Khôi", "7/20", "16/10/2014"],
-["8276162162", "Phạm Thụy Ngọc Lan", "7/20", "06/12/2014"],
-["2588770392", "Trần Thị Linh", "7/20", "21/04/2013"],
-["5151163537", "Võ Phạm Phi Long", "7/20", "07/11/2014"],
-["7951850260", "Nguyễn Anh Minh", "7/20", "05/05/2014"],
-["8452886208", "Trần Công Minh", "7/20", "04/10/2014"],
-["7951850262", "Nguyễn Lê Trà My", "7/20", "15/09/2014"],
-["8350746381", "Nguyễn Tường Phương Nghi", "7/20", "26/05/2014"],
-["8224427779", "Nguyễn Việt Bảo Ngọc", "7/20", "05/10/2014"],
-["7951850222", "Phạm Thị Mỹ Ngọc", "7/20", "10/09/2013"],
-["7950643751", "Nguyễn Danh Nhân", "7/20", "18/02/2014"],
-["7948454043", "Trần Nguyễn Bảo Nhân", "7/20", "26/10/2014"],
-["7914540280", "Võ Thị Bảo Như", "7/20", "13/06/2013"],
-["8225499285", "Nguyễn Thành Phát", "7/20", "14/06/2013"],
-["4253165950", "Nguyễn Trọng Phát", "7/20", "21/10/2014"],
-["7951850394", "Huỳnh Quí Phước", "7/20", "05/04/2014"],
-["3570538992", "Lã Thị Hà Phương", "7/20", "21/09/2013"],
-["8753252802", "Trịnh Hồng Xuân Quỳnh", "7/20", "24/08/2014"],
-["3623960425", "Bùi Hoàng Sơn", "7/20", "17/02/2014"],
-["7936862847", "Phạm Nguyễn Hữu Tài", "7/20", "12/04/2014"],
-["7951850502", "Bùi Chí Thiện", "7/20", "27/01/2014"],
-["7951850445", "Trần Hưng Thịnh", "7/20", "23/06/2014"],
-["7951850350", "Phạm Thị Mỹ Tiên", "7/20", "23/09/2014"],
-["7951850403", "Nguyễn Ngọc Bảo Trâm", "7/20", "19/03/2014"],
-["7939321056", "Đặng Lê Văn Trí", "7/20", "28/08/2013"],
-["7951850516", "Từ Hoàng Khánh Vân", "7/20", "04/07/2014"],
-["7924063244", "Lê Triệu Vy", "7/20", "28/05/2014"],
-["7971226075", "Nguyễn Ngọc Tường Vy", "7/20", "28/01/2013"],
-["7951850518", "Tạ Yến Vy", "7/20", "19/05/2014"],
-["7941843656", "Huỳnh Thị Như Ý", "7/20", "20/05/2014"],
-["7939316143", "Lê Viên Khả Ái", "8/13", "14/11/2013"],
-["7950644071", "Lê Thị Hoài Anh", "8/13", "12/11/2013"],
-["7940402094", "Lương Nguyễn Minh Anh", "8/13", "21/04/2013"],
-["7940163875", "Nguyễn Phương Anh", "8/13", "21/07/2013"],
-["4051642733", "Phạm Tuấn Anh", "8/13", "15/10/2013"],
-["7939316123", "Võ Nguyễn Phước Anh", "8/13", "23/04/2013"],
-["5278471711", "Nguyễn Thanh Bình", "8/13", "11/08/2013"],
-["7940402631", "Lương Nguyễn Minh Châu", "8/13", "21/04/2013"],
-["8012037407", "Nguyễn Đặng Hoàng Dung", "8/13", "26/04/2013"],
-["7939770762", "Phan Bảo Duy", "8/13", "08/10/2013"],
-["7951850588", "Nguyễn Thảo Duyên", "8/13", "25/03/2012"],
-["7939476747", "Trương Thành Đạt", "8/13", "14/02/2013"],
-["8224523086", "Võ Quốc Hào", "8/13", "13/08/2012"],
-["7939320610", "Võ Dương Hồng", "8/13", "09/08/2013"],
-["0138299384", "Đào Quang Hưng", "8/13", "17/08/2013"],
-["7950644117", "Huỳnh Thị Ngọc Hương", "8/13", "22/01/2013"],
-["7939476812", "Nguyễn Tuấn Khang", "8/13", "12/10/2013"],
-["7925125740", "Trần Gia Khiêm", "8/13", "10/08/2013"],
-["7948400498", "Nguyễn Trần Anh Khôi", "8/13", "13/07/2013"],
-["7950643974", "Nguyễn Phạm Thiên Kim", "8/13", "19/05/2013"],
-["7939316453", "Nguyễn Thị Ngọc Lan", "8/13", "03/09/2013"],
-["7923595774", "Đồng Quý Lâm", "8/13", "01/07/2013"],
-["7983309090", "Nguyễn Tấn Long", "8/13", "23/03/2012"],
-["7940401750", "Phan Hoàng Minh", "8/13", "11/05/2013"],
-["7939328967", "Danh Thị Diễm My", "8/13", "04/12/2013"],
-["7938870188", "Nguyễn Huỳnh Bảo Ngọc", "8/13", "09/02/2013"],
-["7983309217", "Lê Thanh Nhả", "8/13", "27/02/2013"],
-["2439476891", "Phạm Long Nhật", "8/13", "04/02/2013"],
-["7940163975", "Cao Thị Nhi", "8/13", "08/08/2013"],
-["7939329003", "Bùi Thị Oanh", "8/13", "03/06/2013"],
-["8225495522", "Hồ Phạm Minh Phát", "8/13", "09/04/2013"],
-["7940164073", "Trương Nhật Phát", "8/13", "25/03/2013"],
-["7923480026", "Võ Hữu Phong", "8/13", "16/05/2012"],
-["7939320848", "Bùi Vĩnh Phúc", "8/13", "01/03/2013"],
-["7939316687", "Đinh Bích Phương", "8/13", "06/06/2013"],
-["7950644136", "Nguyễn Phan Minh Quân", "8/13", "16/04/2013"],
-["7939477057", "Nguyễn Mai Thảo Quyên", "8/13", "26/01/2013"],
-["7939316951", "Lý Đào Nhật Tân", "8/13", "26/06/2013"],
-["7914540288", "Nguyễn Trần Minh Thành", "8/13", "11/06/2013"],
-["7939316709", "Huỳnh Minh Thảo", "8/13", "21/03/2013"],
-["5402140369", "Trần Thanh Thảo", "8/13", "13/04/2012"],
-["7940164181", "Lâm Phú Thịnh", "8/13", "14/11/2013"],
-["7939997502", "Võ Ngô Thủy Tiên", "8/13", "21/10/2013"],
-["7939477223", "Nguyễn Thảo Trinh", "8/13", "24/10/2013"],
-["7924059717", "Nguyễn Thanh Trúc", "8/13", "06/08/2013"],
-["7950644029", "Hoàng Anh Tú", "8/13", "10/09/2013"],
-["5128013386", "Nguyễn Trúc Vy", "8/13", "21/09/2013"],
-["9468308560", "Phạm Thị Tường Vy", "8/13", "26/05/2012"],
-["7940164504", "Huỳnh Ngọc Yến", "8/13", "17/06/2013"],
-["4524730264", "Nguyễn Thị Hoài An", "8/15", "10/10/2013"],
-["7940163664", "Nguyễn Xuân An", "8/15", "25/06/2013"],
-["7940164576", "Nguyễn Như Quỳnh Anh", "8/15", "12/03/2013"],
-["2651642729", "Nguyễn Phương Anh", "8/15", "28/09/2013"],
-["7983861891", "Phạm Hoàng Anh", "8/15", "28/04/2013"],
-["7935258183", "Trần Lê Gia Bảo", "8/15", "28/09/2013"],
-["8243737599", "Trần Quốc Đại", "8/15", "13/01/2013"],
-["7939477728", "Bùi Trọng Đức", "8/15", "14/10/2013"],
-["7950644038", "Đỗ Quỳnh Giao", "8/15", "13/10/2013"],
-["7939477740", "Huỳnh Nguyễn Tri Giao", "8/15", "22/08/2013"],
-["8217413292", "Lý Thiện Hải", "8/15", "10/03/2013"],
-["7940163718", "Nguyễn Thị Kim Hân", "8/15", "11/10/2013"],
-["7950644001", "Nguyễn Phúc Hậu", "8/15", "01/11/2013"],
-["7959603362", "Thạch Hoàng Huy", "8/15", "20/03/2013"],
-["7939320658", "Phan Lê Quốc Khang", "8/15", "03/01/2013"],
-["8970274034", "Đặng Phạm Nhã Khanh", "8/15", "16/04/2012"],
-["7939316420", "Nguyễn Hoàng Gia Khánh", "8/15", "18/10/2013"],
-["7931807631", "Nguyễn Huỳnh Đăng Khoa", "8/15", "05/05/2013"],
-["7925118986", "Trương Anh Khoa", "8/15", "08/08/2013"],
-["7950644087", "Hoàng Thị Khánh Linh", "8/15", "04/10/2013"],
-["7939328938", "Lưu Võ Đức Lộc", "8/15", "04/06/2013"],
-["7924542528", "Nguyễn Tiến Lợi", "8/15", "31/05/2012"],
-["7939476970", "Đỗ Hoàng Trúc Mai", "8/15", "15/11/2013"],
-["8324571082", "Đinh Đoàn Duy Minh", "8/15", "28/08/2013"],
-["7902462636", "Trì Gia Mỹ", "8/15", "26/12/2013"],
-["7923299722", "Nguyễn Nhật Nam", "8/15", "15/08/2013"],
-["7939477026", "Lê Thiệu Thảo Ngọc", "8/15", "21/02/2013"],
-["7940163977", "Phạm Chí Nguyên", "8/15", "16/03/2013"],
-["7939320817", "Nguyễn Huỳnh Như", "8/15", "06/10/2013"],
-["7922865091", "Trần Tiến Phát", "8/15", "17/07/2013"],
-["8951425309", "Trần Lê Hoài Phong", "8/15", "05/10/2012"],
-["4523734530", "Nguyễn Như Quang", "8/15", "26/04/2013"],
-["7939320899", "Hồ Hữu Minh Quân", "8/15", "09/07/2013"],
-["7939477066", "Lê Hoàng Quân", "8/15", "17/05/2013"],
-["9424699495", "Nguyễn Thị Phương Quyên", "8/15", "19/06/2013"],
-["9542954352", "Phạm Thúy Quỳnh", "8/15", "16/12/2013"],
-["5476185653", "Phan Văn Thao", "8/15", "18/12/2012"],
-["7939477190", "Đôn Cường Thịnh", "8/15", "06/12/2013"],
-["7950644291", "Trần Kim Thư", "8/15", "01/03/2013"],
-["7935314782", "Trần Phương Hoài Thương", "8/15", "20/01/2013"],
-["7939477212", "Đào Ngọc Tiền", "8/15", "17/09/2013"],
-["7939477220", "Nguyễn Hoàng Bảo Trân", "8/15", "24/11/2013"],
-["7983309122", "Hứa Hoàng Tuấn", "8/15", "09/08/2012"],
-["7939477535", "Phan Thị Thanh Tuyết", "8/15", "10/06/2013"],
-["7914540247", "Hà Ngọc Cát Tường", "8/15", "07/12/2013"],
-["7939321149", "Trần Dỉ Tường", "8/15", "09/06/2013"],
-["7950965257", "Huỳnh Nguyễn Ngọc Vy", "8/15", "25/07/2013"],
-["7939321225", "Nguyễn Ngọc Như Ý", "8/15", "02/11/2013"],
-["7939476706", "Võ Nguyễn Khánh An", "8/18", "11/03/2013"],
-["7950643847", "Phan Lê Kim Anh", "8/18", "22/07/2013"],
-["7914540255", "Trần Phương Anh", "8/18", "28/08/2013"],
-["7939316677", "Võ Huỳnh Gia Bảo", "8/18", "04/07/2013"],
-["9440401305", "Trần Quốc Đạt", "8/18", "06/08/2013"],
-["7923490648", "Võ Tấn Đạt", "8/18", "10/12/2012"],
-["8751425269", "Nguyễn Hữu Đức", "8/18", "01/10/2012"],
-["9340401303", "Phan Ngô Gia Hào", "8/18", "08/06/2013"],
-["9251642738", "Nguyễn Ngọc Mỹ Hằng", "8/18", "09/06/2013"],
-["7939316331", "Hà Ngọc Gia Hân", "8/18", "10/11/2013"],
-["8951745355", "Nguyễn Thị Hiền", "8/18", "17/02/2013"],
-["7939320502", "Nguyễn Tiên Hiếu", "8/18", "22/11/2013"],
-["7939476800", "Lê Anh Hùng", "8/18", "27/04/2013"],
-["7939316210", "Dương Quang Huy", "8/18", "01/08/2013"],
-["7940163812", "Dương Quang Khải", "8/18", "29/05/2013"],
-["7940163793", "Nguyễn Công Khang", "8/18", "22/11/2013"],
-["7942093197", "Nguyễn Minh Khang", "8/18", "10/10/2013"],
-["7924059637", "Nguyễn Lê Thế Khôi", "8/18", "16/01/2013"],
-["7940401427", "Trần Gia Kiệt", "8/18", "04/10/2013"],
-["7939320654", "Nguyễn Trần Thuyên Kim", "8/18", "15/11/2013"],
-["7939316476", "Nguyễn Thanh Lâm", "8/18", "13/03/2013"],
-["7942446722", "Nguyễn Lâm Hiếu Lộc", "8/18", "05/02/2013"],
-["7939316494", "Vũ Đình Minh", "8/18", "04/08/2013"],
-["7939476981", "Lê Thị Ly Na", "8/18", "15/08/2013"],
-["7912317745", "Vòng Bảo Ngân", "8/18", "17/10/2012"],
-["5139476837", "Trương Đức Nghị", "8/18", "15/09/2013"],
-["7912317746", "Vòng Bảo Ngọc", "8/18", "17/10/2012"],
-["8482659741", "Nguyễn Trung Nguyên", "8/18", "12/02/2013"],
-["7959240404", "Lê Nguyễn Uyển Nhi", "8/18", "22/06/2013"],
-["4004550901", "Nguyễn Thị Quỳnh Như", "8/18", "21/04/2011"],
-["7939477043", "Nguyễn Tấn Phát", "8/18", "07/02/2013"],
-["7977836878", "Phạm Thành Phát", "8/18", "06/11/2013"],
-["0124802883", "Quách Gia Phú", "8/18", "19/11/2013"],
-["7924568793", "Hồ Phú Quý", "8/18", "17/08/2012"],
-["7951687813", "Trần Tiến Qúy", "8/18", "22/05/2013"],
-["7939320856", "Đỗ Như Quỳnh", "8/18", "09/07/2013"],
-["7939316700", "Trần Thị Kim Thanh", "8/18", "25/10/2013"],
-["4051736918", "Nguyễn Công Thân", "8/18", "28/09/2013"],
-["7924699036", "Phạm Dương Minh Thiện", "8/18", "04/08/2013"],
-["7923728750", "Đặng Anh Thư", "8/18", "19/02/2013"],
-["4925570702", "Hồ Thị Minh Thư", "8/18", "05/07/2013"],
-["7939316777", "Ngô Thị Ngọc Trâm", "8/18", "19/12/2013"],
-["7939316787", "Trần Nguyễn Bảo Trân", "8/18", "11/12/2013"],
-["7723482337", "Ngô Thanh Trúc", "8/18", "15/12/2012"],
-["4485487387", "Nguyễn Hoàng Thanh Trúc", "8/18", "16/01/2013"],
-["7939316937", "Lê Đình Tú", "8/18", "05/07/2013"],
-["7939316844", "Lê Thị Phương Uyên", "8/18", "05/03/2013"],
-["7939321173", "Cao Ngọc Vương", "8/18", "14/01/2013"],
-["7939321094", "Nguyễn Thị Tường Vy", "8/18", "22/10/2013"],
-["7914540250", "Nguyễn Thị Ái Xuân", "8/18", "24/07/2013"]
+["Lê Nguyễn Hoàng Anh", "7/11"],
+["Nguyễn Duy Anh", "7/11"],
+["Nguyễn Phan Quỳnh Anh", "7/11"],
+["Trần Nguyễn Minh Anh", "7/11"],
+["Lê Gia Bảo", "7/11"],
+["Huỳnh Tuyết Cầm", "7/11"],
+["Lê Thanh Chí", "7/11"],
+["Nguyễn Thành Danh", "7/11"],
+["Nguyễn Tiến Dũng", "7/11"],
+["Trần Thạch Văn Tài Em", "7/11"],
+["Ngô Nguyễn Ngọc Hân", "7/11"],
+["Trịnh Ngọc Hiếu", "7/11"],
+["Nguyễn Ngọc Chiến Huy", "7/11"],
+["Hồ Sỹ Duy Hưng", "7/11"],
+["Huỳnh Phạm Bảo Khanh", "7/11"],
+["Phạm Bảo Khánh", "7/11"],
+["Nguyễn Văn Đăng Khôi", "7/11"],
+["Nguyễn Cao Mỹ Kim", "7/11"],
+["Vũ Trí Tùng Lâm", "7/11"],
+["Phạm Hoàng Minh", "7/11"],
+["Thái Thị Mỹ", "7/11"],
+["Nguyễn Ngọc Khả Ngân", "7/11"],
+["Trần Hoàng Phương Nghi", "7/11"],
+["Nguyễn Thiện Nhân", "7/11"],
+["Nguyễn Nhật", "7/11"],
+["Nguyễn Ngọc An Nhiên", "7/11"],
+["Phan Lê Thảo Như", "7/11"],
+["Huỳnh Nhất Phi", "7/11"],
+["Dương Minh Vĩnh Phúc", "7/11"],
+["Hoàng Thị Mai Phương", "7/11"],
+["Phạm Như Quỳnh", "7/11"],
+["Nguyễn Phú Hoàng Sơn", "7/11"],
+["Trương Tấn Tài", "7/11"],
+["Trần Đức Thành", "7/11"],
+["Huỳnh Thanh Thảo", "7/11"],
+["Mạch Quốc Thắng", "7/11"],
+["Đoàn Lê Quốc Thiên", "7/11"],
+["Mạch Quốc Thịnh", "7/11"],
+["Nguyễn Thái Thuận", "7/11"],
+["Nguyễn Thị Anh Thư", "7/11"],
+["Phạm Minh Tiến", "7/11"],
+["Thái Ngọc Trân", "7/11"],
+["Bùi Lê Ngọc Trinh", "7/11"],
+["Nguyễn Thành Tú", "7/11"],
+["Nguyễn Minh Bích Tuyền", "7/11"],
+["Bùi Thị Thảo Vy", "7/11"],
+["Triệu Yến Vy", "7/11"],
+["Nguyễn Ngọc Như Ý", "7/11"],
+["Lê Thị Phương Anh", "7/20"],
+["Nguyễn Ngọc Minh Anh", "7/20"],
+["Nguyễn Thiên Bảo", "7/20"],
+["Phạm Ngọc Bảo Châu", "7/20"],
+["Phạm Nguyễn Linh Chi", "7/20"],
+["Huỳnh Đoàn Chí", "7/20"],
+["Đào Trí Dĩnh", "7/20"],
+["Trần Chí Dũng", "7/20"],
+["Lê Phương Duy", "7/20"],
+["Nguyễn Lập Đức", "7/20"],
+["Phan Thanh Hiền", "7/20"],
+["Trần Thị Ngọc Hiền", "7/20"],
+["Mạc Phạm Gia Huy", "7/20"],
+["Nguyễn Thị Kim Hương", "7/20"],
+["Nguyễn Trần Tuấn Khải", "7/20"],
+["Dương Hoàng Khang", "7/20"],
+["Lê Hoàng Duy Khang", "7/20"],
+["Võ Trần Đăng Khoa", "7/20"],
+["Hà Đăng Khôi", "7/20"],
+["Nguyễn Anh Khôi", "7/20"],
+["Phạm Thụy Ngọc Lan", "7/20"],
+["Trần Thị Linh", "7/20"],
+["Võ Phạm Phi Long", "7/20"],
+["Nguyễn Anh Minh", "7/20"],
+["Trần Công Minh", "7/20"],
+["Nguyễn Lê Trà My", "7/20"],
+["Nguyễn Tường Phương Nghi", "7/20"],
+["Nguyễn Việt Bảo Ngọc", "7/20"],
+["Phạm Thị Mỹ Ngọc", "7/20"],
+["Nguyễn Danh Nhân", "7/20"],
+["Trần Nguyễn Bảo Nhân", "7/20"],
+["Võ Thị Bảo Như", "7/20"],
+["Nguyễn Thành Phát", "7/20"],
+["Nguyễn Trọng Phát", "7/20"],
+["Huỳnh Quí Phước", "7/20"],
+["Lã Thị Hà Phương", "7/20"],
+["Trịnh Hồng Xuân Quỳnh", "7/20"],
+["Bùi Hoàng Sơn", "7/20"],
+["Phạm Nguyễn Hữu Tài", "7/20"],
+["Bùi Chí Thiện", "7/20"],
+["Trần Hưng Thịnh", "7/20"],
+["Phạm Thị Mỹ Tiên", "7/20"],
+["Nguyễn Ngọc Bảo Trâm", "7/20"],
+["Đặng Lê Văn Trí", "7/20"],
+["Từ Hoàng Khánh Vân", "7/20"],
+["Lê Triệu Vy", "7/20"],
+["Nguyễn Ngọc Tường Vy", "7/20"],
+["Tạ Yến Vy", "7/20"],
+["Huỳnh Thị Như Ý", "7/20"],
+["Lê Viên Khả Ái", "8/13"],
+["Lê Thị Hoài Anh", "8/13"],
+["Lương Nguyễn Minh Anh", "8/13"],
+["Nguyễn Phương Anh", "8/13"],
+["Phạm Tuấn Anh", "8/13"],
+["Võ Nguyễn Phước Anh", "8/13"],
+["Nguyễn Thanh Bình", "8/13"],
+["Lương Nguyễn Minh Châu", "8/13"],
+["Nguyễn Đặng Hoàng Dung", "8/13"],
+["Phan Bảo Duy", "8/13"],
+["Nguyễn Thảo Duyên", "8/13"],
+["Trương Thành Đạt", "8/13"],
+["Võ Quốc Hào", "8/13"],
+["Võ Dương Hồng", "8/13"],
+["Đào Quang Hưng", "8/13"],
+["Huỳnh Thị Ngọc Hương", "8/13"],
+["Nguyễn Tuấn Khang", "8/13"],
+["Trần Gia Khiêm", "8/13"],
+["Nguyễn Trần Anh Khôi", "8/13"],
+["Nguyễn Phạm Thiên Kim", "8/13"],
+["Nguyễn Thị Ngọc Lan", "8/13"],
+["Đồng Quý Lâm", "8/13"],
+["Nguyễn Tấn Long", "8/13"],
+["Phan Hoàng Minh", "8/13"],
+["Danh Thị Diễm My", "8/13"],
+["Nguyễn Huỳnh Bảo Ngọc", "8/13"],
+["Lê Thanh Nhả", "8/13"],
+["Phạm Long Nhật", "8/13"],
+["Cao Thị Nhi", "8/13"],
+["Bùi Thị Oanh", "8/13"],
+["Hồ Phạm Minh Phát", "8/13"],
+["Trương Nhật Phát", "8/13"],
+["Võ Hữu Phong", "8/13"],
+["Bùi Vĩnh Phúc", "8/13"],
+["Đinh Bích Phương", "8/13"],
+["Nguyễn Phan Minh Quân", "8/13"],
+["Nguyễn Mai Thảo Quyên", "8/13"],
+["Lý Đào Nhật Tân", "8/13"],
+["Nguyễn Trần Minh Thành", "8/13"],
+["Huỳnh Minh Thảo", "8/13"],
+["Trần Thanh Thảo", "8/13"],
+["Lâm Phú Thịnh", "8/13"],
+["Võ Ngô Thủy Tiên", "8/13"],
+["Nguyễn Thảo Trinh", "8/13"],
+["Nguyễn Thanh Trúc", "8/13"],
+["Hoàng Anh Tú", "8/13"],
+["Nguyễn Trúc Vy", "8/13"],
+["Phạm Thị Tường Vy", "8/13"],
+["Huỳnh Ngọc Yến", "8/13"],
+["Nguyễn Thị Hoài An", "8/15"],
+["Nguyễn Xuân An", "8/15"],
+["Nguyễn Như Quỳnh Anh", "8/15"],
+["Nguyễn Phương Anh", "8/15"],
+["Phạm Hoàng Anh", "8/15"],
+["Trần Lê Gia Bảo", "8/15"],
+["Trần Quốc Đại", "8/15"],
+["Bùi Trọng Đức", "8/15"],
+["Đỗ Quỳnh Giao", "8/15"],
+["Huỳnh Nguyễn Tri Giao", "8/15"],
+["Lý Thiện Hải", "8/15"],
+["Nguyễn Thị Kim Hân", "8/15"],
+["Nguyễn Phúc Hậu", "8/15"],
+["Thạch Hoàng Huy", "8/15"],
+["Phan Lê Quốc Khang", "8/15"],
+["Đặng Phạm Nhã Khanh", "8/15"],
+["Nguyễn Hoàng Gia Khánh", "8/15"],
+["Nguyễn Huỳnh Đăng Khoa", "8/15"],
+["Trương Anh Khoa", "8/15"],
+["Hoàng Thị Khánh Linh", "8/15"],
+["Lưu Võ Đức Lộc", "8/15"],
+["Nguyễn Tiến Lợi", "8/15"],
+["Đỗ Hoàng Trúc Mai", "8/15"],
+["Đinh Đoàn Duy Minh", "8/15"],
+["Trì Gia Mỹ", "8/15"],
+["Nguyễn Nhật Nam", "8/15"],
+["Lê Thiệu Thảo Ngọc", "8/15"],
+["Phạm Chí Nguyên", "8/15"],
+["Nguyễn Huỳnh Như", "8/15"],
+["Trần Tiến Phát", "8/15"],
+["Trần Lê Hoài Phong", "8/15"],
+["Nguyễn Như Quang", "8/15"],
+["Hồ Hữu Minh Quân", "8/15"],
+["Lê Hoàng Quân", "8/15"],
+["Nguyễn Thị Phương Quyên", "8/15"],
+["Phạm Thúy Quỳnh", "8/15"],
+["Phan Văn Thao", "8/15"],
+["Đôn Cường Thịnh", "8/15"],
+["Trần Kim Thư", "8/15"],
+["Trần Phương Hoài Thương", "8/15"],
+["Đào Ngọc Tiền", "8/15"],
+["Nguyễn Hoàng Bảo Trân", "8/15"],
+["Hứa Hoàng Tuấn", "8/15"],
+["Phan Thị Thanh Tuyết", "8/15"],
+["Hà Ngọc Cát Tường", "8/15"],
+["Trần Dỉ Tường", "8/15"],
+["Huỳnh Nguyễn Ngọc Vy", "8/15"],
+["Nguyễn Ngọc Như Ý", "8/15"],
+["Võ Nguyễn Khánh An", "8/18"],
+["Phan Lê Kim Anh", "8/18"],
+["Trần Phương Anh", "8/18"],
+["Võ Huỳnh Gia Bảo", "8/18"],
+["Trần Quốc Đạt", "8/18"],
+["Võ Tấn Đạt", "8/18"],
+["Nguyễn Hữu Đức", "8/18"],
+["Phan Ngô Gia Hào", "8/18"],
+["Nguyễn Ngọc Mỹ Hằng", "8/18"],
+["Hà Ngọc Gia Hân", "8/18"],
+["Nguyễn Thị Hiền", "8/18"],
+["Nguyễn Tiên Hiếu", "8/18"],
+["Lê Anh Hùng", "8/18"],
+["Dương Quang Huy", "8/18"],
+["Dương Quang Khải", "8/18"],
+["Nguyễn Công Khang", "8/18"],
+["Nguyễn Minh Khang", "8/18"],
+["Nguyễn Lê Thế Khôi", "8/18"],
+["Trần Gia Kiệt", "8/18"],
+["Nguyễn Trần Thuyên Kim", "8/18"],
+["Nguyễn Thanh Lâm", "8/18"],
+["Nguyễn Lâm Hiếu Lộc", "8/18"],
+["Vũ Đình Minh", "8/18"],
+["Lê Thị Ly Na", "8/18"],
+["Vòng Bảo Ngân", "8/18"],
+["Trương Đức Nghị", "8/18"],
+["Vòng Bảo Ngọc", "8/18"],
+["Nguyễn Trung Nguyên", "8/18"],
+["Lê Nguyễn Uyển Nhi", "8/18"],
+["Nguyễn Thị Quỳnh Như", "8/18"],
+["Nguyễn Tấn Phát", "8/18"],
+["Phạm Thành Phát", "8/18"],
+["Quách Gia Phú", "8/18"],
+["Hồ Phú Quý", "8/18"],
+["Trần Tiến Qúy", "8/18"],
+["Đỗ Như Quỳnh", "8/18"],
+["Trần Thị Kim Thanh", "8/18"],
+["Nguyễn Công Thân", "8/18"],
+["Phạm Dương Minh Thiện", "8/18"],
+["Đặng Anh Thư", "8/18"],
+["Hồ Thị Minh Thư", "8/18"],
+["Ngô Thị Ngọc Trâm", "8/18"],
+["Trần Nguyễn Bảo Trân", "8/18"],
+["Ngô Thanh Trúc", "8/18"],
+["Nguyễn Hoàng Thanh Trúc", "8/18"],
+["Lê Đình Tú", "8/18"],
+["Lê Thị Phương Uyên", "8/18"],
+["Cao Ngọc Vương", "8/18"],
+["Nguyễn Thị Tường Vy", "8/18"],
+["Nguyễn Thị Ái Xuân", "8/18"]
 ];
     /* ================= KHỐI 1: DỮ LIỆU CÂU HỎI =================
        Thêm tuần mới: thêm vào WEEKS + WEEK_BANKS + WEEK_LEVELS là game tự nhận,
@@ -3151,10 +3218,10 @@
     };
     /* Cấu hình 4 kỳ thi của Tab Ôn thi — thêm ngân hàng vào EXAM_BANKS là tab tự nhận. */
     var EXAM_PERIODS = [
-      { id:"gk1", icon:"🎲", name:"Ôn thi giữa kỳ 1", desc:"Ngân hàng câu hỏi giữa kỳ 1 · mỗi lượt rút 12 câu · 15 phút · thang điểm 10", note:"Toán 6 và Toán 9 đang cập nhật — thầy sẽ đưa đề lên sau nghen." },
-      { id:"ck1", icon:"📝", name:"Ôn thi cuối kỳ 1", desc:"Đề cương ôn tập cuối kỳ 1 của tổ Toán · mỗi lượt rút 12 câu · 15 phút · thang điểm 10", note:"Cả 4 khối Toán 6–9 đều có đề: mỗi khối 4 đề tham khảo trong đề cương, mỗi lượt rút ngẫu nhiên 12 câu." },
-      { id:"gk2", icon:"📘", name:"Ôn thi giữa kỳ 2", desc:"Học kỳ 2 chưa bắt đầu — mục này sẽ mở khi thầy đưa đề lên.", note:"" },
-      { id:"ck2", icon:"🏁", name:"Ôn thi cuối kỳ 2", desc:"Học kỳ 2 chưa bắt đầu — mục này sẽ mở khi thầy đưa đề lên.", note:"" }
+      { id:"gk1", icon:"🎲", name:"Ôn thi giữa kỳ 1", desc:"", note:"" },
+      { id:"ck1", icon:"📝", name:"Ôn thi cuối kỳ 1", desc:"", note:"" },
+      { id:"gk2", icon:"📘", name:"Ôn thi giữa kỳ 2", desc:"", note:"" },
+      { id:"ck2", icon:"🏁", name:"Ôn thi cuối kỳ 2", desc:"", note:"" }
     ];
 
     /* ====== BÀI ÔN THEO TUẦN ======
@@ -4364,12 +4431,12 @@
         b.className = "week-card" + (playable ? "" : " locked");
         b.innerHTML = '<span class="wic">' + (playable ? "📝" : "🔒") + '</span>' +
           '<span class="wt"><b>Tuần ' + w.n + ' — Ôn trắc nghiệm</b>' +
-          '<span>📅 ' + w.dates + ' · 16 câu · ' + (playable ? "tổng " + fmtTotal(totalWeekTime(curCls, w.n)) : "khoảng 15 phút") + ' · gộp 2 buổi bồi dưỡng</span></span>' +
+          '<span>📅 ' + w.dates + ' · 16 câu</span></span>' +
           '<span class="week-tag' + (playable ? "" : " lock") + '">' + (playable ? "▶ Chơi ngay" : "Sắp có") + "</span>";
         b.addEventListener("click", function(){
           ac(); sndClick();
           if(playable){ gameMode = "week"; curWeek = w.n; startGame(); }
-          else { weekNote("🔒 Tuần " + w.n + " (" + w.dates + ") chưa có bài ôn đâu em — thầy sẽ đưa câu hỏi lên sau nghen. Giờ mình ôn các tuần đã có bài trước nè! 🦉"); }
+          else { weekNote("🔒 Tuần " + w.n + ": Sắp có"); }
         });
         list.appendChild(b);
       });
@@ -4407,7 +4474,7 @@
       ac(); sndClick();
       if(!selectedGrade){
         var n = $("mode-hint");
-        if(n) n.textContent = "👆 Em bấm chọn khối (6, 7, 8 hay 9) ở trên trước nghen!";
+        if(n) n.textContent = "👆 Chọn khối trước nhé!";
         var gc = $("gradeChips"); if(gc) gc.scrollIntoView({ behavior:"smooth", block:"center" });
         return;
       }
@@ -4448,21 +4515,20 @@
         var nCh = gr ? gr.chapters.length : 0;
         var nPt = gr ? gr.chapters.reduce(function(s, c){ return s + c.points.length; }, 0) : 0;
         return '<button type="button" class="exam-grade-btn theory-grade-btn" data-theory-grade="' + g + '">' +
-          GRADE_META[g].icon + " Toán " + g + "<small>" + nCh + " chương · " + nPt + " ý · 📖 Đọc</small></button>";
+          GRADE_META[g].icon + " Toán " + g + "<small>" + nCh + " chương · " + nPt + " ý</small></button>";
       }).join("");
-      card.innerHTML = '<div class="exam-head"><span class="exam-ic">📖</span><div><b>Lý thuyết CK1</b><span>Tóm tắt lý thuyết cuối kỳ 1 — đọc nhanh trước khi làm đề, công thức giữ nguyên như tài liệu thầy đã duyệt.</span></div></div>' +
+      card.innerHTML = '<div class="exam-head"><span class="exam-ic">📖</span><div><b>Lý thuyết CK1</b></div></div>' +
         '<div class="exam-grades">' + btns + '</div>';
       return card;
     }
     function theoryRenderChapters(grade){
       var gr = theoryGrade(grade); if(!gr) return;
       var list = $("exam-list");
-      var h = '<div class="week-head"><button class="btn-back" id="btn-theory-back-list" type="button">⬅️ Tab Ôn thi</button><h2>📖 Lý thuyết CK1 — Toán ' + grade + '</h2></div>' +
-        '<p class="exam-note-txt">' + escHtml(gr.title) + '</p>';
+      var h = '<div class="week-head"><button class="btn-back" id="btn-theory-back-list" type="button">⬅️ Tab Ôn thi</button><h2>📖 Lý thuyết CK1 — Toán ' + grade + '</h2></div>';
       gr.chapters.forEach(function(c){
         h += '<button type="button" class="theory-chapter" data-theory-chapter="' + escHtml(c.id) + '">' +
           '<span class="theory-ch-title">' + escHtml(c.title) + '</span>' +
-          '<span class="theory-ch-meta">' + c.points.length + ' ý lý thuyết' + (c.notes ? ' · 💡 có ghi chú' : '') + '</span></button>';
+          '<span class="theory-ch-meta">' + c.points.length + ' ý</span></button>';
       });
       list.innerHTML = h;
       $("exam-note").classList.add("hidden");
@@ -4483,7 +4549,6 @@
       h += '<ol class="theory-points">';
       ch.points.forEach(function(p){ h += '<li>' + escHtml(p) + '</li>'; });
       h += '</ol>';
-      h += '<p class="exam-note-txt">Đọc xong rồi thì quay lại Tab Ôn thi làm đề CK1 của khối ' + grade + ' nghen 🦉</p>';
       list.innerHTML = h;
       $("exam-note").classList.add("hidden");
       $("btn-theory-back-chapters").addEventListener("click", function(){ sndClick(); theoryRenderChapters(grade); });
@@ -4506,11 +4571,10 @@
           var has = !!banks[g];
           var n = has ? banks[g].sets.reduce(function(s, st){ return s + st.qs.length; }, 0) : 0;
           return '<button type="button" class="exam-grade-btn' + (has ? "" : " locked") + '" data-period="' + p.id + '" data-grade="' + g + '">' +
-            GRADE_META[g].icon + " Toán " + g + "<small>" + (has ? n + " câu · ▶ Chơi ngay" : "Sắp có") + "</small></button>";
+            GRADE_META[g].icon + " Toán " + g + "<small>" + (has ? n + " câu" : "Sắp có") + "</small></button>";
         }).join("");
-        card.innerHTML = '<div class="exam-head"><span class="exam-ic">' + p.icon + '</span><div><b>' + p.name + '</b><span>' + p.desc + '</span></div></div>' +
-          '<div class="exam-grades">' + gradesHtml + '</div>' +
-          (p.note ? '<p class="exam-note-txt">' + p.note + '</p>' : "");
+        card.innerHTML = '<div class="exam-head"><span class="exam-ic">' + p.icon + '</span><div><b>' + p.name + '</b></div></div>' +
+          '<div class="exam-grades">' + gradesHtml + '</div>';
         list.appendChild(card);
       });
       list.querySelectorAll(".exam-grade-btn[data-period]").forEach(function(b){ /* chỉ nút ngân hàng thi; nút lý thuyết (.theory-grade-btn, không data-period) không dính listener này kẻo hiện "khối null" */
@@ -4525,7 +4589,7 @@
           } else {
             var pname = "";
             EXAM_PERIODS.forEach(function(pp){ if(pp.id === b.getAttribute("data-period")) pname = pp.name; });
-            examNote("🔒 Mục " + pname + " khối " + b.getAttribute("data-grade") + " chưa có ngân hàng câu hỏi nghen em — thầy sẽ đưa đề lên sau. Giờ mình ôn các mục đã có bài trước nè! 🦉");
+            examNote("🔒 " + pname + " · Toán " + b.getAttribute("data-grade") + ": Sắp có");
           }
         });
       });
@@ -4656,7 +4720,7 @@
       $("progress-num").textContent = idx + "/" + order.length;
       curTime = item.time || 75;
       var badge = $("q-badge");
-      badge.textContent = "Câu " + (idx+1) + " · " + fmtPts(item.points) + " điểm · " + (practiceMode ? "🔁 Luyện tập · không tính giờ" : "⏰ " + fmtTime(curTime)) + (item.lvlName ? " · 🎚️ " + item.lvlName : "") + " · " + item.src;
+      badge.textContent = "Câu " + (idx+1) + " · " + fmtPts(item.points) + " điểm · " + (practiceMode ? "🔁 Luyện tập" : "⏰ " + fmtTime(curTime));
       badge.style.background = ACCENTS[idx % ACCENTS.length];
       var card = $("q-card");
       card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
@@ -4673,7 +4737,7 @@
         wrap.innerHTML = '<div class="short-box"><input class="short-input" id="short-input" type="text" autocomplete="off" placeholder="Gõ đáp án của em vào đây…" aria-label="Ô nhập đáp án" /><button class="btn-check" id="btn-check" type="button">✔ Trả lời</button></div>' +
           '<div class="sym-kb" role="group" aria-label="Bàn phím ký hiệu toán">' +
           ["√","²","³","π","/","±","°"].map(function(s){ return '<button type="button" class="sym-key" data-sym="' + s + '">' + s + '</button>'; }).join("") + '</div>' +
-          '<p class="short-hint">✍️ Gõ số hoặc chữ đều được — dấu phẩy hay dấu chấm thập phân đều chấp nhận nghen (ví dụ: 7,8 hay 7.8). Cần ký hiệu toán thì bấm nút √, ², ³, π, /, ±, ° ở trên, khỏi cần gõ.</p>';
+  '';
         box.appendChild(wrap);
         $("btn-check").addEventListener("click", onShortSubmit);
         wrap.querySelectorAll(".sym-key").forEach(function(k){
@@ -4741,7 +4805,7 @@
       if(item.type === "short"){ correctTxt = "<b>" + item.q.label + "</b>"; }
       else if(item.type === "tf"){ correctTxt = "<b>" + item.opts[item.correctPos] + "</b>"; }
       else { correctTxt = "<b>" + LETTERS[item.correctPos] + "</b>"; }
-      var head = timedOut ? "⏰ <b>Hết giờ!</b> Câu này tính là chưa trả lời (0 điểm). " : (isCorrect ? "🎉 <b>Chính xác!</b> Cộng <b>" + fmtPts(item.points) + " điểm</b> vào thang 10. " : "😅 <b>Chưa đúng rồi!</b> ");
+      var head = timedOut ? "⏰ <b>Hết giờ!</b> " : (isCorrect ? "🎉 <b>Chính xác!</b> +" + fmtPts(item.points) + " điểm. " : "😅 <b>Chưa đúng rồi!</b> ");
       fb.innerHTML = head + "Đáp án đúng là " + correctTxt + "." + explainBoxHTML(item.q.explain, false);
       fb.classList.remove("hidden");
       $("btn-next").textContent = (idx === order.length - 1) ? "Xem kết quả 🏁" : "Câu tiếp theo ➡️";
@@ -4786,8 +4850,8 @@
         var lvl = n >= 12 ? " lvl12" : (n >= 8 ? " lvl8" : (n >= 5 ? " lvl5" : (n >= 3 ? " lvl3" : "")));
         s.className = "streak-pop" + lvl + (typeof gmv2ShopStreakFxClass === "function" ? gmv2ShopStreakFxClass() : "");
         s.innerHTML = "🔥 Chuỗi " + n + " · +" + bonus + " bonus" +
-          (n === 1 ? "<small>đúng tiếp câu sau là +10 bonus chuỗi nè!</small>" :
-           (n === 3 || n === 5 || n === 8 || n === 12) ? "<small>chuỗi mốc " + n + " — cháy quá em ơi! 🎉</small>" : "");
+          (n === 1 ? "" :
+           "");
         s.style.left = (window.innerWidth / 2) + "px";
         s.style.top = "10px"; /* sát đỉnh màn hình, không che đề/đáp án */
         document.body.appendChild(s);
@@ -4929,11 +4993,11 @@
         if(i < starCount){ (function(el, d){ setTimeout(function(){ el.classList.add("lit"); }, 350 + d*380); })(stars[i], i); }
       }
       var title, msg;
-      if(correctCount === order.length){ title = "ĐIỂM TUYỆT ĐỐI! 🏆"; msg = "Trời ơi, đúng hết " + order.length + " câu luôn! Em đúng là cao thủ " + curBank.short + " rồi đó. Mang phong độ này vào bài kiểm tra thiệt nghen! 🚀"; }
-      else if(ratio >= 0.84){ title = "Xuất sắc lắm! 🎉"; msg = "Gần như hoàn hảo luôn! Xem lại mấy câu sai ở dưới để lần sau không vấp nữa nghen. 💪"; }
-      else if(ratio >= 0.58){ title = "Khá lắm nè! 😎"; msg = "Nền tảng vững rồi đó. Ôn lại phần giải thích của mấy câu sai là điểm sẽ còn lên nữa. 📈"; }
-      else if(ratio >= 0.34){ title = "Cố lên, đang tiến bộ! 🌱"; msg = "Đừng nản nghen — đọc kỹ phần giải thích từng câu sai, rồi bấm Chơi lại, chắc chắn điểm sẽ cao hơn! 🔁"; }
-      else { title = "Không sao, làm lại nè! 🐣"; msg = "Ai cũng có lần đầu bỡ ngỡ. Xem lại giải thích ở dưới, hít thở sâu rồi chơi lại một vòng, Cú Vọ tin em làm được! 🦉"; }
+      if(correctCount === order.length){ title = "ĐIỂM TUYỆT ĐỐI! 🏆"; msg = ""; }
+      else if(ratio >= 0.84){ title = "Xuất sắc lắm! 🎉"; msg = ""; }
+      else if(ratio >= 0.58){ title = "Khá lắm nè! 😎"; msg = ""; }
+      else if(ratio >= 0.34){ title = "Cố lên, đang tiến bộ! 🌱"; msg = ""; }
+      else { title = "Không sao, làm lại nè! 🐣"; msg = ""; }
       /* Man hinh ket qua kieu Clay: thanh chi tiet tung dang cau (chi hien dang co cau);
          diem thuong toc do + chuoi chi de vui, khong cong vao diem thang 10. */
       var bd = $("end-breakdown");
@@ -4946,16 +5010,16 @@
         if(results[i] && results[i].ok) c[0]++;
       });
       var BD_META = {
-        mc:    { name: "Trắc nghiệm",  en: "Multiple choice", cls: "cr-bd-fill--blue" },
-        tf:    { name: "Đúng – Sai",   en: "True / False",    cls: "cr-bd-fill--pink" },
-        short: { name: "Trả lời ngắn", en: "Short answer",    cls: "cr-bd-fill--amber" }
+        mc:    { name: "Trắc nghiệm",  en: "", cls: "cr-bd-fill--blue" },
+        tf:    { name: "Đúng – Sai",   en: "",    cls: "cr-bd-fill--pink" },
+        short: { name: "Trả lời ngắn", en: "",    cls: "cr-bd-fill--amber" }
       };
       var bdHtml = "";
       ["mc", "tf", "short"].forEach(function(k){
         var c = cnt[k]; if(!c[1]) return;
         var pct = Math.round(c[0] / c[1] * 1000) / 10;
         bdHtml += '<div class="cr-bd-row"><div class="cr-bd-head"><span class="cr-bd-name">' + BD_META[k].name +
-          ' <span class="en">· ' + BD_META[k].en + '</span></span><span class="cr-bd-count">' + c[0] + " / " + c[1] +
+          '</span><span class="cr-bd-count">' + c[0] + " / " + c[1] +
           '</span></div><div class="cr-bd-bar"><div class="cr-bd-fill ' + BD_META[k].cls + '" style="--w:' + pct + '%"></div></div></div>';
       });
       if(bdRows) bdRows.innerHTML = bdHtml;
@@ -5046,10 +5110,10 @@
       var sum = gmv2PlayerSummary();
       if(sum.name){
         t.textContent = "👤 " + sum.name + (sum.cls ? " · " + sum.cls : "");
-        if(s) s.textContent = "đã lưu — bấm để xem / đổi";
+        if(s) s.textContent = "";
       } else {
         t.textContent = "👤 Thông tin của em";
-        if(s) s.textContent = "ghi tên + lớp để thầy tổng kết kết quả";
+        if(s) s.textContent = "";
       }
       if(b) b.setAttribute("aria-expanded", fc.classList.contains("collapsed") ? "false" : "true");
       if(typeof gmv2RefreshHomeKA === "function") gmv2RefreshHomeKA();
@@ -5096,7 +5160,7 @@
            typeof rec.correct === "number" && typeof rec.total === "number"){
           if(typeof rec.score === "string") rec.score = parseFloat(rec.score.replace(",", ".")) || 0;
           if(!Array.isArray(rec.wrong)) rec.wrong = [];
-          if(typeof rec.code !== "string") rec.code = "";
+          delete rec.code;
           return rec;
         }
       }catch(e){}
@@ -5136,7 +5200,7 @@
       arr = arr.slice(0, 10);
       var p = gmv2Player();
       var html = '<div class="board"><h3>' + titlePrefix + " — " + label + " · Toán " + grade + "</h3>";
-      if(!arr.length){ html += '<p class="board-empty">Chưa có kết quả nào — chơi xong một lượt là tên em sẽ hiện ở đây nè! 🏆</p>'; }
+      if(!arr.length){ html += '<p class="board-empty">Chưa có kết quả.</p>'; }
       arr.forEach(function(r, i){
         var me = p.name && r.name === p.name && r.cls === p.cls && (r.school || GMV2_SCHOOL_DEFAULT) === p.school;
         var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : (i+1)));
@@ -5165,7 +5229,7 @@
        Thiết kế (theo giới hạn site static, không backend):
        (a) Học sinh xem top trên MÀN HÌNH RIÊNG ("Bảng xếp hạng thi đua" ở trang chủ):
            top điểm của máy này, lọc theo khối / lớp / bài, ghi rõ "trên máy này".
-       (b) Thầy xem top trong BẢNG TỔNG KẾT (khu quản trị, sau PIN): cùng bộ lọc +
+       (b) Thầy xem top trong BẢNG TỔNG KẾT (khu thầy, sau đăng nhập Google): cùng bộ lọc +
            nút "Sao chép danh sách top" (dán lên bảng lớp/Zalo) và "Xuất top ra CSV".
        GIỚI HẠN (ghi rõ trong giao diện, không giấu): kết quả chỉ lưu ở localStorage
        trên từng máy — học sinh chơi ở máy khác CHƯA tự đồng bộ lên máy thầy.
@@ -5257,7 +5321,7 @@
     }
     function gmv2RankRowsHTML(arr, top, me){
       var show = arr.slice(0, top);
-      if(!show.length) return '<p class="board-empty">Chưa có kết quả nào trong phạm vi này trên máy này — chơi xong một lượt là tên em sẽ hiện ở đây nè! 🏆</p>';
+      if(!show.length) return '<p class="board-empty">Chưa có kết quả.</p>';
       var h = '<div class="board">';
       show.forEach(function(r, i){
         var isMe = me && me.name && r.name === me.name && r.cls === me.cls && (r.school || GMV2_SCHOOL_DEFAULT) === me.school;
@@ -5315,10 +5379,10 @@
         if(chipsBox) chipsBox.style.display = "none";
         if(podBox) podBox.innerHTML = "";
         if(pinBox) pinBox.innerHTML = "";
-        if(box) box.innerHTML = '<p class="rank-note" style="margin-top:8px">Thi đua lớp tính theo điểm trung bình các lượt đã lưu <b>trên máy đang xem</b> — lớp chưa có lượt nào trên máy này thì chưa có tên ở đây.</p>';
+        if(box) box.innerHTML = "";
         if(raceBox){
           raceBox.style.display = "";
-          if(!gmv2Load().length) raceBox.innerHTML = '<p class="board-empty">Chưa có lượt chơi nào trên máy này — chơi lượt đầu để lớp em lên bảng thi đua nè! 🏆</p>';
+          if(!gmv2Load().length) raceBox.innerHTML = '<p class="board-empty">Chưa có kết quả.</p>';
           else gmv2RenderClassRaceStart();
         }
         return;
@@ -5331,7 +5395,7 @@
       if(podBox) podBox.innerHTML = gmv2RankPodiumHTMLKA(arr, me);
       if(pinBox) pinBox.innerHTML = gmv2RankPinnedHTMLKA(arr, me);
       if(box){
-        box.innerHTML = '<p style="font-weight:700;margin:6px 0 2px">🏆 ' + escHtml(gmv2RankScopeText(f)) + ' — <span style="color:var(--ink-soft)">có ' + arr.length + ' bạn trên máy này</span></p>' +
+        box.innerHTML = '<p style="font-weight:700;margin:6px 0 2px;text-align:center">🏆 ' + escHtml(gmv2RankScopeText(f)) + ' · ' + arr.length + ' bạn</p>' +
           gmv2RankRowsHTML(arr, gmv2RankStudent.top, me);
       }
     }
@@ -5432,21 +5496,142 @@
       var be = $("btn-rank-csv"); if(be) be.addEventListener("click", function(){ sndClick(); gmv2RankExportCsv(); });
     }
     /* ================= MỤC THỐNG KÊ CHO GIÁO VIÊN (15/12/2026) =================
-       Đặt TRONG khu thầy (màn teacher, chỉ mở sau PIN), dùng chung nguồn dữ liệu
-       gmv2Load() = kết quả trên máy này + mã GM2 đã nhập. Không backend.
-       Mỗi bản ghi đã có sẵn ts = Date.now() lúc chơi xong (gmv2SaveResult) và mã
-       GM2 mang nguyên bản ghi nên ngày giờ đi theo mã. Bản ghi cũ thiếu ts (nếu
-       có) được coi là "không rõ ngày": chỉ hiện ở kỳ Tất cả, không tính vào các
-       kỳ có ngày, và ghi rõ số lượt như vậy trên giao diện.
+       Đặt TRONG khu thầy (màn teacher, chỉ mở sau đăng nhập Google của thầy).
+       Nguồn số liệu CHÍNH: máy chủ Firebase (Firestore), nghe thời gian thực
+       theo kỳ đang chọn với trần đọc tiết kiệm quota (gmfbWatchStats).
+       Mỗi lượt chơi của học sinh/khách tự gửi lên máy chủ lúc chơi xong
+       (gmv2SaveResult), nên thầy mở mục này là thấy số liệu mới nhất.
        Kỳ: Hôm nay / Tuần này (Thứ Hai–Chủ nhật) / Tháng này / Năm nay / Tất cả.
-       Lọc lớp: 5 lớp chính từng lớp; khối 6, khối 9 và khách/chưa ghi lớp gom
-       thành nhóm riêng (chỉ hiện khi có dữ liệu); lớp 7/8 khác hiện từng lớp.
-       Tra cứu tên: bỏ dấu khi so khớp, lịch sử là TOÀN BỘ từ đầu tới giờ,
-       không bị giới hạn bởi kỳ/lớp đang chọn. */
+       Lọc lớp: 5 lớp chính từng lớp; khối 6, khối 9 và khách gom thành nhóm
+       riêng (chỉ hiện khi có dữ liệu); lớp 7/8 khác hiện từng lớp.
+       Tra cứu tên: bỏ dấu khi so khớp; lịch sử từng lần của một em được tải
+       riêng từ máy chủ theo tên (toàn bộ từ đầu tới giờ, trần 500 lượt mới
+       nhất của em đó), không bị giới hạn bởi kỳ đang chọn. */
     var gmv2StatsState = { period: "today", cls: "", sortKey: "best", sortDir: -1,
                            classSortKey: "avg", classSortDir: -1, query: "", selected: null };
     var gmv2StatsRowCache = [];    /* học sinh ở bảng trong kỳ (để bấm tên xem lịch sử) */
     var gmv2StatsSearchCache = []; /* học sinh khớp ô tra cứu */
+
+    /* ----- Cầu nối Firebase cho mục Thống kê + khóa khu thầy -----
+       Mô-đun Firebase nằm ở <script type="module"> cuối trang và gắn các hàm
+       window.gmfb* (gửi kết quả, đăng nhập thầy, nghe thống kê). Phần này giữ
+       trạng thái phía giao diện: bản ghi máy chủ của kỳ đang xem, lịch sử
+       từng em đã tải, lỗi/đang tải. Chưa đăng nhập đúng thầy thì không nghe
+       số liệu và khu thầy không mở (Rules phía máy chủ cũng chỉ cho thầy đọc). */
+    var gmv2Fb = { user: null, records: null, period: null, unsub: null,
+                   loading: false, error: "", history: null, watchSeq: 0 };
+    function gmv2FbTeacherOk(){
+      return !!(gmv2Fb.user && gmv2Fb.user.email === "hieuthienvl@gmail.com");
+    }
+    function gmv2FbStopWatch(){
+      gmv2Fb.watchSeq++;
+      if(gmv2Fb.unsub){ try{ gmv2Fb.unsub(); }catch(e){} gmv2Fb.unsub = null; }
+      gmv2Fb.loading = false;
+    }
+    function gmv2FbStartWatch(period){
+      if(!gmv2FbTeacherOk()) return;
+      if(gmv2Fb.unsub && gmv2Fb.period === period) return;
+      gmv2FbStopWatch();
+      var seq = gmv2Fb.watchSeq;
+      gmv2Fb.period = period;
+      gmv2Fb.records = null;
+      gmv2Fb.error = "";
+      gmv2Fb.loading = true;
+      if(!window.gmfbWatchStats){
+        gmv2Fb.loading = false;
+        gmv2Fb.error = "Chưa tải được mô-đun Firebase (mạng chặn?). Thầy kiểm tra mạng rồi mở lại mục Thống kê nhé.";
+        return;
+      }
+      window.gmfbWatchStats(period, function(records){
+        if(seq !== gmv2Fb.watchSeq) return; /* kỳ cũ đã hủy nghe */
+        gmv2Fb.records = records || [];
+        gmv2Fb.loading = false;
+        gmv2Fb.error = "";
+        var scr = $("screen-teacher");
+        if(scr && !scr.classList.contains("hidden")) gmv2RenderStatsKeepFocus();
+      }, function(err){
+        if(seq !== gmv2Fb.watchSeq) return;
+        gmv2Fb.loading = false;
+        gmv2Fb.error = "Không đọc được số liệu máy chủ" +
+          (err && err.code === "permission-denied"
+            ? " — tài khoản đang đăng nhập không có quyền đọc. Thầy đăng xuất rồi đăng nhập đúng tài khoản của thầy nhé."
+            : " — thầy kiểm tra mạng rồi thử lại nhé.");
+        var scr = $("screen-teacher");
+        if(scr && !scr.classList.contains("hidden")) gmv2RenderStatsKeepFocus();
+      }).then(function(unsub){
+        if(seq !== gmv2Fb.watchSeq){ if(unsub) try{ unsub(); }catch(e){} return; }
+        gmv2Fb.unsub = unsub;
+      }).catch(function(err){
+        if(seq !== gmv2Fb.watchSeq) return;
+        gmv2Fb.loading = false;
+        gmv2Fb.error = "Không kết nối được máy chủ Firebase — thầy kiểm tra mạng rồi thử lại nhé.";
+        var scr = $("screen-teacher");
+        if(scr && !scr.classList.contains("hidden")) gmv2RenderStatsKeepFocus();
+      });
+    }
+    /* Vẽ lại Thống kê khi có lượt mới mà không làm mất ô tra cứu đang gõ. */
+    function gmv2RenderStatsKeepFocus(){
+      var ae = document.activeElement;
+      var keep = (ae && ae.id === "stats-search")
+        ? { v: ae.value, s: ae.selectionStart, e: ae.selectionEnd } : null;
+      gmv2RenderStats();
+      if(keep){
+        var inp = $("stats-search");
+        if(inp){ inp.focus(); try{ inp.setSelectionRange(keep.s, keep.e); }catch(e){} }
+      }
+    }
+    /* Tải lịch sử toàn bộ của một em từ máy chủ (theo đúng tên, lọc lớp tại máy). */
+    function gmv2FbFetchHistory(sel){
+      if(!sel || !gmv2FbTeacherOk() || !window.gmfbStudentHistory) return;
+      var key = gmv2NormName(sel.name) + "|" + gmv2NormCls(sel.cls);
+      if(gmv2Fb.history && gmv2Fb.history.key === key && !gmv2Fb.history.error) return;
+      gmv2Fb.history = { key: key, name: sel.name, cls: sel.cls, recs: null, loading: true, error: "" };
+      window.gmfbStudentHistory(sel.name, sel.cls).then(function(recs){
+        if(!gmv2Fb.history || gmv2Fb.history.key !== key) return;
+        gmv2Fb.history.recs = recs || [];
+        gmv2Fb.history.loading = false;
+        gmv2StatsRenderSearch();
+      }).catch(function(){
+        if(!gmv2Fb.history || gmv2Fb.history.key !== key) return;
+        gmv2Fb.history.loading = false;
+        gmv2Fb.history.error = "Không tải được lịch sử từ máy chủ — đang hiện phần đã có trong kỳ đang xem.";
+        gmv2StatsRenderSearch();
+      });
+    }
+    function gmv2RenderTeacherAuthBar(){
+      var bar = $("teacher-auth-bar"); if(!bar) return;
+      if(gmv2FbTeacherOk()){
+        bar.innerHTML = "<span>✅ Đang đăng nhập: <b>" + escHtml(gmv2Fb.user.email) + "</b></span>" +
+          '<button class="btn-ghost js-teacher-signout" type="button">🚪 Đăng xuất</button>';
+      } else {
+        bar.innerHTML = "<span>🔐 Khu thầy đang khóa — cần đăng nhập Google của thầy.</span>";
+      }
+    }
+    /* Mô-đun Firebase báo trạng thái đăng nhập qua hàm này. */
+    window.gmv2OnFbAuth = function(user){
+      var wasOk = gmv2FbTeacherOk();
+      gmv2Fb.user = (user && user.email === "hieuthienvl@gmail.com" && user.emailVerified) ? user : null;
+      if(typeof gmv2AdminUnlocked !== "undefined") gmv2AdminUnlocked = gmv2FbTeacherOk();
+      gmv2RenderTeacherAuthBar();
+      if(wasOk && !gmv2FbTeacherOk()){
+        gmv2FbStopWatch();
+        gmv2Fb.records = null;
+        gmv2Fb.history = null;
+        var scr = $("screen-teacher");
+        if(scr && !scr.classList.contains("hidden")){ show("start"); gmv2RenderClassRaceStart(); }
+      }
+    };
+    document.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest(".js-teacher-signout") : null;
+      if(!t) return;
+      sndClick();
+      gmv2FbStopWatch();
+      gmv2Fb.records = null;
+      gmv2Fb.history = null;
+      if(window.gmfbTeacherSignOut) window.gmfbTeacherSignOut();
+      window.gmv2OnFbAuth(null);
+      show("start"); gmv2RenderClassRaceStart();
+    });
     var GMV2_STATS_MAIN_CLASSES = ["7/11", "7/20", "8/13", "8/15", "8/18"];
     function gmv2StatsTs(r){
       var t = (typeof r.ts === "number") ? r.ts : parseFloat(r.ts);
@@ -5585,7 +5770,10 @@
     }
     /* Lịch sử TOÀN BỘ của một học sinh (không theo kỳ/lớp đang chọn). */
     function gmv2StatsHistoryHTML(sel){
-      var recs = gmv2Load().filter(function(r){
+      var hist = gmv2Fb.history;
+      var key = gmv2NormName(sel.name) + "|" + gmv2NormCls(sel.cls);
+      var fromServer = !!(hist && hist.key === key && hist.recs);
+      var recs = fromServer ? hist.recs.slice() : (gmv2Fb.records || []).filter(function(r){
         return gmv2NormName(r.name) === gmv2NormName(sel.name) &&
                gmv2NormCls(r.cls) === gmv2NormCls(sel.cls);
       });
@@ -5602,9 +5790,14 @@
         '<p class="stats-history-title">📜 Toàn bộ lịch sử của ' + escHtml(sel.name) +
         (sel.cls ? " · Lớp " + escHtml(sel.cls) : "") + " — <b>" + recs.length + " lần chơi</b>" +
         (recs.length ? " · Điểm trung bình <b>" + fmtPts(sum / recs.length) + "/10</b> · Cao nhất <b>" + fmtPts(best) + "/10</b>" : "") +
-        " (từ đầu tới giờ, không bị giới hạn bởi kỳ đang chọn)</p>";
+        (fromServer ? " (toàn bộ lịch sử trên máy chủ, không bị giới hạn bởi kỳ đang chọn)"
+                    : " (phần đã tải trong kỳ đang xem)") + "</p>" +
+        (hist && hist.key === key && hist.loading
+          ? '<p class="stats-note">⏳ Đang tải toàn bộ lịch sử của em từ máy chủ…</p>' : "") +
+        (hist && hist.key === key && hist.error
+          ? '<p class="stats-note">⚠️ ' + escHtml(hist.error) + "</p>" : "");
       if(!recs.length){
-        h += '<p class="stats-empty">Em chưa có lượt chơi nào trên máy này.</p></div>';
+        h += '<p class="stats-empty">Em chưa có lượt chơi nào trên máy chủ.</p></div>';
         return h;
       }
       h += '<div class="t-table-wrap"><table class="teacher-table"><tr><th>Ngày giờ</th><th>Bài</th><th>Điểm /10</th><th>Đúng</th></tr>' +
@@ -5624,7 +5817,14 @@
       var h = "";
       gmv2StatsSearchCache = [];
       if(q){
-        var all = gmv2StatsStudents(gmv2Load());
+        var all = gmv2StatsStudents(gmv2Fb.records || []);
+        /* Gộp thêm danh sách lớp: em chưa chơi trong kỳ vẫn tra được lịch sử máy chủ. */
+        var seenStu = {};
+        all.forEach(function(s){ seenStu[gmv2StatsStuKey(s)] = true; });
+        gmv2RosterEffective().forEach(function(ro){
+          var k = gmv2NormName(ro.name) + "|" + gmv2NormCls(ro.cls);
+          if(!seenStu[k]){ seenStu[k] = true; all.push({ name: ro.name, cls: ro.cls, n: 0, best: 0, avg: 0, last: null }); }
+        });
         var matches = all.filter(function(s){
           return gmv2NormName(s.name).indexOf(q) >= 0;
         }).sort(function(a, b){
@@ -5633,14 +5833,14 @@
         });
         gmv2StatsSearchCache = matches.slice(0, 20);
         if(!matches.length){
-          h += '<p class="stats-empty">🔍 Không thấy học sinh nào khớp “' + escHtml(gmv2StatsState.query) + '” trong dữ liệu trên máy này.</p>';
+          h += '<p class="stats-empty">🔍 Không thấy học sinh nào khớp “' + escHtml(gmv2StatsState.query) + '” trong danh sách lớp và số liệu máy chủ của kỳ đang xem.</p>';
         } else {
           h += '<p style="font-weight:700;margin:8px 0 4px">🔍 Tìm thấy ' + matches.length +
                ' em — bấm vào tên để xem toàn bộ lịch sử:</p>' +
             gmv2StatsSearchCache.map(function(s, i){
               return '<button type="button" class="name-pick-btn" data-stats-search-idx="' + i + '">' +
                 escHtml(s.name) + (s.cls ? " · Lớp " + escHtml(s.cls) : "") +
-                " · " + s.n + " lượt · cao nhất " + fmtPts(s.best) + "/10</button>";
+                (s.n ? " · " + s.n + " lượt trong kỳ · cao nhất " + fmtPts(s.best) + "/10" : " · chưa chơi trong kỳ này") + "</button>";
             }).join("") +
             (matches.length > 20 ? '<p class="stats-note">…và ' + (matches.length - 20) + ' em khác — thầy gõ thêm chữ để thu hẹp nhé.</p>' : "");
         }
@@ -5659,6 +5859,7 @@
     }
     function gmv2StatsSelectStudent(name, cls, scroll){
       gmv2StatsState.selected = { name: name, cls: cls };
+      gmv2FbFetchHistory(gmv2StatsState.selected);
       gmv2StatsRenderSearch();
       if(scroll){
         var box = $("stats-search-results");
@@ -5669,7 +5870,7 @@
       var box = $("teacher-stats");
       if(!box) return;
       var st = gmv2StatsState;
-      var all = gmv2Load();
+      var all = gmv2Fb.records || [];
       var range = gmv2StatsPeriodRange(st.period);
       var inPeriod = all.filter(function(r){ return gmv2StatsInRange(r, range); });
       var undated = all.filter(function(r){ return gmv2StatsTs(r) == null; }).length;
@@ -5703,7 +5904,11 @@
                      ["year", "Năm nay"], ["all", "Tất cả"]];
       var h = '<div class="import-box stats-box" id="stats-box">' +
         '<p class="stats-title">📈 Thống kê cho giáo viên</p>' +
-        '<p class="stats-note">Thống kê chỉ gồm kết quả <b>trên máy đang xem</b> + mã GM2 thầy đã nhập vào máy này — game không có máy chủ nên lượt chơi ở máy khác chưa tự đồng bộ lên đây.</p>' +
+        '<p class="stats-note">Nguồn số liệu: <b>máy chủ Firebase (thời gian thực)</b> — mọi lượt chơi của học sinh/khách tự gửi lên lúc chơi xong, có lượt mới là bảng tự nhảy số. Chỉ tài khoản Google của thầy mới đọc được số liệu này.</p>' +
+        (gmv2Fb.loading ? '<p class="stats-note">⏳ Đang tải số liệu từ máy chủ…</p>' : "") +
+        (gmv2Fb.error ? '<p class="stats-note" style="color:#B3261E;font-weight:700">⚠️ ' + escHtml(gmv2Fb.error) + "</p>" : "") +
+        (!gmv2Fb.loading && !gmv2Fb.error && window.gmfbReadLimit && all.length >= window.gmfbReadLimit(st.period)
+          ? '<p class="stats-note">ℹ️ Kỳ này có rất nhiều lượt — bảng đang hiện ' + all.length + ' lượt mới nhất (trần đọc để tiết kiệm quota miễn phí).</p>' : "") +
         '<div class="stats-periods" role="group" aria-label="Chọn kỳ thống kê">' +
         periods.map(function(p){
           return '<button type="button" class="stats-period-btn' + (st.period === p[0] ? " active" : "") +
@@ -5744,7 +5949,7 @@
       /* Bảng học sinh trong kỳ */
       h += "<h3>👩‍🎓 Học sinh trong kỳ</h3>";
       if(!sortedStudents.length){
-        h += '<p class="stats-empty">Chưa có lượt chơi nào trong kỳ này' + (st.cls ? " ở lớp đã lọc" : "") + " trên máy này.</p>";
+        h += '<p class="stats-empty">Chưa có lượt chơi nào trong kỳ này' + (st.cls ? " ở lớp đã lọc" : "") + " trên máy chủ.</p>";
       } else {
         var cols = [["name", "Họ tên"], [null, "Lớp"], ["n", "Số lượt"], ["best", "Cao nhất"],
                     ["avg", "Trung bình"], [null, "Lần chơi gần nhất"]];
@@ -5778,7 +5983,7 @@
             (st.classSortDir === 1 ? "⬆ Tăng dần" : "⬇ Giảm dần") + "</button></div>" +
         "</div>";
       if(!sortedClasses.length){
-        h += '<p class="stats-empty">Chưa có lớp nào có lượt chơi trong kỳ này trên máy này.</p>';
+        h += '<p class="stats-empty">Chưa có lớp nào có lượt chơi trong kỳ này trên máy chủ.</p>';
       } else {
         h += '<div class="t-table-wrap"><table class="teacher-table"><tr><th>Lớp</th><th>Bạn chơi</th><th>Lượt chơi</th><th>Trung bình</th><th>Cao nhất</th></tr>' +
           sortedClasses.map(function(c){
@@ -5791,7 +5996,7 @@
       }
       /* Tra cứu theo tên — toàn bộ lịch sử */
       h += "<h3>🔍 Tra cứu theo tên học sinh</h3>" +
-        '<p class="stats-note">Gõ tên (không dấu cũng tìm được) để xem <b>toàn bộ lịch sử</b> của một em từ đầu tới giờ: chơi mấy lần, từng lần ngày giờ nào, bài gì, điểm bao nhiêu. Phần này <b>không bị giới hạn bởi kỳ đang chọn</b> ở trên.</p>' +
+        '<p class="stats-note">Gõ tên (không dấu cũng tìm được) để xem <b>toàn bộ lịch sử trên máy chủ</b> của một em từ đầu tới giờ: chơi mấy lần, từng lần ngày giờ nào, bài gì, điểm bao nhiêu. Phần này <b>không bị giới hạn bởi kỳ đang chọn</b> ở trên.</p>' +
         '<input id="stats-search" class="stats-search-input" type="text" placeholder="Gõ tên học sinh, ví dụ: nguyen van an…" autocomplete="off" value="' +
         escHtml(st.query) + '" />' +
         '<div id="stats-search-results"></div>' +
@@ -5803,6 +6008,7 @@
         pbtns[i].addEventListener("click", function(){
           sndClick();
           st.period = this.getAttribute("data-stats-period");
+          gmv2FbStartWatch(st.period); /* nghe kỳ mới, hủy nghe kỳ cũ */
           gmv2RenderStats();
         });
       }
@@ -5860,14 +6066,14 @@
       var html = "";
       var labels = Object.keys(best);
       if(labels.length){
-        html += '<p style="font-weight:700;margin:0 0 10px">⭐ Điểm cao nhất của em:</p><div class="stat-chips">';
+        html += '<p style="font-weight:700;margin:0 0 10px;text-align:center">⭐ Điểm cao nhất</p><div class="stat-chips">';
         labels.forEach(function(l){
           html += '<span class="stat-chip">' + escHtml(l) + ": <b>" + escHtml(fmtPts(gmv2ScoreNum(best[l]))) + "/10</b> (" + best[l].correct + "/" + best[l].total + ")</span>";
         });
         html += "</div>";
       }
       if(!list.length){
-        html += '<p class="board-empty">Em chưa chơi lượt nào trên máy này. Chơi xong một lượt là kết quả sẽ hiện ở đây nghen! 🎮</p>';
+        html += '<p class="board-empty">Chưa có kết quả.</p>';
       } else {
         html += '<div class="t-table-wrap"><table class="teacher-table"><tr><th>Ngày</th><th>Bài</th><th>Điểm /10</th><th>Đúng</th><th>Chuỗi dài nhất</th><th>Thời gian</th></tr>';
         list.slice(0, 50).forEach(function(r){
@@ -5898,8 +6104,11 @@
       gmv2AttachCode(rec);
       var arr = gmv2Load(); arr.push(rec); gmv2SaveAll(arr);
       if(typeof gmv2ShopCreditRun === "function") gmv2ShopCreditRun(rec, p);
+      /* Firebase: gửi nền lên máy chủ (hàng đợi gửi bù khi mạng lỗi,
+         không làm chậm màn kết quả, mỗi lượt một mã riêng). */
+      if(window.gmfbSubmitResult) window.gmfbSubmitResult(rec);
       var note = $("save-note");
-      if(note){ note.textContent = "✅ Đã lưu kết quả của " + rec.name + " (" + rec.cls + ") — " + fmtPts(gmv2ScoreNum(rec)) + "/10 vào máy này."; note.classList.remove("hidden"); }
+      if(note){ note.textContent = "✅ Đã lưu: " + rec.name + " (" + rec.cls + ") — " + fmtPts(gmv2ScoreNum(rec)) + "/10"; note.classList.remove("hidden"); }
       return rec;
     }
     function gmv2ResultLine(rec){
@@ -5929,12 +6138,12 @@
     function gmv2CsvCell(v){ v = String(v == null ? "" : v); return '"' + v.replace(/"/g, '""') + '"'; }
     function gmv2ExportCsv(){
       var arr = gmv2Load(); if(!arr.length){ alert("Chưa có kết quả nào lưu trên máy này."); return; }
-      var head = ["Ngày giờ","Họ tên","Mã số HS","Lớp","Trường","Khối","Bài","Điểm /10","Câu đúng","Tổng câu","TN đúng","TN tổng","Đ/S đúng","Đ/S tổng","TLN đúng","TLN tổng","Chuỗi dài nhất","Điểm thưởng","Thời gian (giây)","Chủ đề yếu","Nguồn"];
+      var head = ["Ngày giờ","Họ tên","Lớp","Trường","Khối","Bài","Điểm /10","Câu đúng","Tổng câu","TN đúng","TN tổng","Đ/S đúng","Đ/S tổng","TLN đúng","TLN tổng","Chuỗi dài nhất","Điểm thưởng","Thời gian (giây)","Chủ đề yếu","Nguồn"];
       var lines = [head.map(gmv2CsvCell).join(",")];
       arr.forEach(function(r){
         var d = new Date(r.ts);
         var dt = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear() + " " + ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
-        lines.push([dt, r.name, gmv2CodeOf(r), r.cls, r.school || GMV2_SCHOOL_DEFAULT, r.grade, r.label, fmtPts(gmv2ScoreNum(r)), r.correct, r.total,
+        lines.push([dt, r.name, r.cls, r.school || GMV2_SCHOOL_DEFAULT, r.grade, r.label, fmtPts(gmv2ScoreNum(r)), r.correct, r.total,
           r.mc ? r.mc[0] : "", r.mc ? r.mc[1] : "", r.tf ? r.tf[0] : "", r.tf ? r.tf[1] : "",
           r.short ? r.short[0] : "", r.short ? r.short[1] : "", r.streak, r.bonus, r.secs != null ? r.secs : "", r.weak,
           r.imported ? "Nhập từ mã" : "Máy này"].map(gmv2CsvCell).join(","));
@@ -5987,8 +6196,8 @@
       h += "<h3 style='margin:14px 0 6px'>🏆 Top 5 điểm cao nhất (trên máy này)</h3><ol class='top-list'>" +
         top.map(function(r, i){ return "<li>" + escHtml(r.name) + " (" + escHtml(r.cls) + ") — <b>" + fmtPts(gmv2ScoreNum(r)) + "/10</b> · " + escHtml(r.label) + "</li>"; }).join("") + "</ol>";
       gmv2TeacherStudents = stus;
-      h += "<h3 style='margin:14px 0 6px'>👩‍🎓 Tổng kết theo học sinh</h3><div class='t-table-wrap'><table class='teacher-table'><tr><th>Họ tên</th><th>Mã số HS</th><th>Lớp</th><th>Trường</th><th>Số lượt</th><th>Cao nhất</th><th>Trung bình</th><th>Phiếu</th></tr>" +
-        stus.map(function(s, si){ return "<tr><td>" + escHtml(s.name) + "</td><td>" + escHtml(gmv2CodeOf({ name: s.name, cls: s.cls })) + "</td><td>" + escHtml(s.cls) + "</td><td>" + escHtml(s.school) + "</td><td>" + s.n + "</td><td><b>" + fmtPts(s.best) + "</b></td><td>" + fmtPts(s.sum/s.n) + "</td><td><button class='btn-ghost' type='button' data-act='slip' data-idx='" + si + "'>🖨️ In phiếu</button></td></tr>"; }).join("") + "</table></div>";
+      h += "<h3 style='margin:14px 0 6px'>👩‍🎓 Tổng kết theo học sinh</h3><div class='t-table-wrap'><table class='teacher-table'><tr><th>Họ tên</th><th>Lớp</th><th>Trường</th><th>Số lượt</th><th>Cao nhất</th><th>Trung bình</th><th>Phiếu</th></tr>" +
+        stus.map(function(s, si){ return "<tr><td>" + escHtml(s.name) + "</td><td>" + escHtml(s.cls) + "</td><td>" + escHtml(s.school) + "</td><td>" + s.n + "</td><td><b>" + fmtPts(s.best) + "</b></td><td>" + fmtPts(s.sum/s.n) + "</td><td><button class='btn-ghost' type='button' data-act='slip' data-idx='" + si + "'>🖨️ In phiếu</button></td></tr>"; }).join("") + "</table></div>";
       var slipClasses = [];
       stus.forEach(function(s){ if(slipClasses.indexOf(s.cls) < 0) slipClasses.push(s.cls); });
       slipClasses.sort();
@@ -6000,11 +6209,11 @@
         h += "<h3 style='margin:14px 0 6px'>⚠️ Chủ đề học sinh sai nhiều nhất</h3><ul style='margin:6px 0;line-height:1.7'>" +
           weakKeys.map(function(w){ return "<li>" + escHtml(w) + "</li>"; }).join("") + "</ul>";
       }
-      h += "<h3 style='margin:14px 0 6px'>🕒 Các lượt chơi gần đây</h3><div class='t-table-wrap'><table class='teacher-table'><tr><th>Ngày giờ</th><th>Họ tên</th><th>Mã số HS</th><th>Lớp</th><th>Trường</th><th>Bài</th><th>Điểm</th><th>Đúng</th><th>TN</th><th>Đ/S</th><th>TLN</th></tr>" +
+      h += "<h3 style='margin:14px 0 6px'>🕒 Các lượt chơi gần đây</h3><div class='t-table-wrap'><table class='teacher-table'><tr><th>Ngày giờ</th><th>Họ tên</th><th>Lớp</th><th>Trường</th><th>Bài</th><th>Điểm</th><th>Đúng</th><th>TN</th><th>Đ/S</th><th>TLN</th></tr>" +
         arr.slice(-20).reverse().map(function(r){
           var d = new Date(r.ts);
           var dt = d.getDate() + "/" + (d.getMonth()+1) + " " + ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
-          return "<tr><td>" + dt + "</td><td>" + escHtml(r.name) + (r.imported ? " 📥" : "") + "</td><td>" + escHtml(gmv2CodeOf(r)) + "</td><td>" + escHtml(r.cls) + "</td><td>" + escHtml(r.school || GMV2_SCHOOL_DEFAULT) + "</td><td>" + escHtml(r.label) + "</td><td><b>" + fmtPts(gmv2ScoreNum(r)) + "</b></td><td>" + r.correct + "/" + r.total + "</td><td>" + (r.mc ? r.mc[0]+"/"+r.mc[1] : "—") + "</td><td>" + (r.tf ? r.tf[0]+"/"+r.tf[1] : "—") + "</td><td>" + (r.short ? r.short[0]+"/"+r.short[1] : "—") + "</td></tr>";
+          return "<tr><td>" + dt + "</td><td>" + escHtml(r.name) + (r.imported ? " 📥" : "") + "</td><td>" + escHtml(r.cls) + "</td><td>" + escHtml(r.school || GMV2_SCHOOL_DEFAULT) + "</td><td>" + escHtml(r.label) + "</td><td><b>" + fmtPts(gmv2ScoreNum(r)) + "</b></td><td>" + r.correct + "/" + r.total + "</td><td>" + (r.mc ? r.mc[0]+"/"+r.mc[1] : "—") + "</td><td>" + (r.tf ? r.tf[0]+"/"+r.tf[1] : "—") + "</td><td>" + (r.short ? r.short[0]+"/"+r.short[1] : "—") + "</td></tr>";
         }).join("") + "</table></div>";
       /* Khối 6: thi đua lớp + cần quan tâm + câu sai nhiều nhất */
       h += gmv2ClassRaceHTML(arr);
@@ -6014,7 +6223,11 @@
       gmv2AdminRender(); /* KHỐI 7 */
       gmv2RenderTeacherRank(); /* BẢNG XẾP HẠNG THI ĐUA phía thầy (07/12/2026) */
     }
-    function gmv2OpenTeacher(){ gmv2RenderTeacher(); gmv2RenderRosterSummary(); show("teacher"); }
+    function gmv2OpenTeacher(){
+      gmv2RenderTeacherAuthBar();
+      gmv2FbStartWatch(gmv2StatsState.period);
+      gmv2RenderTeacher(); gmv2RenderRosterSummary(); show("teacher");
+    }
     (function gmv2Init(){
       try{
         var raw = localStorage.getItem(GMV2_PLAYER);
@@ -6037,7 +6250,7 @@
     /* ================= KHỐI 6: DANH SÁCH LỚP + PHÂN TÍCH (mở rộng v2) ================
        1) Câu sai nhiều nhất · 2) Luyện lại câu sai · 3) Thi đua giữa các lớp ·
        4) Cần quan tâm · 5) Phiếu báo phụ huynh · 6) Báo cáo sáng kiến ·
-       7) Nhập danh sách lớp từ Excel/CSV (mã số HS).
+       7) Nhập danh sách lớp từ Excel/CSV (họ tên + lớp).
        Mọi hàm mới đều đi qua gmv2Load() / localStorage như khối 4–5. */
     var GMV2_ROSTER_KEY = "gameMathV2Roster";
     /* Danh sách lớp HIỆU DỤNG: danh sách thầy nhập tay (localStorage) nếu có,
@@ -6045,7 +6258,7 @@
     function gmv2RosterEffective(){
       var imp = gmv2RosterLoad();
       if(imp.length) return imp;
-      return GMV2_ROSTER_DEFAULT.map(function(e){ return { code: e[0], name: e[1], cls: e[2], dob: e[3] }; });
+      return GMV2_ROSTER_DEFAULT.map(function(e){ return { name: e[0], cls: e[1] }; });
     }
     function gmv2NormCls(s){
       return String(s == null ? "" : s).replace(/\s/g, "").replace(/[.\-]/g, "/");
@@ -6062,13 +6275,6 @@
       }
       return best;
     }
-    function gmv2FindRosterByCode(code){
-      var c = String(code == null ? "" : code).replace(/\D/g, "");
-      if(!c) return null;
-      var list = gmv2RosterEffective();
-      for(var i=0;i<list.length;i++){ if(String(list[i].code || "").replace(/\D/g, "") === c) return list[i]; }
-      return null;
-    }
     var gmv2TeacherStudents = []; /* học sinh ở bảng tổng kết (để nút In phiếu tra cứu) */
     var gmv2CurrentSlipIdx = -1;
     /* ---------- Danh sách lớp (mục 7) ---------- */
@@ -6080,44 +6286,24 @@
     function gmv2NormName(s){
       return stripAcc(String(s == null ? "" : s)).toLowerCase().replace(/\s+/g, " ").trim();
     }
-    function gmv2FindRosterCode(name, cls){
-      var n = gmv2NormName(name); if(!n) return "";
-      var list = gmv2RosterEffective();
-      var best = null;
-      for(var i=0;i<list.length;i++){
-        if(gmv2NormName(list[i].name) === n){
-          if(cls && gmv2NormName(list[i].cls) === gmv2NormName(cls)) return list[i].code || "";
-          if(!best) best = list[i];
-        }
-      }
-      return best ? (best.code || "") : "";
-    }
-    function gmv2AttachCode(rec){
-      if(!rec) return rec;
-      if(!rec.code) rec.code = gmv2FindRosterCode(rec.name, rec.cls);
-      return rec;
-    }
-    function gmv2CodeOf(r){
-      if(!r) return "";
-      return r.code || gmv2FindRosterCode(r.name, r.cls) || "";
-    }
+    function gmv2AttachCode(rec){ if(rec) delete rec.code; return rec; }
     /* ---------- Gợi ý tên học sinh (mặt học sinh — CHỈ HIỆN TÊN, ẨN DANH SÁCH) ----------
        Danh sách lớp chỉ nằm trong dữ liệu (database), KHÔNG hiện thành danh sách cho học sinh xem.
        Sau khi chọn khối, em gõ tên vào ô Họ tên (từ 2 ký tự) thì app mới hiện tối đa 10 tên khớp
        trong khối đó để em bấm chọn — tìm là ra em đó. Tên trùng nhau hiện kèm lớp để phân biệt.
-       KHÔNG hiện mã định danh, KHÔNG hiện ngày sinh ở mặt học sinh. */
+       Chỉ hiện tên + lớp, không hiện thông tin nào khác của em. */
     function gmv2RenderNamePicker(){
       var inp = $("player-name"), listBox = $("name-picker-list"), note = $("name-picker-note");
       if(!inp || !listBox) return;
       var q = gmv2NormName(inp.value || "");
       if(!q){
         listBox.innerHTML = ""; listBox.style.display = "none";
-        if(note) note.textContent = selectedGrade ? "Gõ tên để tìm trong khối " + selectedGrade + " nhé." : "Gõ tên để tìm nhé.";
+        if(note) note.textContent = "";
         return;
       }
       if(q.length < 2){
         listBox.innerHTML = ""; listBox.style.display = "none";
-        if(note) note.textContent = "Em gõ thêm vài chữ cái để tìm tên nhé.";
+        if(note) note.textContent = "";
         return;
       }
       var roster = gmv2RosterEffective();
@@ -6127,9 +6313,7 @@
       });
       if(!matches.length){
         listBox.innerHTML = ""; listBox.style.display = "none";
-        if(note) note.textContent = selectedGrade
-          ? "Không thấy tên nào khớp trong khối " + selectedGrade + " — em kiểm tra lại hoặc gõ tên đầy đủ vào ô nhé."
-          : "Không thấy tên nào khớp — em kiểm tra lại hoặc gõ tên đầy đủ vào ô nhé.";
+        if(note) note.textContent = "Không thấy tên khớp.";
         return;
       }
       var total = matches.length;
@@ -6139,8 +6323,8 @@
       }).join("");
       listBox.style.display = "";
       if(note) note.textContent = total > 10
-        ? "Tìm thấy " + total + " em — chỉ hiện 10 em đầu, em gõ thêm để thu hẹp nhé."
-        : "Tìm thấy " + total + " em — bấm vào tên của em nhé.";
+        ? "Tìm thấy " + total + " em · hiện 10 em đầu."
+        : "Tìm thấy " + total + " em.";
       var btns = listBox.querySelectorAll(".name-pick-btn");
       for(var i=0;i<btns.length;i++){
         btns[i].addEventListener("click", function(){
@@ -6176,20 +6360,20 @@
       var q = gmv2NormCls(inp.value || "");
       if(!classes.length){
         listBox.innerHTML = ""; listBox.style.display = "none";
-        if(note) note.textContent = selectedGrade ? "Khối " + selectedGrade + " chưa có danh sách lớp sẵn — em gõ tên lớp tự do nhé." : "";
+        if(note) note.textContent = "";
         return;
       }
       var shown = classes.filter(function(c){ return !q || gmv2NormCls(c).indexOf(q) >= 0; });
       if(!shown.length){
         listBox.innerHTML = ""; listBox.style.display = "none";
-        if(note) note.textContent = "Không có lớp nào khớp — em gõ tên lớp đầy đủ nhé.";
+        if(note) note.textContent = "Không có lớp khớp.";
         return;
       }
       listBox.innerHTML = shown.map(function(c){
         return "<button type=\"button\" class=\"name-pick-btn\" data-cls=\"" + escHtml(c) + "\">Lớp " + escHtml(c) + "</button>";
       }).join("");
       listBox.style.display = "";
-      if(note) note.textContent = "Bấm vào lớp của em nhé.";
+      if(note) note.textContent = "";
       var btns = listBox.querySelectorAll(".name-pick-btn");
       for(var i=0;i<btns.length;i++){
         btns[i].addEventListener("click", function(){
@@ -6201,33 +6385,11 @@
         });
       }
     }
-    /* Đăng nhập chơi bằng mã định danh (không bắt buộc — chế độ khách = gõ tên tay).
-       Học sinh gõ đúng 10 chữ số khớp danh sách thì app tự điền tên + lớp, rồi tự xóa mã khỏi ô. */
-    function gmv2CodeLogin(){
-      var inp = $("player-code"), note = $("player-code-note");
-      if(!inp) return;
-      var code = String(inp.value || "").replace(/\D/g, "");
-      if(code.length < 10){ if(note) note.textContent = ""; return; }
-      var entry = gmv2FindRosterByCode(code);
-      if(!entry){
-        if(note) note.textContent = "⚠️ Không tìm thấy mã này trong danh sách — em kiểm tra lại hoặc gõ tên vào ô Họ tên ở trên nhé.";
-        return;
-      }
-      if($("player-name")) $("player-name").value = entry.name;
-      if($("player-class")) $("player-class").value = entry.cls;
-      gmv2SavePlayer({ name: entry.name, cls: entry.cls, school: ($("player-school") && $("player-school").value || "").trim() || GMV2_SCHOOL_DEFAULT });
-      inp.value = "";
-      if(note) note.textContent = "✅ Đã nhận ra: " + entry.name + " (" + entry.cls + ") — mã đã tự xóa khỏi ô này.";
-      var sn = $("player-saved-note");
-      if(sn) sn.textContent = "✅ Đã chọn: " + entry.name + " (" + entry.cls + ")";
-      gmv2RefreshPlayerToggle();
-    }
-
     /* ---------- Tìm kiếm học sinh (mặt thầy — bảng tổng kết) ----------
        Gõ tên (khớp một phần, không phân biệt hoa/thường, không dấu cũng được)
-       hoặc mã định danh (đúng 10 chữ số) → hiện thẻ thông tin của học sinh đó:
-       họ tên, lớp, mã định danh, ngày sinh, số lần chơi, điểm TB, cao nhất,
-       chủ đề yếu nhất, nút xem toàn bộ lượt chơi. Không khớp → "Không tìm thấy học sinh". */
+       → hiện thẻ thông tin của học sinh đó: họ tên, lớp, số lần chơi,
+       điểm TB, cao nhất, chủ đề yếu nhất, nút xem toàn bộ lượt chơi.
+       Không khớp → "Không tìm thấy học sinh". */
     function gmv2StudentStats(name, cls){
       var recs = gmv2Load().filter(function(r){ return gmv2NormName(r.name) === gmv2NormName(name) && (!cls || gmv2NormName(r.cls) === gmv2NormName(cls)); });
       var n = recs.length, best = 0, sum = 0;
@@ -6238,7 +6400,7 @@
     function gmv2StudentCardHTML(entry){
       var st = gmv2StudentStats(entry.name, entry.cls);
       var h = "<div class=\"teacher-search-card\"><h4>👩‍🎓 " + escHtml(entry.name) + " · Lớp " + escHtml(entry.cls) + "</h4>" +
-        "<p style=\"margin:4px 0\"><b>Mã định danh:</b> " + escHtml(entry.code || "—") + " · <b>Ngày sinh:</b> " + escHtml(entry.dob || "—") + "</p>" +
+        "" +
         "<p style=\"margin:4px 0\"><b>Số lần chơi:</b> " + st.n + " lượt · <b>Điểm trung bình:</b> <b>" + (st.avg == null ? "—" : fmtPts(st.avg) + "/10") + "</b> · <b>Điểm cao nhất:</b> <b>" + fmtPts(st.best) + "/10</b></p>" +
         (st.weak ? "<p style=\"margin:4px 0\"><b>Chủ đề yếu nhất:</b> " + escHtml(st.weak) + "</p>" : "") +
         (st.n ? "<button class=\"btn-ghost search-history-btn\" type=\"button\">📜 Xem toàn bộ " + st.n + " lượt chơi của em</button> <button class=\"btn-ghost admin-del-btn\" type=\"button\" data-admin-del-student=\"" + escHtml(entry.name) + "\" data-admin-del-cls=\"" + escHtml(entry.cls) + "\">🗑️ Xóa kết quả của em</button><div class=\"search-history\" style=\"margin-top:8px\"></div>"
@@ -6276,13 +6438,6 @@
       var q = String(inp.value || "").trim();
       if(!q){ box.innerHTML = ""; return; }
       var roster = gmv2RosterEffective();
-      var digits = q.replace(/\D/g, "");
-      if(digits.length === 10 && digits === q.replace(/\s/g, "")){
-        var entry = gmv2FindRosterByCode(digits);
-        if(!entry){ box.innerHTML = "<p style=\"font-weight:700\">🔍 Không tìm thấy học sinh.</p>"; return; }
-        gmv2ShowStudentCard(entry);
-        return;
-      }
       var nq = gmv2NormName(q);
       var matches = roster.filter(function(r){ return gmv2NormName(r.name).indexOf(nq) >= 0; });
       if(!matches.length){ box.innerHTML = "<p style=\"font-weight:700\">🔍 Không tìm thấy học sinh.</p>"; return; }
@@ -6290,15 +6445,13 @@
       var shown = matches.slice(0, 20);
       box.innerHTML = "<p style=\"font-weight:700\">🔍 Tìm thấy " + matches.length + " em — bấm vào tên để xem thẻ:</p>" +
         shown.map(function(r){
-          return "<button type=\"button\" class=\"name-pick-btn\" data-code=\"" + escHtml(r.code || "") + "\" data-name=\"" + escHtml(r.name) + "\" data-cls=\"" + escHtml(r.cls) + "\">" + escHtml(r.name) + " · " + escHtml(r.cls) + " · " + escHtml(r.code || "") + "</button>";
+          return "<button type=\"button\" class=\"name-pick-btn\" data-name=\"" + escHtml(r.name) + "\" data-cls=\"" + escHtml(r.cls) + "\">" + escHtml(r.name) + " · " + escHtml(r.cls) + "</button>";
         }).join("") +
         (matches.length > 20 ? "<p class=\"player-note\">…và " + (matches.length - 20) + " em khác — gõ thêm chữ để thu hẹp nhé.</p>" : "");
       var btns = box.querySelectorAll(".name-pick-btn");
       for(var i=0;i<btns.length;i++){
         btns[i].addEventListener("click", function(){
-          var code = this.getAttribute("data-code");
-          var entry = code ? gmv2FindRosterByCode(code) : null;
-          if(!entry) entry = gmv2FindRosterEntry(this.getAttribute("data-name"), this.getAttribute("data-cls"));
+          var entry = gmv2FindRosterEntry(this.getAttribute("data-name"), this.getAttribute("data-cls"));
           if(entry) gmv2ShowStudentCard(entry);
         });
       }
@@ -6357,12 +6510,11 @@
         if(allEmpty) continue;
         var name = String(row[col.name] == null ? "" : row[col.name]).trim();
         var cls = String(row[col.cls] == null ? "" : row[col.cls]).trim();
-        var code = (col.code != null) ? String(row[col.code] == null ? "" : row[col.code]).trim() : "";
         if(!name || !cls){ errors.push({ row: r+1, reason: "Thiếu họ tên hoặc lớp." }); continue; }
         var k = gmv2NormName(name) + "|" + gmv2NormName(cls);
         if(seen[k]){ errors.push({ row: r+1, reason: "Trùng học sinh " + name + " (" + cls + ")." }); continue; }
         seen[k] = true;
-        roster.push({ code: code, name: name, cls: cls });
+        roster.push({ name: name, cls: cls });
       }
       return { roster: roster, errors: errors };
     }
@@ -6438,8 +6590,8 @@
     function gmv2ExportRosterCsv(){
       var list = gmv2RosterEffective();
       if(!list.length){ alert("Chưa có danh sách lớp nào để xuất."); return; }
-      var lines = [["Mã số HS","Họ tên","Lớp"].map(gmv2CsvCell).join(",")];
-      list.forEach(function(r){ lines.push([r.code, r.name, r.cls].map(gmv2CsvCell).join(",")); });
+      var lines = [["Họ tên","Lớp"].map(gmv2CsvCell).join(",")];
+      list.forEach(function(r){ lines.push([r.name, r.cls].map(gmv2CsvCell).join(",")); });
       var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "danh-sach-lop.csv";
@@ -6471,41 +6623,17 @@
       });
     }
 
-    /* ================= KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy — sau khóa PIN) ================
-       Thầy yêu cầu 30/11/2026 (call): xóa kết quả từng HS, xóa toàn bộ kết quả,
-       up nguyên danh sách lớp mới (file .xlsx/.csv hoặc dán), xóa nguyên danh sách
-       lớp (từng lớp hoặc toàn bộ) — mỗi thao tác đều hiện rõ sẽ xóa/thay cái gì
-       trước khi xác nhận. Học sinh mở link CHỈ thấy màn chơi: toàn bộ khu vực
-       này nằm trong màn "Bảng tổng kết (dành cho thầy)", mà màn đó chỉ mở được
-       sau khi nhập đúng mã PIN do thầy tự đặt lần đầu (chỉ lưu dạng băm trên máy
-       thầy, đổi được trong khu quản trị). Không có máy chủ, không gửi dữ liệu đi đâu. */
-    var GMV2_ADMIN_PIN_KEY = "gameMathV2AdminPin";
+    /* ================= KHỐI 7: QUẢN TRỊ DỮ LIỆU (chỉ thầy) =================
+       Khu thầy (bảng tổng kết + thống kê máy chủ + quản trị dữ liệu trên máy)
+       chỉ mở khi đăng nhập Google đúng tài khoản của thầy
+       (hieuthienvl@gmail.com, email đã xác minh). Không còn mã tự đặt:
+       học sinh không có đường vào, và Firestore Rules phía máy chủ cũng chỉ
+       cho đúng tài khoản thầy đọc số liệu. Sai tài khoản là bị chặn rõ ràng,
+       đăng xuất được trong khu thầy. */
     var gmv2AdminUnlocked = false;
     var gmv2AdminConfirmResolve = null;
-    var gmv2AdminPinFails = 0, gmv2AdminPinLockUntil = 0;
     var gmv2AdminPendingRoster = null; /* bản xem trước danh sách chờ thầy xác nhận thay */
 
-    function gmv2AdminHash(pin, salt){
-      var s = String(salt) + ":" + String(pin), h = 5381;
-      for(var i=0;i<s.length;i++){ h = (((h << 5) + h) + s.charCodeAt(i)) >>> 0; }
-      return h.toString(16);
-    }
-    function gmv2AdminPinStored(){
-      try{ return localStorage.getItem(GMV2_ADMIN_PIN_KEY) || ""; }catch(e){ return ""; }
-    }
-    function gmv2AdminPinSet(){ return !!gmv2AdminPinStored(); }
-    function gmv2AdminSetPin(pin){
-      var salt = "";
-      for(var i=0;i<8;i++){ salt += "0123456789abcdef"[Math.floor(Math.random()*16)]; }
-      try{ localStorage.setItem(GMV2_ADMIN_PIN_KEY, salt + ":" + gmv2AdminHash(pin, salt)); }catch(e){}
-    }
-    function gmv2AdminCheckPin(pin){
-      var stored = gmv2AdminPinStored();
-      if(!stored) return false;
-      var parts = stored.split(":");
-      return parts.length === 2 && gmv2AdminHash(pin, parts[0]) === parts[1];
-    }
-    function gmv2AdminValidPin(pin){ return /^\d{4,6}$/.test(String(pin || "")); }
 
     /* Hộp xác nhận chung: hiện rõ sẽ xóa/thay cái gì, trả về Promise<boolean>. */
     function gmv2AdminConfirm(opts){
@@ -6543,76 +6671,54 @@
       });
     }
 
-    /* ----- Khóa PIN: cổng vào màn thầy ----- */
+    /* ----- Cổng vào khu thầy: đăng nhập Google đúng tài khoản thầy ----- */
     function gmv2AdminGateTeacher(){
-      if(gmv2AdminUnlocked){ gmv2OpenTeacher(); return; }
-      gmv2AdminAskPin(function(){ gmv2AdminUnlocked = true; gmv2OpenTeacher(); });
+      if(gmv2FbTeacherOk()){ gmv2AdminUnlocked = true; gmv2OpenTeacher(); return; }
+      gmv2AdminAskGoogle();
     }
-    function gmv2AdminAskPin(onOk){
+    function gmv2AdminAskGoogle(){
       var card = $("modal-card"); if(!card) return;
-      var isSetup = !gmv2AdminPinSet();
-      var locked = Date.now() < gmv2AdminPinLockUntil;
-      var waitSec = locked ? Math.ceil((gmv2AdminPinLockUntil - Date.now())/1000) : 0;
       card.innerHTML = "<h2>🔐 Khu vực dành cho thầy</h2>" +
-        (isSetup
-          ? "<p style=\"line-height:1.6\">Thầy đặt <b>mã PIN 4–6 chữ số</b> để khóa khu vực này (chỉ lưu trên máy thầy; nhập sai không vào được). Học sinh mở link sẽ <b>không thấy</b> khu vực này — các em chỉ chơi thôi.</p>" +
-            "<p><label style=\"font-weight:700\">Mã PIN mới (4–6 chữ số)</label><br><input id=\"admin-pin-new\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
-            "<p><label style=\"font-weight:700\">Nhập lại mã PIN</label><br><input id=\"admin-pin-new2\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>"
-          : "<p style=\"line-height:1.6\">Nhập <b>mã PIN của thầy</b> để mở bảng tổng kết và khu quản trị dữ liệu.</p>" +
-            "<p><input id=\"admin-pin-entry\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>") +
-        "<p id=\"admin-pin-err\" style=\"color:#B3261E;font-weight:700;min-height:1.4em\">" + (locked ? "⏳ Nhập sai quá 5 lần — chờ " + waitSec + " giây rồi thử lại." : "") + "</p>" +
+        "<p style=\"line-height:1.6\">Thầy đăng nhập bằng <b>tài khoản Google của thầy</b> (hieuthienvl@gmail.com) để mở bảng tổng kết, thống kê máy chủ và khu quản trị. Tài khoản khác sẽ bị chặn.</p>" +
+        "<p id=\"admin-google-err\" style=\"color:#B3261E;font-weight:700;min-height:1.4em\"></p>" +
         "<div class=\"modal-actions\">" +
-        "<button class=\"btn-check\" type=\"button\" id=\"admin-pin-ok\"" + (locked ? " disabled" : "") + ">" + (isSetup ? "🔐 Đặt mã PIN và mở khu vực thầy" : "🔓 Mở khu vực thầy") + "</button>" +
-        "<button class=\"btn-ghost\" type=\"button\" id=\"admin-pin-cancel\">Đóng</button></div>";
+        "<button class=\"btn-check\" type=\"button\" id=\"admin-google-ok\">🔑 Đăng nhập Google của thầy</button>" +
+        "<button class=\"btn-ghost\" type=\"button\" id=\"admin-google-cancel\">Đóng</button></div>";
       $("modal-overlay").classList.remove("hidden");
-      var first = $(isSetup ? "admin-pin-new" : "admin-pin-entry");
-      if(first) first.focus();
-      function fail(msg){ var e = $("admin-pin-err"); if(e) e.textContent = msg; }
-      function submit(){
-        if(Date.now() < gmv2AdminPinLockUntil){ fail("⏳ Đang khóa tạm — thử lại sau ít phút."); return; }
-        if(isSetup){
-          var p1 = $("admin-pin-new").value.trim(), p2 = $("admin-pin-new2").value.trim();
-          if(!gmv2AdminValidPin(p1)){ fail("⚠️ Mã PIN phải là 4–6 chữ số."); return; }
-          if(p1 !== p2){ fail("⚠️ Hai lần nhập chưa khớp — thầy nhập lại nhé."); return; }
-          gmv2AdminSetPin(p1); gmv2CloseModal(); onOk();
-        } else {
-          var p = $("admin-pin-entry").value.trim();
-          if(gmv2AdminCheckPin(p)){ gmv2AdminPinFails = 0; gmv2CloseModal(); onOk(); }
-          else {
-            gmv2AdminPinFails++;
-            if(gmv2AdminPinFails >= 5){ gmv2AdminPinLockUntil = Date.now() + 60000; gmv2AdminPinFails = 0; fail("⛔ Sai quá 5 lần — khóa 60 giây."); var okb = $("admin-pin-ok"); if(okb) okb.disabled = true; }
-            else fail("❌ Sai mã PIN (" + gmv2AdminPinFails + "/5). Thầy nhập lại nhé.");
-            var inp = $("admin-pin-entry"); if(inp){ inp.value = ""; inp.focus(); }
-          }
-        }
-      }
-      $("admin-pin-ok").addEventListener("click", function(){ sndClick(); submit(); });
-      $("admin-pin-cancel").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); });
-      card.querySelectorAll("input").forEach(function(inp){ inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); submit(); } }); });
-    }
-    function gmv2AdminChangePin(){
-      var card = $("modal-card"); if(!card) return;
-      card.innerHTML = "<h2>🔑 Đổi mã PIN quản trị</h2>" +
-        "<p><label style=\"font-weight:700\">Mã PIN hiện tại</label><br><input id=\"admin-pin-cur\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
-        "<p><label style=\"font-weight:700\">Mã PIN mới (4–6 chữ số)</label><br><input id=\"admin-pin-new3\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
-        "<p><label style=\"font-weight:700\">Nhập lại mã PIN mới</label><br><input id=\"admin-pin-new4\" class=\"pin-input\" type=\"password\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" placeholder=\"••••\" /></p>" +
-        "<p id=\"admin-pin-err\" style=\"color:#B3261E;font-weight:700;min-height:1.4em\"></p>" +
-        "<div class=\"modal-actions\"><button class=\"btn-check\" type=\"button\" id=\"admin-pin-change-ok\">🔑 Đổi mã PIN</button>" +
-        "<button class=\"btn-ghost\" type=\"button\" id=\"admin-pin-change-cancel\">Đóng</button></div>";
-      $("modal-overlay").classList.remove("hidden");
-      var cur = $("admin-pin-cur"); if(cur) cur.focus();
-      function fail(msg){ var e = $("admin-pin-err"); if(e) e.textContent = msg; }
-      $("admin-pin-change-ok").addEventListener("click", function(){
+      function fail(msg){ var e = $("admin-google-err"); if(e) e.textContent = msg; }
+      $("admin-google-ok").addEventListener("click", function(){
         sndClick();
-        var curV = $("admin-pin-cur").value.trim();
-        var p1 = $("admin-pin-new3").value.trim(), p2 = $("admin-pin-new4").value.trim();
-        if(!gmv2AdminCheckPin(curV)){ fail("❌ Mã PIN hiện tại chưa đúng."); return; }
-        if(!gmv2AdminValidPin(p1)){ fail("⚠️ Mã PIN mới phải là 4–6 chữ số."); return; }
-        if(p1 !== p2){ fail("⚠️ Hai lần nhập mã mới chưa khớp."); return; }
-        gmv2AdminSetPin(p1); gmv2CloseModal();
-        var m = $("admin-msg"); if(m) m.textContent = "✅ Đã đổi mã PIN quản trị.";
+        var btn = $("admin-google-ok");
+        if(!window.gmfbTeacherSignIn){
+          fail("⚠️ Chưa tải được mô-đun Firebase (mạng chặn?). Thầy kiểm tra mạng rồi thử lại nhé.");
+          return;
+        }
+        btn.disabled = true;
+        fail("⏳ Đang mở đăng nhập Google…");
+        window.gmfbTeacherSignIn().then(function(user){
+          window.gmv2OnFbAuth(user);
+          if(gmv2FbTeacherOk()){
+            gmv2AdminUnlocked = true;
+            gmv2CloseModal();
+            gmv2OpenTeacher();
+          } else {
+            btn.disabled = false;
+            fail("⛔ Tài khoản này không phải tài khoản thầy nên không vào được khu thầy.");
+          }
+        }).catch(function(err){
+          btn.disabled = false;
+          var code = err && err.code ? String(err.code) : "";
+          if(err && /không phải tài khoản thầy/.test(String(err.message || "")))
+            fail("⛔ Tài khoản này không phải tài khoản thầy nên không vào được khu thầy. Thầy chọn đúng hieuthienvl@gmail.com nhé.");
+          else if(code.indexOf("popup-closed") >= 0 || code.indexOf("cancelled") >= 0)
+            fail("Thầy đã đóng cửa sổ đăng nhập — bấm lại nút trên khi muốn vào nhé.");
+          else if(code.indexOf("unauthorized-domain") >= 0)
+            fail("⚠️ Tên miền này chưa được phép đăng nhập Google. Thầy mở game từ địa chỉ chính thức của lớp nhé.");
+          else
+            fail("⚠️ Chưa đăng nhập được (" + (code || "lỗi mạng") + "). Thầy kiểm tra mạng rồi thử lại nhé.");
+        });
       });
-      $("admin-pin-change-cancel").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); });
+      $("admin-google-cancel").addEventListener("click", function(){ sndClick(); gmv2CloseModal(); });
     }
 
     /* ----- Vẽ khu quản trị (gọi từ gmv2RenderTeacher) ----- */
@@ -6712,7 +6818,7 @@
       var parts = Object.keys(byCls).sort().map(function(c){ return escHtml(c) + ": " + byCls[c] + " em"; }).join(" · ");
       var old = gmv2RosterLoad();
       var oldTxt = old.length ? ("Danh sách đang dùng: <b>" + old.length + " học sinh</b> (đã nhập tay).") : "Danh sách đang dùng: <b>danh sách mặc định 244 học sinh</b>.";
-      var sample = res.roster.slice(0, 5).map(function(r){ return escHtml(r.name) + " (" + escHtml(r.cls) + (r.code ? " · " + escHtml(r.code) : "") + ")"; }).join("<br>");
+      var sample = res.roster.slice(0, 5).map(function(r){ return escHtml(r.name) + " (" + escHtml(r.cls) + ")"; }).join("<br>");
       var errTxt = res.errors.length ? ("<p style=\"color:#B3261E;margin:6px 0 0\">⚠️ " + res.errors.length + " dòng lỗi đã bỏ qua: " + res.errors.slice(0,5).map(function(e){ return "dòng " + e.row + " — " + escHtml(e.reason); }).join("; ") + "</p>") : "";
       if(box){
         box.innerHTML = "<div class=\"admin-preview\">" +
@@ -6797,7 +6903,6 @@
 
     /* ----- Gắn nút khu quản trị (chạy 1 lần lúc tải trang) ----- */
     $("btn-admin-clear-all").addEventListener("click", function(){ sndClick(); gmv2AdminClearAllResults(); });
-    $("btn-admin-change-pin").addEventListener("click", function(){ sndClick(); gmv2AdminChangePin(); });
     $("btn-admin-roster-paste").addEventListener("click", function(){ sndClick(); gmv2AdminPasteRoster(); });
     $("btn-admin-roster-clear-all").addEventListener("click", function(){ sndClick(); gmv2ClearRoster(); });
     document.addEventListener("click", function(e){
@@ -6917,7 +7022,7 @@
       list.sort(function(a,b){ return b.avg - a.avg; });
       return list;
     }
-    function gmv2ClassRaceHTML(arr){
+    function gmv2ClassRaceHTML(arr, hideNote){
       var list = gmv2ClassRaceData(arr);
       if(!list.length) return "";
       var h = "<h3 style='margin:14px 0 6px'>🏆 Thi đua giữa các lớp</h3><div class='t-table-wrap'><table class='teacher-table'><tr><th>Hạng</th><th>Lớp</th><th>Số em</th><th>Lượt chơi</th><th>Điểm trung bình</th><th>Cao nhất</th></tr>";
@@ -6925,13 +7030,13 @@
         var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : (i+1)));
         h += "<tr><td><b>" + medal + "</b></td><td><b>" + escHtml(c.cls) + "</b></td><td>" + c.n + "</td><td>" + c.plays + "</td><td><b>" + fmtPts(c.avg) + "</b></td><td>" + fmtPts(c.best) + "</td></tr>";
       });
-      return h + "</table></div><p style='color:var(--ink-soft);margin:4px 0 0'>Xếp hạng theo điểm trung bình — lớp nào cũng có lượt chơi là được xếp hạng.</p>";
+      return h + "</table></div>" + (hideNote ? "" : "<p style='color:var(--ink-soft);margin:4px 0 0'>Xếp hạng theo điểm trung bình — lớp nào cũng có lượt chơi là được xếp hạng.</p>");
     }
     function gmv2RenderClassRaceStart(){
       var box = $("class-race-start"); if(!box) return;
       var arr = gmv2Load();
       if(!arr.length){ box.innerHTML = ""; return; }
-      box.innerHTML = "<div style='text-align:left'>" + gmv2ClassRaceHTML(arr) + "</div>";
+      box.innerHTML = "<div style='text-align:left'>" + gmv2ClassRaceHTML(arr, true) + "</div>";
     }
     /* ---------- Cần quan tâm (mục 4) ---------- */
     function gmv2AtRiskSection(arr, stus){
@@ -6942,7 +7047,7 @@
         var reasons = [];
         if(avg < 5) reasons.push("Điểm trung bình " + fmtPts(avg));
         if(s.lastScore != null && s.lastScore < 5) reasons.push("Lượt mới nhất " + fmtPts(s.lastScore));
-        if(reasons.length) rows.push({ name: s.name, cls: s.cls, code: gmv2CodeOf({ name: s.name, cls: s.cls }), avg: avg, last: s.lastScore, reason: reasons.join(" · ") });
+        if(reasons.length) rows.push({ name: s.name, cls: s.cls, avg: avg, last: s.lastScore, reason: reasons.join(" · ") });
       });
       var roster = gmv2RosterEffective();
       var played = {};
@@ -6950,7 +7055,7 @@
       var notPlayed = [];
       roster.forEach(function(ro){
         if(!played[gmv2NormName(ro.name) + "|" + gmv2NormName(ro.cls)]){
-          notPlayed.push({ name: ro.name, cls: ro.cls, code: ro.code || "", avg: null, last: null, reason: "Chưa chơi" });
+          notPlayed.push({ name: ro.name, cls: ro.cls, avg: null, last: null, reason: "Chưa chơi" });
         }
       });
       notPlayed.sort(function(a,b){
@@ -6964,9 +7069,9 @@
       var extraNotPlayed = notPlayed.length > 60 ? (notPlayed.length - 60) : 0;
       rows = attention.concat(notPlayed.slice(0, 60));
       if(!rows.length){ h += "<p>🎉 Không có học sinh nào cần quan tâm lúc này — các em đều chơi và đạt từ 5 điểm trở lên.</p>"; return h; }
-      h += "<div class='t-table-wrap'><table class='teacher-table'><tr><th>Họ tên</th><th>Lớp</th><th>Mã số HS</th><th>Điểm TB</th><th>Mới nhất</th><th>Lý do</th></tr>" +
+      h += "<div class='t-table-wrap'><table class='teacher-table'><tr><th>Họ tên</th><th>Lớp</th><th>Điểm TB</th><th>Mới nhất</th><th>Lý do</th></tr>" +
         rows.map(function(r){
-          return "<tr><td>" + escHtml(r.name) + "</td><td>" + escHtml(r.cls) + "</td><td>" + escHtml(r.code || "") + "</td><td>" + (r.avg == null ? "—" : "<b>" + fmtPts(r.avg) + "</b>") + "</td><td>" + (r.last == null ? "—" : fmtPts(r.last)) + "</td><td>" + escHtml(r.reason) + "</td></tr>";
+          return "<tr><td>" + escHtml(r.name) + "</td><td>" + escHtml(r.cls) + "</td><td>" + (r.avg == null ? "—" : "<b>" + fmtPts(r.avg) + "</b>") + "</td><td>" + (r.last == null ? "—" : fmtPts(r.last)) + "</td><td>" + escHtml(r.reason) + "</td></tr>";
         }).join("") + "</table></div>";
       if(extraNotPlayed){ h += "<p class='player-note'>…và " + extraNotPlayed + " em khác chưa chơi — gõ tên vào ô 🔍 Tìm học sinh ở trên để tra cứu từng em.</p>"; }
       return h;
@@ -6991,14 +7096,13 @@
       var avg = s.n ? s.sum / s.n : null;
       var weak = gmv2WeakestTopicOf(recs);
       var lines = gmv2EncourageLines(avg);
-      var code = gmv2CodeOf({ name: s.name, cls: s.cls });
       var today = new Date();
       var dt = today.getDate() + "/" + (today.getMonth()+1) + "/" + today.getFullYear();
       var h = '<div class="slip">' +
         "<h2>📋 Phiếu kết quả Game Math</h2>" +
         '<p class="slip-sub">Trường THCS Hồ Văn Long · Tổ Toán · Thầy Phan Hiếu Thiện · Ngày ' + dt + "</p>" +
         "<p><b>Học sinh:</b> " + escHtml(s.name) + " · <b>Lớp:</b> " + escHtml(s.cls) + " · <b>Trường:</b> " + escHtml(s.school) +
-        (code ? " · <b>Mã số HS:</b> " + escHtml(code) : "") + "</p>" +
+        "</p>" +
         "<p><b>Số lần chơi:</b> " + s.n + " lượt · <b>Điểm trung bình:</b> <b>" + (avg == null ? "—" : fmtPts(avg) + "/10") + "</b> · <b>Điểm cao nhất:</b> <b>" + fmtPts(s.best) + "/10</b></p>" +
         (weak ? "<p><b>Chủ đề cần ôn thêm:</b> " + escHtml(weak) + "</p>" : "") +
         "<p><b>Nhận xét:</b></p><ul style='margin:4px 0;padding-left:20px;line-height:1.7'>" +
@@ -7172,9 +7276,9 @@
       order.forEach(function(item, i){ if(results[i] && !results[i].ok) wrongLeft++; });
       $("end-title").textContent = "Đã ôn lại " + order.length + " câu! 🎉";
       $("end-msg").textContent = wrongLeft > 0
-        ? "Em đã ôn xong, còn " + wrongLeft + " câu chưa đúng — bấm Chơi lại để luyện tiếp những câu đó nghen! 💪"
-        : "Tuyệt vời, em đã làm đúng hết " + order.length + " câu luyện lại rồi! 🎉 Lượt luyện này chỉ để học, không lưu vào bảng tổng kết.";
-      $("end-verdict").textContent = "🔁 Lượt luyện tập — không tính điểm thi đua, không lưu vào bảng tổng kết.";
+        ? "Còn " + wrongLeft + " câu chưa đúng."
+        : "Đúng hết " + order.length + " câu! 🎉";
+      $("end-verdict").textContent = "🔁 Lượt luyện tập";
       var bd = $("end-breakdown"); if(bd) bd.classList.add("hidden");
       var bdRows2 = $("cr-bd-rows"); if(bdRows2) bdRows2.innerHTML = "";
       var rb = $("btn-retry-wrong"); if(rb) rb.classList.add("hidden");
@@ -7206,7 +7310,7 @@
           correctTxt = "<b>" + LETTERS[r.correctPos] + ".</b> " + renderMath(item.opts[r.correctPos]);
         }
         div.innerHTML =
-          '<div class="rev-q">' + (r.ok ? "✅" : "❌") + " Câu " + (i+1) + " (" + item.src + ") (" + (r.ok ? "+" + fmtPts(item.points) : "0") + "/" + fmtPts(item.points) + " điểm · ⏰ " + fmtTime(item.time || 75) + (item.lvlName ? " · " + item.lvlName : "") + "): " + renderMath(item.q.q) + "</div>" +
+          '<div class="rev-q">' + (r.ok ? "✅" : "❌") + " Câu " + (i+1) + " (" + (r.ok ? "+" + fmtPts(item.points) : "0") + "/" + fmtPts(item.points) + " điểm): " + renderMath(item.q.q) + "</div>" +
           figHTML(item.q.fig, "Hình vẽ minh họa cho câu hỏi") +
           '<div class="rev-line"><span class="ic">👉</span><span>Em ' + (item.type === "short" ? "trả lời" : "chọn") + ": " + pickedTxt + "</span></div>" +
           (r.ok ? "" : '<div class="rev-line"><span class="ic">✔️</span><span>Đáp án đúng: ' + correctTxt + "</span></div>") +
@@ -7220,14 +7324,12 @@
     $("btn-retry-wrong").addEventListener("click", function(){ ac(); sndClick(); startPractice(); });
     $("btn-report").addEventListener("click", function(){ ac(); sndClick(); gmv2ShowReport(); });
     $("roster-file").addEventListener("change", function(){ gmv2HandleRosterFile(this.files && this.files[0]); this.value = ""; });
-    /* Chọn tên học sinh + đăng nhập bằng mã định danh (mặt học sinh) + tìm kiếm (mặt thầy) */
+    /* Chọn tên học sinh (mặt học sinh) + tìm kiếm (mặt thầy) */
     (function(){
       var pn = $("player-name");
       if(pn){ pn.addEventListener("input", function(){ gmv2RenderNamePicker(); }); pn.addEventListener("focus", function(){ gmv2RenderNamePicker(); }); }
       var pc = $("player-class");
       if(pc){ pc.addEventListener("input", function(){ gmv2RenderClassPicker(); }); pc.addEventListener("focus", function(){ gmv2RenderClassPicker(); }); }
-      var pcode = $("player-code");
-      if(pcode) pcode.addEventListener("input", function(){ gmv2CodeLogin(); });
       var ts = $("teacher-search");
       if(ts) ts.addEventListener("input", function(){ gmv2TeacherSearch(); });
     })();
@@ -7293,8 +7395,8 @@
     var _bhg = $("btn-home-game"); if(_bhg) _bhg.addEventListener("click", function(){ ac(); sndClick(); exitGameToHome(); });
     $("btn-home").addEventListener("click", function(){ sndClick(); stopTimer(); practiceMode = false; show("start"); gmv2RenderClassRaceStart(); });
     $("btn-copy-result").addEventListener("click", function(){ sndClick(); gmv2CopyResult(); });
-    $("btn-teacher").addEventListener("click", function(){ ac(); sndClick(); gmv2AdminGateTeacher(); }); /* KHỐI 7: khóa PIN */
-    $("btn-teacher-back").addEventListener("click", function(){ sndClick(); show("start"); gmv2RenderClassRaceStart(); });
+    $("btn-teacher").addEventListener("click", function(){ ac(); sndClick(); gmv2AdminGateTeacher(); }); /* khu thầy: đăng nhập Google của thầy */
+    $("btn-teacher-back").addEventListener("click", function(){ sndClick(); gmv2FbStopWatch(); show("start"); gmv2RenderClassRaceStart(); });
     $("btn-export-csv").addEventListener("click", function(){ sndClick(); gmv2ExportCsv(); });
     $("btn-clear-results").addEventListener("click", function(){ sndClick(); gmv2AdminClearAllResults(); }); /* KHỐI 7 */
     /* v2 bổ sung: lưu tên, kết quả của em, bảng xếp hạng, nhập mã, sao chép bảng */
@@ -7302,7 +7404,7 @@
       ac(); sndClick();
       var p = gmv2Player();
       var n = $("player-saved-note");
-      if(!p.name){ if(n) n.textContent = "⚠️ Em nhập họ tên rồi bấm Lưu tên nghen!"; $("player-name").focus(); return; }
+      if(!p.name){ if(n) n.textContent = "⚠️ Nhập họ tên trước nhé!"; $("player-name").focus(); return; }
       if(n) n.textContent = "✅ Đã lưu tên: " + p.name + (p.cls ? " (" + p.cls + ")" : "");
       gmv2SetPlayerCollapsed(true); /* lưu xong tự thu gọn, nút hiện tóm tắt mới lưu */
     });
@@ -7338,6 +7440,10 @@
       codes.forEach(function(c){
         var rec = gmv2Decode(c);
         if(!rec){ bad++; return; }
+        var scN = (typeof rec.score === "number") ? rec.score : parseFloat(rec.score);
+        var okN = Math.round(rec.correct), totN = Math.round(rec.total);
+        if(!(scN >= 0 && scN <= 10) || !(totN >= 1 && totN <= 40) || !(okN >= 0 && okN <= totN)){ bad++; return; }
+        delete rec.code;
         rec.imported = true;
         gmv2AttachCode(rec);
         if(gmv2AddRec(rec)) added++; else dup++;
@@ -7356,11 +7462,11 @@
       arr.sort(function(a, b){ return gmv2Better(b, a); });
       var msg = $("teacher-msg");
       if(!arr.length){ if(msg) msg.textContent = "⚠️ Chưa có kết quả nào để sao chép."; return; }
-      var lines = ["Tên\tMã số HS\tLớp\tTrường\tBài\tĐiểm /10\tĐúng\tTN\tĐ/S\tTLN\tNgày"];
+      var lines = ["Tên\tLớp\tTrường\tBài\tĐiểm /10\tĐúng\tTN\tĐ/S\tTLN\tNgày"];
       arr.forEach(function(r){
         var d = new Date(r.ts);
         var dt = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear();
-        lines.push([r.name, gmv2CodeOf(r), r.cls, r.school || GMV2_SCHOOL_DEFAULT, r.label, fmtPts(gmv2ScoreNum(r)), r.correct + "/" + r.total,
+        lines.push([r.name, r.cls, r.school || GMV2_SCHOOL_DEFAULT, r.label, fmtPts(gmv2ScoreNum(r)), r.correct + "/" + r.total,
           r.mc ? r.mc[0]+"/"+r.mc[1] : "—", r.tf ? r.tf[0]+"/"+r.tf[1] : "—",
           r.short ? r.short[0]+"/"+r.short[1] : "—", dt].join("\t"));
       });
@@ -7424,7 +7530,7 @@
     /* Dòng của em ghim rõ trên đầu danh sách (kể cả khi ngoài top hiển thị) */
     function gmv2RankPinnedHTMLKA(arr, me){
       if(!me || !me.name){
-        return '<div class="rank-pinned">📌 Ghi tên + lớp ở đầu trang chủ là dòng của em sẽ được ghim ở đây nè!</div>';
+        return "";
       }
       for(var i = 0; i < arr.length; i++){
         if(gmv2IsMeKA(arr[i], me)){
@@ -7433,7 +7539,7 @@
             '<span>' + escHtml(fmtPts(gmv2ScoreNum(arr[i]))) + '/10 · ' + arr[i].correct + '/' + arr[i].total + '</span></div>';
         }
       }
-      return '<div class="rank-pinned">📌 ' + escHtml(me.name) + ' chưa có lượt nào trong phạm vi này trên máy này — chơi một lượt là có hạng ngay nè! 🎮</div>';
+      return '<div class="rank-pinned">📌 ' + escHtml(me.name) + ': chưa có lượt nào.</div>';
     }
     /* Mặc định xếp hạng: đúng lớp của em + tuần hiện tại (chỉ khi em chưa
        tự đổi tab/chip/bộ lọc — đã tự đổi thì giữ nguyên lựa chọn của em). */
@@ -7481,9 +7587,9 @@
       var myRank = -1;
       arr.forEach(function(r, i){ if(gmv2IsMeKA(r, me)) myRank = i; });
       var h = '<span class="rp-head"><span>🏆 Xếp hạng lớp em</span><span class="rp-more">Xem bảng đầy đủ ›</span></span>' +
-              '<span class="rp-scope">' + escHtml(scopeLabel) + ' · trên máy đang xem</span>';
+              '<span class="rp-scope">' + escHtml(scopeLabel) + '</span>';
       if(!arr.length){
-        h += '<span class="rp-empty" style="display:block">Chưa có bạn nào lên bảng trên máy này — chơi lượt đầu tiên để giành hạng 1 nè em! 🥇</span>';
+        h += '<span class="rp-empty" style="display:block">Chưa có kết quả.</span>';
       } else {
         var medals = ["🥇", "🥈", "🥉"];
         arr.slice(0, 3).forEach(function(r, i){
@@ -7498,7 +7604,7 @@
             '<span class="rp-score">' + escHtml(fmtPts(gmv2ScoreNum(arr[myRank]))) + '/10</span></span>';
         } else if(me.name && myRank < 0){
           h += '<span class="rp-row rp-me" style="display:flex"><span class="rp-medal">📌</span>' +
-            '<span class="rp-name">Em chưa có lượt trong bảng này — chơi một lượt là có hạng nè!</span></span>';
+            '<span class="rp-name">Em chưa có lượt nào.</span></span>';
         }
       }
       box.innerHTML = h;
@@ -7515,7 +7621,7 @@
       $("continue-title").textContent = "Tiếp tục: Toán " + grade + " · Tuần " + wk;
       var dates = "";
       WEEKS.forEach(function(w){ if(w.n === wk) dates = w.dates; });
-      $("continue-sub").textContent = "16 câu · khoảng 15 phút" + (dates ? " · " + dates : "") + " — bấm là chơi ngay!";
+      $("continue-sub").textContent = dates || "";
     }
     function gmv2RefreshHomeKA(){
       try{
@@ -7572,7 +7678,7 @@
     function gmv2InviteFriendKA(fromEnd){
       var payload = gmv2InvitePayloadKA(fromEnd);
       function copied(){
-        gmv2ShareToastKA("✅ Đã sao chép lời mời + link game — dán vào Zalo/Messenger gửi bạn nghen!");
+        gmv2ShareToastKA("✅ Đã sao chép lời mời + link game!");
       }
       function copyFallback(){
         var full = payload.text + " " + payload.url;
@@ -7605,9 +7711,9 @@
         if(banner){
           banner.innerHTML =
             '<div class="cb-title">💌 Bạn thách em chơi Toán ' + g + ' · Tuần ' + w + '!</div>' +
-            '<div class="cb-sub">' + (gmv2ChallengeKA.target != null
-              ? "Bạn ấy được <b>" + escHtml(fmtPts(gmv2ChallengeKA.target)) + "/10</b> — em chơi thử xem có vượt được không nè! 💪"
-              : "Cùng chơi bài này rồi so điểm với bạn nghen! 💪") + '</div>' +
+            (gmv2ChallengeKA.target != null
+              ? '<div class="cb-sub">Bạn ấy được <b>' + escHtml(fmtPts(gmv2ChallengeKA.target)) + "/10</b> 💪</div>"
+              : "") +
             '<button class="cb-btn" id="btn-challenge-play" type="button">▶️ Chơi bài thách đấu ngay</button>';
           banner.classList.remove("hidden");
           var play = $("btn-challenge-play");
@@ -7656,7 +7762,7 @@
         if(tab === "class"){
           if(grade) gmv2RankStudent.grade = grade;
           gmv2RankStudent.cls = sum.cls || "";
-          if(!sum.cls) gmv2ShareToastKA("📌 Ghi lớp của em ở đầu trang chủ để xem đúng bảng lớp em nghen!");
+          if(!sum.cls) gmv2ShareToastKA("📌 Ghi lớp của em ở trang chủ nhé!");
         } else if(tab === "grade"){
           if(grade) gmv2RankStudent.grade = grade;
           gmv2RankStudent.cls = "";
@@ -7692,12 +7798,12 @@
        số dư sau); số dư luôn bằng tổng các dòng trong sổ. */
     var GMV2_SHOP_KEY = "gameMathV2Shop";
     var GMV2_SHOP_GROUPS = [
-      { id: "frame",     title: "🖼️ Khung avatar",        desc: "Khung viền quanh chữ cái đầu tên của em." },
-      { id: "nameColor", title: "🎨 Màu tên",             desc: "Tên của em đổi màu ở trang chủ, kết quả và xếp hạng." },
-      { id: "badge",     title: "🏅 Huy hiệu",            desc: "Huy hiệu nhỏ đứng cạnh tên của em." },
-      { id: "cardBg",    title: "🌈 Nền thẻ",             desc: "Nền cho thẻ hồ sơ, thẻ kết quả và dòng xếp hạng của em." },
-      { id: "owl",       title: "🦉 Phụ kiện cho cú",      desc: "Đồ xinh đeo cho cú mascot và avatar của em." },
-      { id: "streakFx",  title: "🔥 Hiệu ứng chuỗi",      desc: "Pop-up chuỗi đúng liên tiếp đổi màu theo phong cách của em." }
+      { id: "frame",     title: "🖼️ Khung avatar",        desc: "" },
+      { id: "nameColor", title: "🎨 Màu tên",             desc: "" },
+      { id: "badge",     title: "🏅 Huy hiệu",            desc: "" },
+      { id: "cardBg",    title: "🌈 Nền thẻ",             desc: "" },
+      { id: "owl",       title: "🦉 Phụ kiện cho cú",      desc: "" },
+      { id: "streakFx",  title: "🔥 Hiệu ứng chuỗi",      desc: "" }
     ];
     var GMV2_SHOP_ITEMS = [
       { id: "frame-leaf",    group: "frame",     icon: "🌿", name: "Khung Lá Xanh",    price: 60,  desc: "Viền xanh lá tươi mát" },
@@ -7888,16 +7994,15 @@
       var balance = st ? st.balance : 0;
       if(btn){
         btn.textContent = prof
-          ? "🛍️ Cửa hàng vật phẩm · Ví của em: " + balance + " bonus"
-          : "🛍️ Cửa hàng vật phẩm · ghi tên + lớp để mở ví bonus";
+          ? "🛍️ Cửa hàng · " + balance + " bonus"
+          : "🛍️ Cửa hàng vật phẩm";
       }
       if(strip){
         if(!prof){
           strip.className = "shop-profile-strip";
           strip.innerHTML = gmv2ShopOwlHTML("", "") +
             '<span class="sps-txt"><span class="sps-name">🛍️ Ví bonus của em</span>' +
-            '<span class="sps-sub" style="display:block">Ghi họ tên + lớp ở khung Thông tin của em ' +
-            "để mở ví, kiếm bonus và mua vật phẩm trang trí nghen!</span></span>";
+            "</span>";
         } else {
           var eqNames = gmv2ShopEquippedSummary(st);
           strip.className = "shop-profile-strip" + gmv2ShopRowClass(prof.name, prof.cls);
@@ -7906,7 +8011,7 @@
             gmv2ShopNameOnlyHTML(prof.name, prof.cls) + " · " + escHtml(prof.cls) + "</span>" +
             '<span class="sps-sub" style="display:block">' +
             (eqNames.length ? "Đang trang bị: " + escHtml(eqNames.join(" · "))
-                            : "Chưa trang bị món nào — vào Cửa hàng sắm đồ cho cú nè!") +
+                            : "Chưa trang bị món nào") +
             '</span></span><span class="shop-balance-pill">👛 ' + balance + " bonus</span>";
         }
       }
@@ -7929,9 +8034,7 @@
         box.innerHTML =
           '<div class="seb-head">' + gmv2ShopOwlHTML("", "") +
           '<span class="seb-name">👛 Ví bonus chưa mở</span></div>' +
-          '<p class="seb-msg">Lượt này em kiếm được <b>+' + bonus + " bonus</b>, nhưng em chưa ghi " +
-          "<b>họ tên + lớp</b> nên bonus chưa vào ví nào được (ví không nhận điểm vô danh). " +
-          "Về trang chủ ghi tên + lớp trước lượt chơi sau để bắt đầu tích bonus nghen!</p>" +
+          '<p class="seb-msg">+' + bonus + " bonus · ghi họ tên + lớp để mở ví.</p>" +
           '<button class="seb-btn" id="btn-shop-end" type="button">🛍️ Xem Cửa hàng vật phẩm</button>';
         gmv2ShopBindEndBtn();
         return;
@@ -7957,17 +8060,11 @@
             : "Bonus lượt tốt nhất hôm nay · ") + (rec.label || "Bài ôn"),
           delta: credit, balanceAfter: st.balance
         });
-        msg = bestToday > 0
-          ? "🔥 Lượt này tốt hơn lượt tốt nhất hôm nay của bài này nè! Ví được cộng thêm <b>+" +
-            credit + " bonus</b> (phần vượt qua mức +" + bestToday + " của lượt tốt nhất trước đó)."
-          : "🎉 Ví bonus của em được cộng <b>+" + credit + " bonus</b> của lượt này!";
+        msg = "🎉 Ví +" + "<b>" + credit + " bonus</b>!";
       } else if(bonus > 0){
-        msg = "📌 Bài này hôm nay em đã có lượt tốt nhất <b>+" + bestToday +
-          " bonus</b> rồi, lượt này được +" + bonus +
-          " bonus chưa vượt qua nên ví không cộng thêm — mỗi bài mỗi ngày chỉ tính bonus của lượt tốt nhất trong ngày. " +
-          "Muốn kiếm thêm, em thử bài khác hoặc chờ sang ngày mới nghen!";
+        msg = "📌 Hôm nay bài này đã tính lượt tốt nhất <b>+" + bestToday + " bonus</b> · lượt này +" + bonus + " bonus.";
       } else {
-        msg = "🌱 Lượt này em chưa kiếm được bonus. Trả lời nhanh và đúng liên tiếp là có bonus tốc độ + bonus chuỗi nè!";
+        msg = "🌱 Lượt này +0 bonus.";
       }
       if(bonus > bestToday) st.dailyBest[dayKey] = bonus;
       /* Dọn mốc lượt tốt nhất cũ hơn 60 ngày cho nhẹ máy. */
@@ -7984,7 +8081,7 @@
         (eqNames.length ? '<span style="display:block;font-size:12.5px;font-weight:700;opacity:.85">' +
           escHtml(eqNames.join(" · ")) + "</span>" : "") + "</span>" +
         '<span class="shop-balance-pill" style="margin-left:auto">👛 ' + st.balance + " bonus</span></div>" +
-        '<p class="seb-msg">' + msg + "<br>Số dư ví của em: <b>" + st.balance + " bonus</b>.</p>" +
+        '<p class="seb-msg">' + msg + "</p>" +
         '<button class="seb-btn" id="btn-shop-end" type="button">🛍️ Vào Cửa hàng sắm vật phẩm</button>';
       gmv2ShopBindEndBtn();
       gmv2ShopRefreshHome();
@@ -8010,7 +8107,7 @@
         escHtml(prof.cls) + "</span>" +
         '<span class="shop-balance-pill" style="margin-left:auto">👛 ' +
         (st ? st.balance : 0) + " bonus</span></div>" +
-        '<p class="seb-msg">🔁 Lượt luyện lại câu sai chỉ để học, không cộng bonus vào ví nghen.</p>' +
+        '<p class="seb-msg">🔁 Lượt luyện tập · +0 bonus</p>' +
         '<button class="seb-btn" id="btn-shop-end" type="button">🛍️ Vào Cửa hàng sắm vật phẩm</button>';
       gmv2ShopBindEndBtn();
     }
@@ -8050,8 +8147,7 @@
           wallet.className = "shop-wallet";
           wallet.innerHTML = gmv2ShopOwlHTML("", "") +
             '<span class="sw-txt"><span class="sw-name">👛 Ví bonus chưa mở</span>' +
-            '<span class="sw-sub" style="display:block">Em ghi <b>họ tên + lớp</b> ở trang chủ ' +
-            "trước nghen — ví và đồ trang trí gắn theo tên + lớp của em, không mua vô danh được.</span></span>" +
+            "</span>" +
             '<span class="sw-balance"><b>—</b><span>bonus</span></span>';
         } else {
           var eqNames = gmv2ShopEquippedSummary(st);
@@ -8061,7 +8157,7 @@
             gmv2ShopNameOnlyHTML(prof.name, prof.cls) + " · " + escHtml(prof.cls) + "</span>" +
             '<span class="sw-sub" style="display:block">' +
             (eqNames.length ? "Đang trang bị: " + escHtml(eqNames.join(" · "))
-                            : "Chưa trang bị món nào — sắm món đầu tiên cho cú nè!") +
+                            : "Chưa trang bị món nào") +
             '</span></span><span class="sw-balance"><b>' + st.balance +
             "</b><span>bonus trong ví</span></span>";
         }
@@ -8082,9 +8178,7 @@
         var h = "";
         GMV2_SHOP_GROUPS.forEach(function(g){
           h += '<section class="shop-group" aria-label="' + escHtml(g.title) + '"><h3>' +
-            escHtml(g.title) + '</h3><p class="sg-desc">' + escHtml(g.desc) +
-            " Mỗi lúc trang bị một món trong nhóm, đổi qua lại hoặc gỡ ra về mặc định đều miễn phí.</p>" +
-            '<div class="shop-items">';
+            escHtml(g.title) + '</h3><div class="shop-items">';
           GMV2_SHOP_ITEMS.filter(function(it){ return it.group === g.id; }).forEach(function(it){
             var owned = !!(st && st.owned.indexOf(it.id) >= 0);
             var equipped = !!(st && st.equipped[g.id] === it.id);
@@ -8115,7 +8209,6 @@
             h += '<article class="shop-item' + (equipped ? " equipped" : "") + '">' +
               '<span class="si-preview">' + gmv2ShopItemPreview(it, prof) + "</span>" +
               '<span class="si-name">' + it.icon + " " + escHtml(it.name) + "</span>" +
-              '<span class="si-desc">' + escHtml(it.desc) + "</span>" +
               '<span class="si-price">👛 ' + it.price + " bonus</span>" + state + btn + "</article>";
           });
           h += "</div></section>";
@@ -8126,12 +8219,12 @@
       if(ledgerBox){
         var lh = "<h3>🧾 Sổ giao dịch của ví</h3>";
         if(!prof){
-          lh += '<p style="margin:0;font-weight:700;line-height:1.6">Ghi họ tên + lớp ở trang chủ là sổ của em hiện ở đây nè.</p>';
+          lh += '<p style="margin:0;font-weight:700;line-height:1.6;text-align:center">Chưa có giao dịch.</p>';
         } else if(!st.ledger.length){
-          lh += '<p style="margin:0;font-weight:700;line-height:1.6">Ví của em chưa có giao dịch nào. Chơi xong một bài là bonus vào ví và ghi vào sổ này nghen! 🎮</p>';
+          lh += '<p style="margin:0;font-weight:700;line-height:1.6;text-align:center">Chưa có giao dịch.</p>';
         } else {
-          lh += '<p style="margin:0 0 6px;font-weight:700;line-height:1.6">Số dư hiện tại: <b>' +
-            st.balance + " bonus</b> — khớp tổng các dòng cộng/trừ trong sổ.</p>";
+          lh += '<p style="margin:0 0 6px;font-weight:700;line-height:1.6;text-align:center">Số dư: <b>' +
+            st.balance + " bonus</b></p>";
           st.ledger.slice(-20).reverse().forEach(function(e){
             var d = new Date(e.ts);
             var when = e.ts
@@ -8145,8 +8238,8 @@
               '<span class="sl-after">số dư sau: ' + e.balanceAfter + "</span></span></div>";
           });
           if(st.ledger.length > 20)
-            lh += '<p style="margin:8px 0 0;font-weight:700;color:var(--ink-soft)">Đang hiện 20 giao dịch gần nhất trong tổng số ' +
-              st.ledger.length + " giao dịch.</p>";
+            lh += '<p style="margin:8px 0 0;font-weight:700;color:var(--ink-soft);text-align:center">20 / ' +
+              st.ledger.length + " giao dịch gần nhất</p>";
         }
         ledgerBox.innerHTML = lh;
       }
@@ -8168,7 +8261,7 @@
       if(gmv2ShopActLocked(item.id)) return;
       gmv2ShopActLockAt[item.id] = Date.now();
       if(!prof){
-        gmv2ShopMsg = "⚠️ Em ghi họ tên + lớp ở trang chủ trước nghen — ví không mua vô danh được.";
+        gmv2ShopMsg = "⚠️ Ghi họ tên + lớp ở trang chủ trước nhé!";
         gmv2ShopMsgWarn = true;
         gmv2ShopRender();
         return;
@@ -8182,13 +8275,10 @@
         if(owned){
           /* Đã sở hữu: không trừ tiền lần hai, chỉ trang bị. */
           st.equipped[item.group] = item.id;
-          gmv2ShopMsg = "✅ Em đã sở hữu " + item.icon + " " + item.name +
-            " rồi nên không trừ bonus nữa — đã trang bị cho em luôn nè!";
+          gmv2ShopMsg = "✅ Đã trang bị " + item.icon + " " + item.name + "!";
           gmv2ShopMsgWarn = false;
         } else if(st.balance < item.price){
-          gmv2ShopMsg = "⚠️ Ví của em còn thiếu " + (item.price - st.balance) +
-            " bonus nữa mới mua được " + item.icon + " " + item.name +
-            " (giá " + item.price + " bonus, ví đang có " + st.balance + " bonus).";
+          gmv2ShopMsg = "⚠️ Còn thiếu " + (item.price - st.balance) + " bonus.";
           gmv2ShopMsgWarn = true;
           gmv2ShopRender();
           return;
@@ -8201,24 +8291,22 @@
             reason: "Mua vật phẩm: " + item.name,
             delta: -item.price, balanceAfter: st.balance
           });
-          gmv2ShopMsg = "🎉 Đã mua " + item.icon + " " + item.name + " với " + item.price +
-            " bonus và trang bị ngay! Ví còn " + st.balance + " bonus.";
+          gmv2ShopMsg = "🎉 Đã mua " + item.icon + " " + item.name + " · ví còn " + st.balance + " bonus.";
           gmv2ShopMsgWarn = false;
         }
       } else if(act === "equip"){
         if(!owned){
-          gmv2ShopMsg = "⚠️ Em chưa sở hữu " + item.icon + " " + item.name + " — mua trước rồi trang bị nghen!";
+          gmv2ShopMsg = "⚠️ Chưa sở hữu " + item.icon + " " + item.name + ".";
           gmv2ShopMsgWarn = true;
           gmv2ShopRender();
           return;
         }
         st.equipped[item.group] = item.id;
-        gmv2ShopMsg = "✅ Đã trang bị " + item.icon + " " + item.name + " cho em!";
+        gmv2ShopMsg = "✅ Đã trang bị " + item.icon + " " + item.name + "!";
         gmv2ShopMsgWarn = false;
       } else if(act === "unequip"){
         if(st.equipped[item.group] === item.id) st.equipped[item.group] = null;
-        gmv2ShopMsg = "↩️ Đã gỡ " + item.icon + " " + item.name +
-          " về mặc định. Món này vẫn là của em, trang bị lại lúc nào cũng miễn phí.";
+        gmv2ShopMsg = "↩️ Đã gỡ " + item.icon + " " + item.name + ".";
         gmv2ShopMsgWarn = false;
       }
       gmv2ShopSave(data);
@@ -8255,6 +8343,263 @@
       gmv2ShopRefreshHome();
       if(typeof gmv2RefreshHomeKA === "function") gmv2RefreshHomeKA();
     })();
+    </script>
+    <!-- Firebase: gửi kết quả lên máy chủ + khóa khu thầy bằng Google + thống kê thời gian thực -->
+    <script type="module">
+// ============================================================
+// Game Math v2 — mô-đun Firebase (gắn vào index.html khi gộp)
+// Đã điền cấu hình dự án game-math-thay-thien (Spark miễn phí).
+// Rules đã Publish: ai cũng chỉ thêm bản ghi hợp lệ, chỉ thầy đọc.
+//
+// Cách gắn vào game (điểm gắn duy nhất phía học sinh):
+//   Trong gmv2SaveResult(), sau khi đã lưu local + cộng ví:
+//     if (window.gmfbSubmitResult) window.gmfbSubmitResult(rec);
+//   rec là bản ghi hiện có: ts,name,cls,grade,mode,week,period,
+//   label,score,correct,total,bonus,streak,secs,...
+//
+// Phía thầy (mục Thống kê):
+//   window.gmfbTeacherSignIn()  -> đăng nhập Google của thầy
+//   window.gmfbWatchStats(period, cb) -> cb(records) mỗi khi có
+//   lượt mới; records cùng dạng rec cũ (ts = mili-giây) để
+//   gmv2RenderStats dùng lại nguyên vẹn.
+//   period: 'today' | 'week' | 'month' | 'year' | 'all'
+// ============================================================
+
+const GMFB_CONFIG = {
+  apiKey: "AIzaSyAhB-lvU4fggn4jxScTGJaLwcux4V35Rmw",
+  authDomain: "game-math-thay-thien.firebaseapp.com",
+  projectId: "game-math-thay-thien",
+  storageBucket: "game-math-thay-thien.firebasestorage.app",
+  messagingSenderId: "177811062634",
+  appId: "1:177811062634:web:5f0d911a97a9d6bcb5ef13"
+};
+const GMFB_TEACHER_EMAIL = "hieuthienvl@gmail.com";
+const GMFB_QUEUE_KEY = "gameMathV2FbQueue";
+const GMFB_QUEUE_MAX = 200;
+
+// ---------- Phần thuần logic (test được không cần Firebase) ----------
+export function gmfbNormalize(rec) {
+  const name = String(rec.name || "").trim();
+  const cls = String(rec.cls || "").trim();
+  const guest = !name || name === "Chưa ghi tên" || !cls || cls === "Chưa ghi lớp";
+  const num = (v, d) => { const x = (typeof v === "number") ? v : parseFloat(v); return isFinite(x) ? x : d; };
+  const int = (v, d) => Math.round(num(v, d));
+  return {
+    name: guest ? "Khách" : name.slice(0, 60),
+    cls: guest ? "Khách" : cls.slice(0, 10),
+    grade: [6, 7, 8, 9].includes(int(rec.grade, 0)) ? int(rec.grade, 0) : 7,
+    mode: ["week", "exam", "review"].includes(rec.mode) ? rec.mode : "week",
+    week: rec.week == null ? null : Math.min(60, Math.max(0, int(rec.week, 0))),
+    period: rec.period == null ? null : String(rec.period).slice(0, 10),
+    label: String(rec.label || "").slice(0, 80),
+    score: Math.min(10, Math.max(0, num(rec.score, 0))),
+    total: Math.min(40, Math.max(1, int(rec.total, 1))),
+    correct: Math.min(Math.min(40, Math.max(1, int(rec.total, 1))), Math.max(0, int(rec.correct, 0))),
+    bonus: Math.min(5000, Math.max(0, int(rec.bonus, 0))),
+    streak: Math.min(40, Math.max(0, int(rec.streak, 0))),
+    secs: Math.min(7200, Math.max(0, int(rec.secs, 0))),
+    guest,
+    clientTs: int(rec.ts, Date.now()),
+  };
+}
+
+export function gmfbPeriodStart(period, now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (period === "today") return d;
+  if (period === "week") { // Thứ Hai đầu tuần
+    const day = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - day);
+    return d;
+  }
+  if (period === "month") return new Date(now.getFullYear(), now.getMonth(), 1);
+  if (period === "year") return new Date(now.getFullYear(), 0, 1);
+  return null; // all
+}
+
+// Giới hạn đọc để tiết kiệm quota: kỳ ngắn đọc ít, "all" trần 5000
+export function gmfbReadLimit(period) {
+  return { today: 1000, week: 3000, month: 6000, year: 10000, all: 10000 }[period] || 1000;
+}
+
+export function gmfbAggregate(records) {
+  const players = new Set();
+  let best = null, sum = 0;
+  const byClass = {};
+  for (const r of records) {
+    players.add(r.name + "|" + r.cls);
+    sum += r.score;
+    if (!best || r.score > best.score) best = r;
+    const c = byClass[r.cls] || (byClass[r.cls] = { cls: r.cls, plays: 0, players: new Set(), sum: 0, best: 0 });
+    c.plays++; c.players.add(r.name); c.sum += r.score;
+    if (r.score > c.best) c.best = r.score;
+  }
+  return {
+    plays: records.length,
+    players: players.size,
+    best,
+    avg: records.length ? sum / records.length : 0,
+    byClass: Object.values(byClass).map(c => ({
+      cls: c.cls, plays: c.plays, players: c.players.size,
+      avg: c.plays ? c.sum / c.plays : 0, best: c.best,
+    })).sort((a, b) => b.avg - a.avg),
+  };
+}
+
+// ---------- Hàng đợi gửi lại (chống mất lượt, chống gửi trùng) ----------
+// Mỗi lượt có runId duy nhất = mã tài liệu Firestore. Gửi lại cùng
+// runId thì Rules chỉ cho create, không cho update -> không nhân đôi.
+export function gmfbMakeQueue(storage, sendOne) {
+  const load = () => { try { return JSON.parse(storage.getItem(GMFB_QUEUE_KEY) || "[]"); } catch { return []; } };
+  const save = q => storage.setItem(GMFB_QUEUE_KEY, JSON.stringify(q.slice(-GMFB_QUEUE_MAX)));
+  let flushing = false;
+  const removeById = runId => save(load().filter(i => i.runId !== runId));
+  async function flush() {
+    if (flushing) return;
+    flushing = true;
+    try {
+      for (;;) {
+        const q = load(); // nạp lại mỗi vòng: lượt mới xếp trong lúc gửi không bị mất
+        if (!q.length) return;
+        const item = q[0];
+        try {
+          await sendOne(item);
+        } catch (e) {
+          // permission-denied khi gửi lại = tài liệu đã tồn tại (lần
+          // trước gửi tới nơi nhưng mất phản hồi) -> coi như đã gửi.
+          if (e && e.code === "permission-denied" && item.tries > 0) {
+            removeById(item.runId);
+            continue;
+          }
+          const fresh = load();
+          const cur = fresh.find(i => i.runId === item.runId);
+          if (cur) cur.tries = (cur.tries || 0) + 1;
+          save(fresh);
+          return; // mạng lỗi: giữ hàng đợi, thử lại sau
+        }
+        removeById(item.runId);
+      }
+    } finally { flushing = false; }
+  }
+  return {
+    enqueue(item) { const q = load(); q.push(item); save(q); flush(); },
+    flush,
+    size() { return load().length; },
+  };
+}
+
+// ---------- Phần Firebase thật (chỉ chạy khi đã có cấu hình) ----------
+const GMFB_READY = !!GMFB_CONFIG.apiKey;
+let gmfbDb = null, gmfbAuth = null, gmfbFns = null;
+
+async function gmfbInit() {
+  if (gmfbDb) return true;
+  if (!GMFB_READY) return false;
+  const V = "11.4.0"; // cập nhật theo đoạn mã Boss copy từ console
+  const appMod = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const fsMod = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const authMod = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const app = appMod.initializeApp(GMFB_CONFIG);
+  gmfbDb = fsMod.getFirestore(app);
+  gmfbAuth = authMod.getAuth(app);
+  gmfbFns = { ...fsMod, ...authMod };
+  return true;
+}
+
+const gmfbQueue = gmfbMakeQueue(window.localStorage, async item => {
+  if (!(await gmfbInit())) throw new Error("chua-co-cau-hinh");
+  const { doc, setDoc, serverTimestamp } = gmfbFns;
+  await setDoc(doc(gmfbDb, "results", item.runId), {
+    ...item.data, createdAt: serverTimestamp(),
+  });
+});
+
+const gmfbSentRecs = new WeakSet();
+window.gmfbSubmitResult = function (rec) {
+  try {
+    if (rec && typeof rec === "object") {
+      if (gmfbSentRecs.has(rec)) return; // một lượt chỉ gửi một lần
+      gmfbSentRecs.add(rec);
+    }
+    const runId = (crypto.randomUUID ? crypto.randomUUID()
+      : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+    gmfbQueue.enqueue({ runId, data: gmfbNormalize(rec), tries: 0 });
+  } catch (e) { /* không bao giờ làm hỏng màn kết quả */ }
+};
+window.addEventListener("online", () => gmfbQueue.flush());
+gmfbQueue.flush(); // gửi bù các lượt còn kẹt từ lần mở trước
+
+window.gmfbTeacherUser = null;
+function gmfbIsTeacher(user) {
+  return !!(user && user.email === GMFB_TEACHER_EMAIL && user.emailVerified);
+}
+let gmfbAuthWatching = false;
+function gmfbWatchAuth() {
+  if (gmfbAuthWatching || !gmfbAuth) return;
+  gmfbAuthWatching = true;
+  gmfbFns.onAuthStateChanged(gmfbAuth, user => {
+    window.gmfbTeacherUser = gmfbIsTeacher(user) ? user : null;
+    if (window.gmv2OnFbAuth) window.gmv2OnFbAuth(window.gmfbTeacherUser);
+  });
+}
+window.gmfbTeacherSignIn = async function () {
+  if (!(await gmfbInit())) throw new Error("Chưa có cấu hình Firebase");
+  gmfbWatchAuth();
+  // Phiên đăng nhập cũ còn hạn và đúng thầy thì vào luôn, không mở popup.
+  const current = await new Promise(resolve => {
+    const un = gmfbFns.onAuthStateChanged(gmfbAuth, u => { un(); resolve(u); });
+  });
+  if (gmfbIsTeacher(current)) return current;
+  if (current) await gmfbFns.signOut(gmfbAuth); // tài khoản khác: thoát ra trước
+  const { GoogleAuthProvider, signInWithPopup } = gmfbFns;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  const cred = await signInWithPopup(gmfbAuth, provider);
+  if (!gmfbIsTeacher(cred.user)) {
+    await gmfbFns.signOut(gmfbAuth);
+    throw new Error("Tài khoản này không phải tài khoản thầy");
+  }
+  return cred.user;
+};
+window.gmfbTeacherSignOut = async function () {
+  try {
+    if (await gmfbInit()) { gmfbWatchAuth(); await gmfbFns.signOut(gmfbAuth); }
+  } catch (e) { /* đăng xuất lỗi mạng vẫn khóa giao diện phía game */ }
+  window.gmfbTeacherUser = null;
+};
+window.gmfbReadLimit = gmfbReadLimit;
+// Lịch sử toàn bộ của một em: truy vấn theo đúng tên (chỉ mục 1 trường,
+// không cần tạo composite index), lọc lớp + sắp xếp tại máy, trần 500 lượt.
+window.gmfbStudentHistory = async function (name, cls) {
+  if (!(await gmfbInit())) throw new Error("Chưa có cấu hình Firebase");
+  const { collection, query, where, limit, getDocs } = gmfbFns;
+  const snap = await getDocs(query(
+    collection(gmfbDb, "results"), where("name", "==", String(name || "")), limit(500)));
+  const normCls = s => String(s || "").replace(/\s/g, "").replace(/[.\-]/g, "/");
+  return snap.docs.map(d => {
+    const v = d.data();
+    return { ...v, ts: v.createdAt ? v.createdAt.toMillis() : v.clientTs };
+  }).filter(r => !cls || normCls(r.cls) === normCls(cls))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+};
+
+// Nghe thống kê thời gian thực theo kỳ. Trả về hàm hủy nghe.
+// Chỉ thầy đã đăng nhập mới đọc được (Rules chặn phía máy chủ).
+window.gmfbWatchStats = async function (period, cb, onError) {
+  if (!(await gmfbInit())) throw new Error("Chưa có cấu hình Firebase");
+  const { collection, query, where, orderBy, limit, onSnapshot, Timestamp } = gmfbFns;
+  const start = gmfbPeriodStart(period);
+  const parts = [collection(gmfbDb, "results")];
+  if (start) parts.push(where("createdAt", ">=", Timestamp.fromDate(start)));
+  parts.push(orderBy("createdAt", "desc"), limit(gmfbReadLimit(period)));
+  return onSnapshot(query(...parts), snap => {
+    const records = snap.docs.map(d => {
+      const v = d.data();
+      return { ...v, ts: v.createdAt ? v.createdAt.toMillis() : v.clientTs };
+    });
+    cb(records, gmfbAggregate(records));
+  }, onError);
+};
+
     </script>
   </body>
 </html>
